@@ -1,25 +1,25 @@
 /* ==========================================================================
-   Phoolghar Event Studio — Catalog, Themes, Venues & Curated Templates
-   Replaces generic home furniture with 28+ luxury event-planning assets
+   Phoolghar Event Studio — Luxury Event Catalog (Zero Pricing)
+   Rich colors, real PBR textures, 28 event assets & curated templates
    ========================================================================== */
 
 (function (global) {
   'use strict';
 
   const EVENT_TYPES = [
-    { id: 'wedding', name: 'Royal Wedding', desc: 'Mandap, stage, baraat entry & grand dining', theme: 'ivory-gold', time: 'evening', icon: '👑', budgetHint: '₹2.5L – ₹12L' },
-    { id: 'reception', name: 'Reception Gala', desc: 'Statement stage, chandeliers, VIP lounge & dance floor', theme: 'midnight-gold', time: 'night', icon: '✨', budgetHint: '₹1.8L – ₹8L' },
-    { id: 'haldi', name: 'Haldi Ceremony', desc: 'Sunlit marigold drapes, low seating & floral backdrop', theme: 'marigold-haldi', time: 'day', icon: '🌼', budgetHint: '₹45K – ₹2L' },
-    { id: 'mehndi', name: 'Mehndi Lounge', desc: 'Pastel canopy, boho cushions, selfie wall & live bar', theme: 'emerald-sage', time: 'day', icon: '🌿', budgetHint: '₹45K – ₹2.5L' },
-    { id: 'sangeet', name: 'Sangeet Night', desc: 'LED wall, DJ booth, dance floor & truss lighting', theme: 'midnight-gold', time: 'night', icon: '🎶', budgetHint: '₹90K – ₹5L' },
-    { id: 'engagement', name: 'Engagement', desc: 'Floral heart arch, couple stage & cocktail tables', theme: 'blush-rose', time: 'evening', icon: '💍', budgetHint: '₹45K – ₹3L' },
-    { id: 'birthday', name: 'Luxury Birthday', desc: 'Designer backdrop, cake table, lounge & lighting', theme: 'blush-rose', time: 'evening', icon: '🎂', budgetHint: '₹15K – ₹1.5L' },
-    { id: 'corporate', name: 'Corporate Event', desc: 'Wide LED stage, theater seating & branding wall', theme: 'ivory-gold', time: 'evening', icon: '🏛️', budgetHint: '₹50K – ₹4L' },
+    { id: 'wedding', name: 'Royal Wedding', desc: 'Mandap, stage, baraat entry & grand dining', theme: 'ivory-gold', time: 'evening', icon: '👑', tag: 'Most Popular' },
+    { id: 'reception', name: 'Reception Gala', desc: 'Statement stage, chandeliers, VIP lounge & dance floor', theme: 'midnight-gold', time: 'night', icon: '✨', tag: 'Evening Glamour' },
+    { id: 'haldi', name: 'Haldi Ceremony', desc: 'Sunlit marigold drapes, low seating & floral backdrop', theme: 'marigold-haldi', time: 'day', icon: '🌼', tag: 'Daytime Vibrant' },
+    { id: 'mehndi', name: 'Mehndi Lounge', desc: 'Pastel canopy, boho cushions, selfie wall & live bar', theme: 'emerald-sage', time: 'day', icon: '🌿', tag: 'Garden Chic' },
+    { id: 'sangeet', name: 'Sangeet Night', desc: 'LED wall, DJ booth, dance floor & truss lighting', theme: 'midnight-gold', time: 'night', icon: '🎶', tag: 'High Energy' },
+    { id: 'engagement', name: 'Engagement', desc: 'Floral heart arch, couple stage & cocktail tables', theme: 'blush-rose', time: 'evening', icon: '💍', tag: 'Romantic' },
+    { id: 'birthday', name: 'Luxury Birthday', desc: 'Designer backdrop, cake table, lounge & lighting', theme: 'blush-rose', time: 'evening', icon: '🎂', tag: 'Celebration' },
+    { id: 'corporate', name: 'Corporate Event', desc: 'Wide LED stage, theater seating & branding wall', theme: 'ivory-gold', time: 'evening', icon: '🏛️', tag: 'Professional' },
   ];
 
   const VENUES = [
-    { id: 'garden', name: 'Boutique Garden', w: 40, d: 60, surface: 'lawn', wallH: 3.5, desc: 'Intimate ceremonies (up to 120 guests)', guests: 100 },
-    { id: 'lawn', name: 'Grand Wedding Lawn', w: 80, d: 100, surface: 'lawn', wallH: 5, desc: 'Full weddings & receptions (200–500 guests)', guests: 300 },
+    { id: 'garden', name: 'Boutique Garden', w: 40, d: 60, surface: 'lawn', wallH: 3.5, desc: 'Intimate outdoor ceremonies & gatherings', guests: 100 },
+    { id: 'lawn', name: 'Grand Wedding Lawn', w: 80, d: 100, surface: 'lawn', wallH: 5, desc: 'Spacious lawns for full weddings & receptions', guests: 300 },
     { id: 'hall', name: 'Luxury Banquet Hall', w: 60, d: 80, surface: 'marble-white', wallH: 14, desc: 'Indoor air-conditioned elegance', guests: 250 },
     { id: 'farmhouse', name: 'Estate Farmhouse', w: 100, d: 120, surface: 'lawn', wallH: 4.5, desc: 'Multi-zone destination celebrations', guests: 500 },
     { id: 'rooftop', name: 'Terrace / Rooftop', w: 50, d: 70, surface: 'slate', wallH: 3.8, desc: 'Cocktail evenings & intimate parties', guests: 150 },
@@ -41,6 +41,40 @@
     { id: 'marigold-haldi', name: 'Marigold Haldi', primary: 0xfef8e6, accent: 0xe09a1e, floral: 0xf4c430, secondary: 0xd96b27, swatch: ['#F4C430', '#E09A1E', '#D96B27'] },
     { id: 'emerald-sage', name: 'Emerald Sage', primary: 0xf4f6f1, accent: 0x3f6b56, floral: 0xe9d8c4, secondary: 0xb08b43, swatch: ['#3F6B56', '#B08B43', '#F4F6F1'] },
     { id: 'midnight-gold', name: 'Midnight Gold', primary: 0x252e44, accent: 0xd0a952, floral: 0xe6dcc8, secondary: 0x161c2a, swatch: ['#161C2A', '#D0A952', '#E6DCC8'] },
+    { id: 'dusty-lavender', name: 'Lavender Mist', primary: 0xf5f2fa, accent: 0x826aa6, floral: 0xd9cceb, secondary: 0x4b3f66, swatch: ['#F5F2FA', '#826AA6', '#D9CCEB'] },
+    { id: 'terracotta-boho', name: 'Terracotta Boho', primary: 0xf7efe7, accent: 0xb86646, floral: 0xe6c3a8, secondary: 0x5e3b2c, swatch: ['#F7EFE7', '#B86646', '#E6C3A8'] },
+  ];
+
+  // Rich luxury color swatches for per-component customization
+  const COMPONENT_COLORS = [
+    { name: 'Pure Ivory', hex: '#FAF5EB' },
+    { name: 'Champagne Gold', hex: '#B8964C' },
+    { name: 'Antique Brass', hex: '#8F6D2B' },
+    { name: 'Blush Rose', hex: '#D98A95' },
+    { name: 'Dusty Pink', hex: '#E9BCC3' },
+    { name: 'Royal Maroon', hex: '#7B1E2B' },
+    { name: 'Marigold', hex: '#E5A120' },
+    { name: 'Terracotta', hex: '#B86646' },
+    { name: 'Sage Emerald', hex: '#3F6B56' },
+    { name: 'Dusty Blue', hex: '#5D7B9B' },
+    { name: 'Midnight Navy', hex: '#1C263B' },
+    { name: 'Soft Plum', hex: '#6E4B6E' },
+    { name: 'Warm Charcoal', hex: '#3B3D42' },
+    { name: 'Pearl White', hex: '#FFFFFF' },
+  ];
+
+  // Real PBR textures from planner/textures/ for per-component customization
+  const COMPONENT_TEXTURES = [
+    { id: 'default', name: 'Smooth Matte', path: null, roughness: 0.65, metalness: 0.06, preview: '#F4EFE6' },
+    { id: 'marble-white', name: 'White Marble', path: 'planner/textures/floor-marble-white.webp', roughness: 0.25, metalness: 0.08, preview: '#ECE9E2' },
+    { id: 'marble-dark', name: 'Dark Marble', path: 'planner/textures/floor-marble-dark.webp', roughness: 0.22, metalness: 0.12, preview: '#3A3E46' },
+    { id: 'oak', name: 'Light Oak', path: 'planner/textures/floor-light-oak.webp', roughness: 0.72, metalness: 0.04, preview: '#CBB18E' },
+    { id: 'walnut', name: 'Walnut Wood', path: 'planner/textures/floor-walnut.webp', roughness: 0.66, metalness: 0.06, preview: '#6B4E38' },
+    { id: 'carpet', name: 'Velvet Carpet', path: 'planner/textures/floor-carpet-beige.webp', roughness: 0.94, metalness: 0.0, preview: '#D7CBB9' },
+    { id: 'stone', name: 'Carved Stone', path: 'planner/textures/stone.webp', roughness: 0.85, metalness: 0.02, preview: '#A8A399' },
+    { id: 'brick', name: 'Warm Brick', path: 'planner/textures/exposed-brick.webp', roughness: 0.88, metalness: 0.02, preview: '#9A6B57' },
+    { id: 'gold-metal', name: 'Brushed Gold', path: null, roughness: 0.28, metalness: 0.78, preview: 'linear-gradient(135deg,#E2C67E,#9C7A32)' },
+    { id: 'glossy', name: 'Glossy Acrylic', path: null, roughness: 0.12, metalness: 0.18, preview: 'linear-gradient(135deg,#FFFFFF,#E5E9F2)' },
   ];
 
   const CATEGORIES = [
@@ -56,56 +90,46 @@
     { id: 'utilities', name: 'Utilities' },
   ];
 
-  // Dimensions in scene units (1 unit ≈ 2.5 ft for comfortable visual planning)
+  // Zero prices — includes seating capacity contribution for smart guest planner
   const ASSETS = [
-    // Stages & Mandaps
-    { id: 'stage', cat: 'stages', name: 'Royal Couple Stage', price: 85000, w: 10, d: 5, h: 5.5, desc: 'Elevated platform, floral pillars & sofa', icon: 'stage' },
-    { id: 'mandap', cat: 'stages', name: 'Grand Floral Mandap', price: 110000, w: 6, d: 6, h: 5.6, desc: '4-pillar draped mandap with canopy & havan', icon: 'mandap' },
-    { id: 'sangeet-stage', cat: 'stages', name: 'Sangeet Concert Stage', price: 95000, w: 11, d: 5.5, h: 6, desc: 'Wide stage with side wings & truss', icon: 'stage' },
+    { id: 'stage', cat: 'stages', name: 'Royal Couple Stage', seats: 0, w: 10, d: 5, h: 5.5, desc: 'Elevated platform, floral pillars & couple sofa', icon: 'stage' },
+    { id: 'mandap', cat: 'stages', name: 'Grand Floral Mandap', seats: 0, w: 6, d: 6, h: 5.6, desc: '4-pillar draped mandap with canopy & havan', icon: 'mandap' },
+    { id: 'sangeet-stage', cat: 'stages', name: 'Sangeet Concert Stage', seats: 0, w: 11, d: 5.5, h: 6, desc: 'Wide stage with side truss & warm lights', icon: 'stage' },
 
-    // Seating & Lounges
-    { id: 'chairs', cat: 'seating', name: 'Banquet Seating (15)', price: 12000, w: 6, d: 4.5, h: 1.5, desc: '3 rows × 5 dressed chairs with sashes', icon: 'chairs' },
-    { id: 'sofa', cat: 'seating', name: 'VIP Sofa Lounge', price: 18000, w: 5.5, d: 3.5, h: 1.6, desc: '3-seater sofa, 2 armchairs & coffee table', icon: 'sofa' },
-    { id: 'maharaja-lounge', cat: 'seating', name: 'Maharaja Diwan Set', price: 22000, w: 5.2, d: 4, h: 1.8, desc: 'Low royal seating with bolsters & rug', icon: 'sofa' },
+    { id: 'chairs', cat: 'seating', name: 'Banquet Seating (15)', seats: 15, w: 6, d: 4.5, h: 1.5, desc: '3 rows × 5 dressed chairs with sashes', icon: 'chairs' },
+    { id: 'sofa', cat: 'seating', name: 'VIP Sofa Lounge', seats: 5, w: 5.5, d: 3.5, h: 1.6, desc: '3-seater sofa, 2 armchairs & coffee table', icon: 'sofa' },
+    { id: 'maharaja-lounge', cat: 'seating', name: 'Maharaja Diwan Set', seats: 6, w: 5.2, d: 4, h: 1.8, desc: 'Low royal seating with bolsters & rug', icon: 'sofa' },
 
-    // Dining & Tables
-    { id: 'table', cat: 'dining', name: 'Round Dining Table', price: 4500, w: 3.6, d: 3.6, h: 1.5, desc: '6-seater table with floral centerpiece', icon: 'table' },
-    { id: 'long-table', cat: 'dining', name: 'Royal Banquet Table', price: 9500, w: 7, d: 2.8, h: 1.5, desc: 'Long 10-seater family table & runners', icon: 'longtable' },
-    { id: 'cocktail', cat: 'dining', name: 'Cocktail Highboy (2)', price: 5500, w: 3.6, d: 1.8, h: 1.8, desc: 'Pair of tall draped cocktail tables', icon: 'cocktail' },
-    { id: 'cake-table', cat: 'dining', name: 'Cake & Dessert Table', price: 7500, w: 3.2, d: 1.8, h: 1.4, desc: 'Styled dessert plinth with tiered cake', icon: 'table' },
+    { id: 'table', cat: 'dining', name: 'Round Dining Table', seats: 6, w: 3.6, d: 3.6, h: 1.5, desc: '6-seater table with floral centerpiece', icon: 'table' },
+    { id: 'long-table', cat: 'dining', name: 'Royal Banquet Table', seats: 10, w: 7, d: 2.8, h: 1.5, desc: 'Long 10-seater family table & runners', icon: 'longtable' },
+    { id: 'cocktail', cat: 'dining', name: 'Cocktail Highboys (2)', seats: 4, w: 3.6, d: 1.8, h: 1.8, desc: 'Pair of tall draped cocktail tables', icon: 'cocktail' },
+    { id: 'cake-table', cat: 'dining', name: 'Cake & Dessert Table', seats: 0, w: 3.2, d: 1.8, h: 1.4, desc: 'Styled dessert plinth with tiered cake', icon: 'table' },
 
-    // Entrances & Arches
-    { id: 'gate', cat: 'entrances', name: 'Grand Entry Gate', price: 42000, w: 7, d: 1.8, h: 5.6, desc: 'Architectural welcome arch with florals', icon: 'gate' },
-    { id: 'floral-arch', cat: 'entrances', name: 'Floral Aisle Arch', price: 26000, w: 4.5, d: 1.2, h: 4.2, desc: 'Delicate curved floral arch for entries', icon: 'arch' },
-    { id: 'aisle-carpet', cat: 'entrances', name: 'Walkway Carpet Runner', price: 14000, w: 3, d: 10, h: 0.15, desc: 'Plush entrance runner with floral lamps', icon: 'carpet' },
+    { id: 'gate', cat: 'entrances', name: 'Grand Entry Gate', seats: 0, w: 7, d: 1.8, h: 5.6, desc: 'Architectural welcome arch with florals', icon: 'gate' },
+    { id: 'floral-arch', cat: 'entrances', name: 'Floral Aisle Arch', seats: 0, w: 4.5, d: 1.2, h: 4.2, desc: 'Delicate curved floral arch for entries', icon: 'arch' },
+    { id: 'aisle-carpet', cat: 'entrances', name: 'Walkway Runner', seats: 0, w: 3, d: 10, h: 0.15, desc: 'Plush entrance runner with floral lamps', icon: 'carpet' },
 
-    // Backdrops & LED
-    { id: 'led-wall', cat: 'backdrops', name: 'LED Video Wall', price: 48000, w: 7.5, d: 1.2, h: 4.2, desc: 'High-brightness backdrop screen with frame', icon: 'led' },
-    { id: 'photo', cat: 'backdrops', name: 'Floral Photo Booth', price: 22000, w: 4.5, d: 1.2, h: 3.4, desc: 'Lush floral selfie wall with spotlight', icon: 'backdrop' },
-    { id: 'arch-backdrop', cat: 'backdrops', name: 'Layered Arch Backdrop', price: 28000, w: 5.2, d: 1.2, h: 3.8, desc: 'Modern triple-arch editorial photo wall', icon: 'backdrop' },
+    { id: 'led-wall', cat: 'backdrops', name: 'LED Video Wall', seats: 0, w: 7.5, d: 1.2, h: 4.2, desc: 'High-brightness backdrop screen with frame', icon: 'led' },
+    { id: 'photo', cat: 'backdrops', name: 'Floral Photo Booth', seats: 0, w: 4.5, d: 1.2, h: 3.4, desc: 'Lush floral selfie wall with spotlight', icon: 'backdrop' },
+    { id: 'arch-backdrop', cat: 'backdrops', name: 'Layered Arch Backdrop', seats: 0, w: 5.2, d: 1.2, h: 3.8, desc: 'Modern editorial arch photo wall', icon: 'backdrop' },
 
-    // Dance & DJ
-    { id: 'dance', cat: 'entertainment', name: 'LED Dance Floor', price: 38000, w: 6.5, d: 6.5, h: 0.25, desc: 'Illuminated modular acrylic dance floor', icon: 'dance' },
-    { id: 'dj', cat: 'entertainment', name: 'DJ Booth & Sound Rig', price: 35000, w: 5.2, d: 2, h: 3.4, desc: 'Designer console, dual speakers & light bar', icon: 'dj' },
+    { id: 'dance', cat: 'entertainment', name: 'LED Dance Floor', seats: 0, w: 6.5, d: 6.5, h: 0.25, desc: 'Illuminated modular acrylic dance floor', icon: 'dance' },
+    { id: 'dj', cat: 'entertainment', name: 'DJ Booth & Sound Rig', seats: 0, w: 5.2, d: 2, h: 3.4, desc: 'Designer console, dual speakers & light bar', icon: 'dj' },
 
-    // Catering & Bar
-    { id: 'food', cat: 'catering', name: 'Buffet Counter Set', price: 24000, w: 7.2, d: 1.8, h: 1.6, desc: '3-unit chafing counter with floral risers', icon: 'buffet' },
-    { id: 'bar', cat: 'catering', name: 'Luxury Mocktail Bar', price: 32000, w: 5.4, d: 2.2, h: 3.2, desc: 'Backlit bar counter with overhead canopy', icon: 'bar' },
-    { id: 'welcome-desk', cat: 'catering', name: 'Welcome & Drink Desk', price: 11000, w: 3.6, d: 1.6, h: 1.5, desc: 'Hospitality desk with floral urns', icon: 'buffet' },
+    { id: 'food', cat: 'catering', name: 'Buffet Counter Set', seats: 0, w: 7.2, d: 1.8, h: 1.6, desc: '3-unit chafing counter with floral risers', icon: 'buffet' },
+    { id: 'bar', cat: 'catering', name: 'Luxury Mocktail Bar', seats: 0, w: 5.4, d: 2.2, h: 3.2, desc: 'Backlit bar counter with overhead canopy', icon: 'bar' },
+    { id: 'welcome-desk', cat: 'catering', name: 'Welcome & Drink Desk', seats: 0, w: 3.6, d: 1.6, h: 1.5, desc: 'Hospitality desk with floral urns', icon: 'buffet' },
 
-    // Lighting & Décor
-    { id: 'lights', cat: 'decor', name: 'Warm Pole Lights (Pair)', price: 9000, w: 3.4, d: 1, h: 4.8, desc: 'Architectural warm lantern light poles', icon: 'light' },
-    { id: 'canopy', cat: 'decor', name: 'Ceiling Fairy Canopy', price: 45000, w: 10, d: 10, h: 5.8, desc: 'Overhead draped fabric & warm string lights', icon: 'canopy' },
-    { id: 'chandelier', cat: 'decor', name: 'Crystal Chandelier Rig', price: 28000, w: 2.4, d: 2.4, h: 5.8, desc: 'Suspended gold frame crystal chandelier', icon: 'chandelier' },
-    { id: 'flowers', cat: 'decor', name: 'Floral Urn Pedestal', price: 6500, w: 1.6, d: 1.6, h: 2.6, desc: 'Classical brass urn with lush rose mound', icon: 'plant' },
-    { id: 'plants', cat: 'decor', name: 'Palm & Planter Cluster', price: 5000, w: 2.2, d: 2.2, h: 3.2, desc: 'Natural tropical palms in ivory planters', icon: 'plant' },
+    { id: 'lights', cat: 'decor', name: 'Warm Pole Lights (2)', seats: 0, w: 3.4, d: 1, h: 4.8, desc: 'Architectural warm lantern light poles', icon: 'light' },
+    { id: 'canopy', cat: 'decor', name: 'Ceiling Fairy Canopy', seats: 0, w: 10, d: 10, h: 5.8, desc: 'Overhead draped fabric & warm string lights', icon: 'canopy' },
+    { id: 'chandelier', cat: 'decor', name: 'Crystal Chandelier', seats: 0, w: 2.4, d: 2.4, h: 5.8, desc: 'Suspended gold frame crystal chandelier', icon: 'chandelier' },
+    { id: 'flowers', cat: 'decor', name: 'Floral Urn Pedestal', seats: 0, w: 1.6, d: 1.6, h: 2.6, desc: 'Classical urn with lush rose mound', icon: 'plant' },
+    { id: 'plants', cat: 'decor', name: 'Palm Planter Cluster', seats: 0, w: 2.2, d: 2.2, h: 3.2, desc: 'Natural tropical palms in luxury planters', icon: 'plant' },
 
-    // Utilities
-    { id: 'tent-utility', cat: 'utilities', name: 'Bridal / Green Room', price: 16000, w: 4.5, d: 4.5, h: 3.2, desc: 'Draped enclosed prep & utility tent', icon: 'utility' },
-    { id: 'washroom-screen', cat: 'utilities', name: 'Acoustic Utility Screen', price: 7500, w: 5, d: 0.6, h: 3, desc: 'Floral-dressed screen for generators/backstage', icon: 'utility' },
+    { id: 'tent-utility', cat: 'utilities', name: 'Bridal / Green Room', seats: 0, w: 4.5, d: 4.5, h: 3.2, desc: 'Draped enclosed prep & utility tent', icon: 'utility' },
+    { id: 'washroom-screen', cat: 'utilities', name: 'Privacy Utility Screen', seats: 0, w: 5, d: 0.6, h: 3, desc: 'Floral-dressed screen for backstage areas', icon: 'utility' },
   ];
 
-  // Curated one-click starter templates
   const TEMPLATES = [
     {
       id: 'royal-wedding',
@@ -256,6 +280,8 @@
     VENUES,
     SURFACES,
     THEMES,
+    COMPONENT_COLORS,
+    COMPONENT_TEXTURES,
     CATEGORIES,
     ASSETS,
     TEMPLATES,
