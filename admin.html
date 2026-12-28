@@ -1,221 +1,963 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phoolghar ERP — Admin Panel</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:#f4f6fb;color:#17203a}a{color:#6d28d9;text-decoration:none}
-.btn{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #7c3aed33}
-.btn.ghost{background:#fff;color:#17203a;border:1px solid #e2e8f0;box-shadow:none}
-input,select{padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;width:100%}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 15% 10%,#fbcfe8,transparent),radial-gradient(900px 500px at 85% 90%,#bfdbfe,transparent),#f4f6fb;padding:20px}
-.login-card{background:#fff;border-radius:24px;padding:40px;width:min(420px,100%);box-shadow:0 30px 60px #17203a1f;text-align:center}
-.logo{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#db2777,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:30px}
-.login-card p{color:#64748b;margin:8px 0 22px}.login-card input{margin-bottom:12px;text-align:center;font-size:16px}
-.login-card .btn{width:100%;padding:13px}#err{color:#dc2626;margin-top:10px;font-size:14px}
-#app{display:none}
-.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:#fff;border-right:1px solid #e8ecf5;padding:22px 16px;display:flex;flex-direction:column;gap:6px;z-index:10}
-.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 20px}.brand .logo{width:44px;height:44px;font-size:22px;margin:0;border-radius:13px}
-.brand small{display:block;color:#94a3b8;font-weight:600}
-.nav{padding:11px 14px;border-radius:12px;cursor:pointer;font-weight:600;color:#475569}
-.nav:hover{background:#f1f5f9}.nav.active{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 8px 18px #7c3aed33}
-.side-foot{margin-top:auto;background:#faf5ff;border:1px solid #e9d5ff;border-radius:14px;padding:14px;font-size:13px;color:#6b21a8;word-break:break-all}
-.main{margin-left:240px;padding:26px;max-width:1400px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.topbar h2{font-size:27px}.topbar p{color:#64748b}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:16px}
-.kpi{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 26px #17203a0d;border:1px solid #eef2f7}
-.kpi .ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:12px}
-.kpi h3{font-size:29px}.kpi p{color:#64748b;font-weight:600;font-size:13px}.kpi span{font-size:12px;font-weight:800}
-.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
-.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 26px #17203a0d;border:1px solid #eef2f7}
-.card .sub{color:#94a3b8;font-size:13px;margin-bottom:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#94a3b8;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid #eef2f7}
-td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
-.badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.New{background:#dbeafe;color:#1d4ed8}.Called{background:#fef3c7;color:#b45309}.Quoted{background:#ede9fe;color:#6d28d9}.Booked{background:#dcfce7;color:#15803d}.Lost{background:#fee2e2;color:#b91c1c}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:2;min-width:180px}.toolbar select{flex:1;min-width:140px}
-.page{display:none}.page.active{display:block}
-.pkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.pkg .card{text-align:center}.pkg .price{font-size:30px;font-weight:900;margin:10px 0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.cal div{background:#f8fafc;border-radius:12px;padding:12px;min-height:74px;font-size:13px}
-.cal .ev{background:#fdf2f8;border:1px solid #fbcfe8}.cal b{display:block}
-@media(max-width:860px){.sidebar{width:70px}.brand div,.nav span,.side-foot{display:none}.main{margin-left:70px;padding:16px}.grid{grid-template-columns:1fr}}
-</style></head><body>
-<div id="login"><div class="login-card"><div class="logo">🌸</div><h1>Phoolghar ERP</h1><p>Sign in to the admin panel</p>
-<input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter')login()">
-<button class="btn" onclick="login()">Login →</button><div id="err"></div></div></div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phoolghar ERP — Admin Panel</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-soft: #F4EFE6;
+      --bg-sand: #F1EAE0;
+      --surface: #FFFFFF;
+      --surface-warm: #FFFDF9;
+      --ink: #1F1D19;
+      --ink-soft: #3D3830;
+      --muted: #6E665B;
+      --gold: #9A7835;
+      --gold-dark: #7F6126;
+      --gold-light: #B4924A;
+      --gold-tint: #F6F0E2;
+      --border: #E5DCD0;
+      --border-strong: #D5C8B5;
+      --shadow-sm: 0 4px 14px rgba(31, 29, 25, 0.04);
+      --shadow-md: 0 12px 32px rgba(31, 29, 25, 0.07);
+      --shadow-lg: 0 24px 60px rgba(31, 29, 25, 0.14);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-<div id="app">
-<aside class="sidebar">
-<div class="brand"><div class="logo">🌸</div><div><b>Phoolghar</b><small>Mini ERP</small></div></div>
-<div class="nav active" onclick="page('dash',this)">📊 <span>Dashboard</span></div>
-<div class="nav" onclick="page('leads',this)">🎯 <span>Leads / Enquiries</span></div>
-<div class="nav" onclick="page('bookings',this)">📅 <span>Bookings Calendar</span></div>
-<div class="nav" onclick="page('packages',this)">📦 <span>Packages</span></div>
-<div class="nav" onclick="page('reports',this)">📈 <span>Reports & Analysis</span></div>
-<div class="nav" onclick="page('settings',this)">⚙️ <span>Settings</span></div>
-<div class="side-foot">🌐 Website is live<br><a href="./" target="_blank">phoolghar-website</a></div>
-</aside>
-<main class="main">
-<section class="page active" id="page-dash">
-<div class="topbar"><div><h2>Dashboard 👋</h2><p>Phoolghar business ka pura haal ek nazar me</p></div>
-<div style="display:flex;gap:10px"><button class="btn ghost" onclick="refresh()">↻ Refresh</button><button class="btn" onclick="page('leads',document.querySelectorAll('.nav')[1])">View Leads</button></div></div>
-<div class="kpis">
-<div class="kpi"><div class="ic" style="background:#ede9fe">🎯</div><h3 id="kLeads">0</h3><p>Total Leads</p><span style="color:#16a34a" id="kNew"></span></div>
-<div class="kpi"><div class="ic" style="background:#dcfce7">✅</div><h3 id="kBooked">0</h3><p>Booked Events</p><span style="color:#16a34a" id="kConv"></span></div>
-<div class="kpi"><div class="ic" style="background:#fef3c7">💰</div><h3 id="kRevenue">₹0</h3><p>Estimated Revenue</p><span style="color:#d97706">Booked leads se</span></div>
-<div class="kpi"><div class="ic" style="background:#fce7f3">📅</div><h3 id="kUpcoming">0</h3><p>Upcoming Events</p><span style="color:#db2777">Aane wale 30 din</span></div>
-</div>
-<div class="grid">
-<div class="card"><h3>Leads Trend</h3><p class="sub">Pichhle 7 din ki enquiries</p><canvas id="chTrend" height="130"></canvas></div>
-<div class="card"><h3>Lead Status</h3><p class="sub">Where the pipeline stands</p><canvas id="chStatus" height="220"></canvas></div>
-</div>
-<div class="grid">
-<div class="card"><h3>Event Type Analysis</h3><p class="sub">Which services are in highest demand</p><canvas id="chEvent" height="150"></canvas></div>
-<div class="card"><h3>Recent Leads</h3><p class="sub">Sabse nayi enquiries</p><div id="recent"></div></div>
-</div></section>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: var(--gold-dark); text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: 13.5px; color: var(--ink); }
+    button { cursor: pointer; border: none; background: none; }
+    h1, h2, h3, .serif { font-family: var(--font-serif); letter-spacing: -0.01em; }
+    .gold-italic { color: var(--gold); font-style: italic; }
 
-<section class="page" id="page-leads">
-<div class="topbar"><div><h2>Leads / Enquiries 🎯</h2><p>Every enquiry in one place — call, quote and book</p></div>
-<button class="btn" onclick="addLead()">+ Manual Lead</button></div>
-<div class="card"><div class="toolbar">
-<input id="q" placeholder="🔍 Search name, phone or city..." oninput="renderLeads()">
-<select id="fStatus" onchange="renderLeads()"><option value="">Sab Status</option><option>New</option><option>Called</option><option>Quoted</option><option>Booked</option><option>Lost</option></select>
-<select id="fEvent" onchange="renderLeads()"><option value="">All Events</option><option>Wedding</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Birthday</option><option>Corporate</option><option>Destination</option></select></div>
-<div style="overflow:auto"><table><thead><tr><th>Customer</th><th>Event</th><th>Date / City</th><th>Budget</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="leadRows"></tbody></table></div></div></section>
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 13px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+      color: #fff; box-shadow: 0 6px 18px rgba(154, 120, 53, 0.25);
+      transition: transform .2s ease, box-shadow .2s ease; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(154, 120, 53, 0.34); }
+    .btn.ghost {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn.ghost:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .btn.sm { padding: 7px 13px; font-size: 12px; }
+    .btn.danger { background: #FDF2F2; color: #A63A3A; border: 1px solid #F0D0D0; box-shadow: none; }
+    .btn.danger:hover { background: #FBE4E4; }
 
-<section class="page" id="page-bookings">
-<div class="topbar"><div><h2>Bookings Calendar 📅</h2><p>Booked events ki dates</p></div></div>
-<div class="card"><h3 id="calTitle"></h3><p class="sub">Gulabi din = event booked</p><div class="cal" id="cal"></div></div></section>
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong);
+      border-radius: 10px; background: var(--surface); outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(154, 120, 53, 0.14);
+    }
 
-<section class="page" id="page-packages">
-<div class="topbar"><div><h2>Packages 📦</h2><p>Website par dikhne wale asli packages aur prices</p></div></div>
-<div class="pkg">
-<div class="card"><h3>🎂 Birthday Silver</h3><div class="price">₹15,000</div><p>Birthday package</p></div>
-<div class="card"><h3>🎂 Birthday Gold</h3><div class="price">₹40,000</div><p>Birthday package</p></div>
-<div class="card"><h3>🎂 Birthday Platinum</h3><div class="price">₹1,00,000+</div><p>Birthday package</p></div>
-<div class="card"><h3>🌼 Wedding Silver</h3><div class="price">Price on Request</div><p>Price to be confirmed</p></div>
-<div class="card" style="border:2px solid #db2777"><h3>🌸 Wedding Gold ⭐</h3><div class="price">₹6,00,000</div><p>Wedding package</p></div>
-<div class="card"><h3>👑 Wedding Platinum</h3><div class="price">₹10,00,000</div><p>Wedding package</p></div>
-</div>
-<div class="card" style="margin-top:16px"><h3>Services — Starting Prices</h3><p style="line-height:2">Birthday ₹4,999 · Anniversary ₹4,999 · Haldi ₹45,000 · Mehndi ₹45,000 · Baby Shower/God Bharai ₹7,999 · Engagement ₹30,000 · Sangeet ₹60,000 · Wedding ₹1,10,000 · Corporate ₹9,999 · Ganesh Pandal ₹85,000 · Destination Weddings ₹9,99,999<br>Booking: 20% advance, 60% event se 7 din pehle, 20% setup ke baad · UPI/Bank/Cash</p></div></section>
+    /* LOGIN */
+    #login {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background:
+        radial-gradient(600px 400px at 15% 15%, rgba(180, 146, 74, 0.16), transparent),
+        radial-gradient(600px 400px at 85% 85%, rgba(213, 200, 181, 0.32), transparent),
+        var(--bg);
+    }
+    .login-card {
+      background: var(--surface-warm); border: 1px solid var(--border); border-radius: 24px;
+      padding: 40px 34px; width: min(410px, 100%); box-shadow: var(--shadow-lg); text-align: center;
+    }
+    .brand-mark {
+      width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 16px;
+      background: var(--gold-tint); border: 1px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center; color: var(--gold-dark);
+    }
+    .login-card h1 { font-size: 28px; margin-bottom: 4px; }
+    .login-card p { color: var(--muted); font-size: 13.5px; margin-bottom: 24px; }
+    .login-card input { text-align: center; font-size: 15px; margin-bottom: 14px; }
+    .login-card .btn { width: 100%; padding: 12px; font-size: 14px; }
+    #err { color: #A63A3A; font-size: 13px; margin-top: 12px; min-height: 18px; }
 
-<section class="page" id="page-reports">
-<div class="topbar"><div><h2>Reports & Analysis 📈</h2><p>Business samjho, sahi faisla lo</p></div></div>
-<div class="grid">
-<div class="card"><h3>Budget Range Analysis</h3><p class="sub">How much customers plan to spend</p><canvas id="chBudget" height="160"></canvas></div>
-<div class="card"><h3>Conversion Funnel</h3><p class="sub">Lead se booking tak</p><canvas id="chFunnel" height="160"></canvas></div>
-</div>
-<div class="card"><h3>Smart Insights 💡</h3><p class="sub">Data se nikli baatein</p><div id="insights" style="line-height:2"></div></div></section>
+    /* APP SHELL */
+    #app { display: none; min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: 248px; background: var(--surface-warm);
+      border-right: 1px solid var(--border); padding: 22px 16px;
+      display: flex; flex-direction: column; gap: 6px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 20px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .brand .brand-mark { width: 40px; height: 40px; margin: 0; border-radius: 12px; }
+    .brand b { font-family: var(--font-serif); font-size: 19px; display: block; line-height: 1.1; }
+    .brand small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+    .nav {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px;
+      cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--ink-soft);
+      transition: all .2s ease;
+    }
+    .nav svg { width: 17px; height: 17px; color: var(--gold); flex-shrink: 0; }
+    .nav:hover { background: var(--bg-soft); color: var(--ink); }
+    .nav.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #fff; box-shadow: 0 6px 16px rgba(154, 120, 53, 0.24);
+    }
+    .nav.active svg { color: #fff; }
+    .side-foot {
+      margin-top: auto; background: var(--gold-tint); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 13px 14px; font-size: 12.5px; color: var(--ink-soft);
+    }
+    .side-foot a { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; margin-top: 4px; }
 
-<section class="page" id="page-settings">
-<div class="topbar"><div><h2>Settings ⚙️</h2><p>Phoolghar ki asli details</p></div></div>
-<div class="card" style="max-width:640px">
-<label>Business Naam</label><input value="Phoolghar" style="margin:6px 0 14px">
-<label>WhatsApp / Call Number</label><input value="+91 97700 83866" style="margin:6px 0 14px">
-<label>WhatsApp Number 2</label><input value="+91 70007 71928" style="margin:6px 0 14px">
-<label>Email</label><input value="abhiiishek143@gmail.com" style="margin:6px 0 14px">
-<label>Instagram</label><input value="@phoolghar.co" style="margin:6px 0 14px">
-<label>Address / Service Area</label><input value="Adawal, Jagdalpur, Bastar, Chhattisgarh — Jagdalpur, Raipur, Chhattisgarh + Destination India" style="margin:6px 0 14px">
-<label>Admin Password</label><input type="password" placeholder="Password yahan dikhaya nahi jata" style="margin:6px 0 18px">
-<button class="btn" onclick="alert('Saved ✓')">Save</button>
-<button class="btn ghost" onclick="sessionStorage.removeItem('pg');location.reload()">Logout</button>
-</div></section>
-</main></div>
+    .main { margin-left: 248px; padding: 28px 32px; max-width: 1380px; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .topbar .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 3px; }
+    .topbar h2 { font-size: 28px; line-height: 1.15; }
+    .topbar p { color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-<script>
-var PASS='phoolghar@2026';
-var leads=JSON.parse(localStorage.getItem('pg_leads')||'null');
-if(!leads){leads=[];save()}
-function save(){localStorage.setItem('pg_leads',JSON.stringify(leads.filter(function(l){return !l._id})))}
-var FS='https://firestore.googleapis.com/v1/projects/klinixy-68521/databases/(default)/documents/phoolgharLeads';
-function fv(f,k){return f&&f[k]?(f[k].stringValue||f[k].integerValue||''):''}
-function loadRemote(){
- fetch(FS+'?pageSize=100').then(function(r){return r.json()}).then(function(j){
-  var remote=(j.documents||[]).map(function(d){var f=d.fields||{};return{
-   _id:d.name.split('/').pop(),name:fv(f,'name'),phone:fv(f,'phone'),
-   event:(fv(f,'event')||'').split(' / ')[0],date:fv(f,'date'),city:fv(f,'city'),
-   guests:fv(f,'guests'),message:fv(f,'message'),budget:Number(fv(f,'budget'))||0,
-   status:fv(f,'status')||'New',created:(fv(f,'createdAt')||'').slice(0,10)}})
-   .filter(function(l){return l.name&&l.phone});
-  var local=leads.filter(function(l){return !l._id});
-  leads=local.concat(remote);refresh();
- }).catch(function(){});
-}
+    .page { display: none; }
+    .page.active { display: block; }
 
-function login(){if(document.getElementById('pw').value===PASS){sessionStorage.setItem('pg','1');show()}else document.getElementById('err').textContent='Incorrect password'}
-function show(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';refresh();loadRemote()}
-if(sessionStorage.getItem('pg'))show();
-function page(id,el){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('page-'+id).classList.add('active');
-document.querySelectorAll('.nav').forEach(function(n){n.classList.remove('active')});if(el)el.classList.add('active');refresh()}
-function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
-function refresh(){
- var booked=leads.filter(function(l){return l.status==='Booked'});
- document.getElementById('kLeads').textContent=leads.length;
- document.getElementById('kNew').textContent=leads.filter(function(l){return l.status==='New'}).length+' nayi leads';
- document.getElementById('kBooked').textContent=booked.length;
- document.getElementById('kConv').textContent=leads.length?Math.round(booked.length/leads.length*100)+'% conversion':'';
- document.getElementById('kRevenue').textContent=money(booked.reduce(function(s,l){return s+Number(l.budget||0)},0));
- var soon=new Date();soon.setDate(soon.getDate()+30);
- document.getElementById('kUpcoming').textContent=booked.filter(function(l){return new Date(l.date)<=soon}).length;
- document.getElementById('recent').innerHTML=leads.slice(-4).reverse().map(function(l){return '<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f7fb"><div><b>'+l.name+'</b><br><small style="color:#94a3b8">'+l.event+' • '+l.city+'</small></div><span class="badge '+l.status+'">'+l.status+'</span></div>'}).join('')||'Koi lead nahi';
- renderLeads();renderCal();charts();insights();
-}
-function renderLeads(){
- var q=(document.getElementById('q').value||'').toLowerCase(),fs=document.getElementById('fStatus').value,fe=document.getElementById('fEvent').value;
- var rows=leads.map(function(l,i){return{l:l,i:i}}).filter(function(x){return(!q||(x.l.name+x.l.phone+x.l.city).toLowerCase().includes(q))&&(!fs||x.l.status===fs)&&(!fe||x.l.event===fe)});
- document.getElementById('leadRows').innerHTML=rows.map(function(x){var l=x.l;return '<tr><td><b>'+l.name+'</b><br><small>'+l.phone+'</small></td><td>'+l.event+'</td><td>'+l.date+'<br><small>'+l.city+'</small></td><td><b>'+money(l.budget)+'</b></td>'+
- '<td><select onchange="setStatus('+x.i+',this.value)" style="width:auto;padding:6px">'+['New','Called','Quoted','Booked','Lost'].map(function(s){return '<option '+(s===l.status?'selected':'')+'>'+s+'</option>'}).join('')+'</select></td>'+
- '<td><a href="tel:+91'+l.phone+'">📞</a> <a target="_blank" href="https://wa.me/91'+l.phone+'">💬</a> <a href="#" onclick="delLead('+x.i+');return false">🗑️</a></td></tr>'}).join('')||'<tr><td colspan="6">Koi lead nahi mili</td></tr>';
-}
-function setStatus(i,s){leads[i].status=s;save();if(leads[i]._id){fetch(FS+'/'+leads[i]._id+'?updateMask.fieldPaths=status',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{status:{stringValue:s}}})}).catch(function(){})}refresh()}
-function delLead(i){if(confirm('Delete this lead?')){var id=leads[i]._id;leads.splice(i,1);save();if(id){fetch(FS+'/'+id,{method:'DELETE'}).catch(function(){})}refresh()}}
-function addLead(){var n=prompt('Customer name:');if(!n)return;var p=prompt('Phone:','');var e=prompt('Event (Wedding/Haldi/Mehndi/Sangeet/Birthday/Corporate):','Wedding');
-var b=prompt('Budget ₹:','100000');leads.push({name:n,phone:p,event:e,date:new Date().toISOString().slice(0,10),city:'',budget:Number(b)||0,status:'New',created:new Date().toISOString().slice(0,10)});save();refresh()}
-function renderCal(){
- var now=new Date(),y=now.getFullYear(),m=now.getMonth();
- document.getElementById('calTitle').textContent=now.toLocaleString('en-IN',{month:'long',year:'numeric'});
- var days=new Date(y,m+1,0).getDate(),html='';
- for(var d=1;d<=days;d++){var ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-  var ev=leads.filter(function(l){return l.date===ds&&l.status==='Booked'});
-  html+='<div class="'+(ev.length?'ev':'')+'"><b>'+d+'</b>'+ev.map(function(l){return '🌸 '+l.event+'<br><small>'+l.name+'</small>'}).join('')+'</div>'}
- document.getElementById('cal').innerHTML=html;
-}
-var CH={};
-function chart(id,cfg){var el=document.getElementById(id);if(!el||typeof Chart==='undefined')return;if(CH[id])CH[id].destroy();CH[id]=new Chart(el,cfg)}
-function charts(){
- var days=[...Array(7)].map(function(_,i){var d=new Date();d.setDate(d.getDate()-(6-i));return d});
- chart('chTrend',{type:'line',data:{labels:days.map(function(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}),
-  datasets:[{label:'Leads',data:days.map(function(d){return leads.filter(function(l){return l.created===d.toISOString().slice(0,10)}).length}),
-  borderColor:'#7c3aed',backgroundColor:'#7c3aed22',fill:true,tension:.45,pointBackgroundColor:'#db2777'}]},
-  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
- var st=['New','Called','Quoted','Booked','Lost'];
- chart('chStatus',{type:'doughnut',data:{labels:st,datasets:[{data:st.map(function(s){return leads.filter(function(l){return l.status===s}).length}),
-  backgroundColor:['#3b82f6','#f59e0b','#8b5cf6','#22c55e','#ef4444'],borderWidth:3,borderColor:'#fff'}]},options:{plugins:{legend:{position:'bottom'}}}});
- var ev={};leads.forEach(function(l){ev[l.event]=(ev[l.event]||0)+1});
- chart('chEvent',{type:'bar',data:{labels:Object.keys(ev),datasets:[{data:Object.values(ev),
-  backgroundColor:['#7c3aed','#db2777','#f59e0b','#06b6d4','#22c55e','#f97316'],borderRadius:10}]},
-  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
- var rc=[0,0,0,0];leads.forEach(function(l){var b=Number(l.budget||0);rc[b<50000?0:b<100000?1:b<200000?2:3]++});
- chart('chBudget',{type:'bar',data:{labels:['<50k','50k–1L','1–2L','2L+'],datasets:[{data:rc,backgroundColor:'#06b6d4',borderRadius:10}]},
-  options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{stepSize:1}}}}});
- chart('chFunnel',{type:'bar',data:{labels:['Leads','Called+','Quoted+','Booked'],datasets:[{data:[leads.length,
-  leads.filter(function(l){return l.status!=='New'}).length,
-  leads.filter(function(l){return['Quoted','Booked'].includes(l.status)}).length,
-  leads.filter(function(l){return l.status==='Booked'}).length],
-  backgroundColor:['#3b82f6','#f59e0b','#8b5cf6','#22c55e'],borderRadius:10}]},
-  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
-}
-function insights(){
- var ev={};leads.forEach(function(l){ev[l.event]=(ev[l.event]||0)+1});
- var top=Object.keys(ev).sort(function(a,b){return ev[b]-ev[a]})[0]||'—';
- var avg=leads.length?Math.round(leads.reduce(function(s,l){return s+Number(l.budget||0)},0)/leads.length):0;
- document.getElementById('insights').innerHTML=
- '🌸 Highest demand: <b>'+top+'</b> events — increase marketing for this category.<br>'+
- '💰 Average customer budget: <b>'+money(avg)+'</b> — package pricing iske aas-paas rakho.<br>'+
- '🎯 <b>'+leads.filter(function(l){return l.status==='New'}).length+'</b> leads have not been called yet — call them today.<br>'+
- '📅 Booked events: <b>'+leads.filter(function(l){return l.status==='Booked'}).length+'</b> — confirm the advance and lock the date.';
-}
-</script></body></html>
+    /* KPI CARDS */
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .kpi .ic {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--gold-tint);
+      border: 1px solid var(--border); color: var(--gold-dark);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .kpi h3 { font-family: var(--font-serif); font-size: 28px; line-height: 1.1; }
+    .kpi p { color: var(--muted); font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+    .kpi span { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--gold-dark); margin-top: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .card h3 { font-size: 18px; }
+    .card .sub { color: var(--muted); font-size: 12.5px; margin: 2px 0 16px; }
+
+    /* TABLE */
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .toolbar input { flex: 2; min-width: 180px; }
+    .toolbar select { flex: 1; min-width: 140px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left; color: var(--muted); font-size: 11px; letter-spacing: .09em;
+      text-transform: uppercase; padding: 10px 10px; border-bottom: 1px solid var(--border);
+      font-weight: 700; white-space: nowrap;
+    }
+    td { padding: 12px 10px; border-bottom: 1px solid var(--bg-soft); vertical-align: middle; }
+    tr:hover td { background: var(--surface-warm); }
+    td small { color: var(--muted); font-size: 12px; }
+    .row-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-warm); color: var(--ink-soft);
+      display: inline-flex; align-items: center; justify-content: center; transition: all .2s ease;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold-dark); background: var(--gold-tint); }
+    .icon-btn.del:hover { border-color: #DC2626; color: #DC2626; background: #FDF2F2; }
+
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .New { background: #EEF2F7; color: #365273; }
+    .Called { background: #FBF3E0; color: #9A6B1A; }
+    .Quoted { background: #F1ECE3; color: #6E5325; }
+    .Booked { background: #E9F3EC; color: #2A6E43; }
+    .Lost { background: #FBEAEA; color: #9C3A3A; }
+
+    .recent-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--bg-soft); }
+    .recent-item:last-child { border-bottom: none; }
+    .recent-item b { font-size: 13.5px; }
+    .recent-item small { color: var(--muted); font-size: 12px; }
+
+    /* CALENDAR */
+    .cal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 6px; }
+    .cal-days span { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 4px 0; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .cal-cell {
+      background: var(--surface-warm); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px; min-height: 82px; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; }
+    .cal-cell.today { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+    .cal-cell.ev { background: var(--gold-tint); border-color: var(--gold); }
+    .cal-cell b { font-size: 12.5px; color: var(--ink); }
+    .cal-pill { background: var(--gold); color: #fff; font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* PACKAGES */
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .pkg-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; text-align: center; box-shadow: var(--shadow-sm); position: relative; }
+    .pkg-card.popular { background: var(--gold-tint); border: 1.5px solid var(--gold); }
+    .pkg-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
+    .pkg-card .price { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--gold-dark); margin: 8px 0 4px; }
+    .pkg-card p { font-size: 12.5px; color: var(--muted); }
+
+    /* SETTINGS */
+    .form-grid { display: grid; gap: 14px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; }
+    .save-msg { font-size: 12.5px; color: #2A6E43; font-weight: 600; margin-left: 10px; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(24, 21, 17, 0.54);
+      backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      position: relative; width: min(520px, 100%); max-height: 92vh; overflow-y: auto;
+      background: var(--surface-warm); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; box-shadow: var(--shadow-lg);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+      font-size: 18px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: var(--ink); color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .sidebar { width: 68px; padding: 16px 10px; }
+      .brand div, .nav span, .side-foot { display: none; }
+      .brand { justify-content: center; padding: 0 0 14px; }
+      .nav { justify-content: center; padding: 12px; }
+      .main { margin-left: 68px; padding: 18px 14px; }
+      .cal-cell { min-height: 58px; padding: 5px; }
+      .cal-pill { display: none; }
+      .cal-cell.ev::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: auto; }
+      .pkg-grid, .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN ==================== -->
+  <div id="login">
+    <div class="login-card">
+      <div class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 33c0 0-11-5.5-11-15.5 0-4.2 3-7.5 6.8-7.5 1.8 0 3.3.8 4.2 2.1.9-1.3 2.4-2.1 4.2-2.1 3.8 0 6.8 3.3 6.8 7.5 0 10-11 15.5-11 15.5z"/>
+          <path d="M20 33V12.5"/><path d="M15.5 33h9"/><circle cx="20" cy="19.5" r="2"/>
+        </svg>
+      </div>
+      <h1>Phoolghar <span class="gold-italic">ERP</span></h1>
+      <p>Sign in to manage leads, bookings &amp; insights</p>
+      <input type="password" id="pw" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')login()">
+      <button class="btn" type="button" onclick="login()">Sign In →</button>
+      <div id="err"></div>
+      <div style="margin-top:18px;font-size:12px"><a href="./">← Back to Website</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== APP ==================== -->
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 33c0 0-11-5.5-11-15.5 0-4.2 3-7.5 6.8-7.5 1.8 0 3.3.8 4.2 2.1.9-1.3 2.4-2.1 4.2-2.1 3.8 0 6.8 3.3 6.8 7.5 0 10-11 15.5-11 15.5z"/>
+            <path d="M20 33V12.5"/><path d="M15.5 33h9"/><circle cx="20" cy="19.5" r="2"/>
+          </svg>
+        </div>
+        <div><b>Phoolghar</b><small>Mini ERP</small></div>
+      </div>
+
+      <div class="nav active" data-page="dash" onclick="page('dash',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav" data-page="leads" onclick="page('leads',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Leads / Enquiries</span>
+      </div>
+      <div class="nav" data-page="bookings" onclick="page('bookings',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Bookings Calendar</span>
+      </div>
+      <div class="nav" data-page="packages" onclick="page('packages',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>Packages</span>
+      </div>
+      <div class="nav" data-page="reports" onclick="page('reports',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Reports &amp; Analysis</span>
+      </div>
+      <div class="nav" data-page="settings" onclick="page('settings',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </div>
+
+      <div class="side-foot">
+        <div>Live Website</div>
+        <a href="./" target="_blank">Open Phoolghar →</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dash">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">Overview</span>
+            <h2>Welcome back, <span class="gold-italic">Phoolghar</span></h2>
+            <p>Business leads, bookings aur revenue ka live snapshot.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost" type="button" onclick="syncAndRefresh()">↻ Sync &amp; Refresh</button>
+            <button class="btn" type="button" onclick="openLeadModal()">+ Add Lead</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <h3 id="kLeads">0</h3><p>Total Leads</p><span id="kNew">0 new</span>
+          </div>
+          <div class="kpi">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3 id="kBooked">0</h3><p>Booked Events</p><span id="kConv">0% conversion</span>
+          </div>
+          <div class="kpi">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg></div>
+            <h3 id="kRevenue">₹0</h3><p>Estimated Revenue</p><span>From booked leads</span>
+          </div>
+          <div class="kpi">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <h3 id="kUpcoming">0</h3><p>Upcoming Events</p><span>Next 30 days</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><h3>Leads Trend</h3><p class="sub">Last 7 days enquiries</p><canvas id="chTrend" height="120"></canvas></div>
+          <div class="card"><h3>Lead Status</h3><p class="sub">Pipeline breakdown</p><canvas id="chStatus" height="200"></canvas></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><h3>Event Type Demand</h3><p class="sub">Most requested celebrations</p><canvas id="chEvent" height="140"></canvas></div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3>Recent Leads</h3>
+              <button class="btn ghost sm" type="button" onclick="page('leads',document.querySelector('[data-page=leads]'))">View All</button>
+            </div>
+            <p class="sub">Latest enquiries from website &amp; manual entry</p>
+            <div id="recent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADS -->
+      <section class="page" id="page-leads">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">CRM</span>
+            <h2>Leads &amp; <span class="gold-italic">Enquiries</span></h2>
+            <p>Call, quote, edit aur booking status manage karein.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost" type="button" onclick="exportCSV()">↓ Export CSV</button>
+            <button class="btn" type="button" onclick="openLeadModal()">+ Add Lead</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <input id="q" placeholder="Search name, phone, city or event..." oninput="renderLeads()">
+            <select id="fStatus" onchange="renderLeads()">
+              <option value="">All Status</option>
+              <option>New</option><option>Called</option><option>Quoted</option><option>Booked</option><option>Lost</option>
+            </select>
+            <select id="fEvent" onchange="renderLeads()">
+              <option value="">All Events</option>
+              <option>Wedding</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option>
+              <option>Birthday</option><option>Anniversary</option><option>Engagement</option><option>Corporate</option><option>Destination</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Customer</th><th>Event</th><th>Date / City</th><th>Budget</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="leadRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="page" id="page-bookings">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">Schedule</span>
+            <h2>Bookings <span class="gold-italic">Calendar</span></h2>
+            <p>Gold highlighted dates = confirmed booked events.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost sm" type="button" onclick="shiftMonth(-1)">‹ Prev</button>
+            <button class="btn ghost sm" type="button" onclick="resetMonth()">Today</button>
+            <button class="btn ghost sm" type="button" onclick="shiftMonth(1)">Next ›</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cal-head"><h3 id="calTitle"></h3></div>
+          <div class="cal-days"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="cal" id="cal"></div>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section class="page" id="page-packages">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">Pricing</span>
+            <h2>Event <span class="gold-italic">Packages</span></h2>
+            <p>Website par dikhne wale live packages aur starting prices.</p>
+          </div>
+        </div>
+        <div class="pkg-grid">
+          <div class="pkg-card"><h3>Essential</h3><div class="price">₹4,999</div><p>Onwards · Themed Decor &amp; Backdrop</p></div>
+          <div class="pkg-card popular"><span class="pkg-badge">Most Popular</span><h3>Celebration</h3><div class="price">₹45,000</div><p>Onwards · Custom Theme, Florals &amp; Team</p></div>
+          <div class="pkg-card"><h3>Royal</h3><div class="price">₹1,25,000</div><p>Onwards · Full Planning &amp; Manager</p></div>
+          <div class="pkg-card"><h3>Silver Wedding</h3><div class="price">On Request</div><p>Haldi · Mehndi · Sangeet · Reception</p></div>
+          <div class="pkg-card popular"><span class="pkg-badge">Most Popular</span><h3>Gold Wedding</h3><div class="price">₹6,00,000</div><p>Onwards · Couple Entry, SFX &amp; 200+ Seating</p></div>
+          <div class="pkg-card"><h3>Platinum Wedding</h3><div class="price">₹10,00,000</div><p>Onwards · 500+ Seating &amp; Full Production</p></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Services — Starting Prices</h3>
+          <p class="sub" style="margin-bottom:8px">Payment terms: 20% advance · 60% 7 days prior · 20% after setup (UPI / Bank / Cash)</p>
+          <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.9">
+            Birthday ₹4,999 · Anniversary ₹4,999 · Baby Shower / God Bharai ₹7,999 · Corporate ₹9,999 · Engagement ₹30,000 · Haldi ₹45,000 · Mehndi ₹45,000 · Sangeet ₹60,000 · Ganesh Pandal ₹85,000 · Wedding ₹1,10,000 · Destination Weddings ₹9,99,999
+          </p>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="page-reports">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">Analytics</span>
+            <h2>Reports &amp; <span class="gold-italic">Insights</span></h2>
+            <p>Customer budget trends aur conversion funnel.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3>Budget Range Analysis</h3><p class="sub">Customer spending brackets</p><canvas id="chBudget" height="160"></canvas></div>
+          <div class="card"><h3>Conversion Funnel</h3><p class="sub">Lead se booking tak</p><canvas id="chFunnel" height="160"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Smart Insights</h3>
+          <p class="sub">Data se nikli important baatein</p>
+          <div id="insights" style="line-height:2;font-size:14px;color:var(--ink-soft)"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">Configuration</span>
+            <h2>Business <span class="gold-italic">Settings</span></h2>
+            <p>Settings local browser storage me save hoti hain.</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:640px">
+          <form class="form-grid" id="settingsForm" onsubmit="saveSettings(event)">
+            <div class="form-row-2">
+              <div class="field"><label>Business Name</label><input id="sName"></div>
+              <div class="field"><label>Instagram Handle</label><input id="sInsta"></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field"><label>WhatsApp / Call 1</label><input id="sPhone1"></div>
+              <div class="field"><label>WhatsApp / Call 2</label><input id="sPhone2"></div>
+            </div>
+            <div class="field"><label>Email</label><input id="sEmail" type="email"></div>
+            <div class="field"><label>Address / Service Area</label><input id="sAddr"></div>
+            <div class="field"><label>New Admin Password (leave blank to keep current)</label><input id="sPass" type="password" placeholder="••••••••"></div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px">
+              <button class="btn" type="submit">Save Settings</button>
+              <button class="btn ghost" type="button" onclick="logout()">Logout</button>
+              <span class="save-msg" id="saveMsg"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== ADD / EDIT LEAD MODAL ==================== -->
+  <div class="modal-backdrop" id="leadModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeLeadModal()">×</button>
+      <h3 id="leadModalTitle">Add New Lead</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:4px 0 18px">Enter customer &amp; event details.</p>
+      <form class="form-grid" id="leadForm" onsubmit="submitLeadForm(event)">
+        <div class="form-row-2">
+          <div class="field"><label>Customer Name *</label><input id="lName" required placeholder="e.g. Ritika Sharma"></div>
+          <div class="field"><label>Phone / WhatsApp *</label><input id="lPhone" required placeholder="9876543210"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label>Event Type *</label><input id="lEvent" required placeholder="Wedding / Haldi / Birthday"></div>
+          <div class="field"><label>Event Date</label><input id="lDate" type="date"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label>City / Venue</label><input id="lCity" placeholder="Jagdalpur / Raipur"></div>
+          <div class="field"><label>Budget (₹)</label><input id="lBudget" type="number" min="0" placeholder="100000"></div>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="lStatus"><option>New</option><option>Called</option><option>Quoted</option><option>Booked</option><option>Lost</option></select>
+        </div>
+        <div class="field"><label>Notes / Requirements</label><textarea id="lNotes" rows="2" placeholder="Theme, guest count, special requests..."></textarea></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px">
+          <button class="btn ghost" type="button" onclick="closeLeadModal()">Cancel</button>
+          <button class="btn" type="submit">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PASS = 'phoolghar@2026';
+    const FS = 'https://firestore.googleapis.com/v1/projects/klinixy-68521/databases/(default)/documents/phoolgharLeads';
+
+    function getSettings() {
+      const def = {
+        name: 'Phoolghar',
+        phone1: '+91 97700 83866',
+        phone2: '+91 70007 71928',
+        email: 'abhiiishek143@gmail.com',
+        insta: '@phoolghar.co',
+        addr: 'Adawal, Jagdalpur, Bastar, Chhattisgarh — Serving Raipur, CG & Destination India',
+        pass: DEFAULT_PASS,
+      };
+      try { return Object.assign(def, JSON.parse(localStorage.getItem('pg_settings') || '{}')); }
+      catch (_) { return def; }
+    }
+
+    function normalizeLead(l) {
+      const rawDate = (l.created || l.at || new Date().toISOString()).slice(0, 10);
+      return {
+        _id: l._id || '',
+        name: (l.name || '').trim(),
+        phone: (l.phone || '').trim(),
+        event: (l.event || 'Custom Event').split(' / ')[0].trim(),
+        date: (l.date || '').slice(0, 10),
+        city: (l.city || '').trim(),
+        budget: Number(l.budget) || 0,
+        status: ['New', 'Called', 'Quoted', 'Booked', 'Lost'].includes(l.status) ? l.status : 'New',
+        notes: (l.notes || l.message || '').trim(),
+        created: rawDate,
+      };
+    }
+
+    let leads = [];
+    try {
+      leads = JSON.parse(localStorage.getItem('pg_leads') || '[]').map(normalizeLead).filter(l => l.name || l.phone);
+    } catch (_) { leads = []; }
+
+    function saveLocal() {
+      localStorage.setItem('pg_leads', JSON.stringify(leads.filter(l => !l._id)));
+    }
+
+    function fv(f, k) {
+      return f && f[k] ? (f[k].stringValue || f[k].integerValue || '') : '';
+    }
+
+    function loadRemote() {
+      fetch(FS + '?pageSize=100')
+        .then(r => r.json())
+        .then(j => {
+          const remote = (j.documents || []).map(d => {
+            const f = d.fields || {};
+            return normalizeLead({
+              _id: d.name.split('/').pop(),
+              name: fv(f, 'name'),
+              phone: fv(f, 'phone'),
+              event: fv(f, 'event'),
+              date: fv(f, 'date'),
+              city: fv(f, 'city'),
+              notes: fv(f, 'message'),
+              budget: fv(f, 'budget'),
+              status: fv(f, 'status'),
+              created: fv(f, 'createdAt'),
+            });
+          }).filter(l => l.name && l.phone);
+          const local = leads.filter(l => !l._id);
+          leads = local.concat(remote);
+          refresh();
+        })
+        .catch(() => {});
+    }
+
+    function syncAndRefresh() {
+      refresh();
+      loadRemote();
+    }
+
+    function login() {
+      const s = getSettings();
+      if (document.getElementById('pw').value === s.pass) {
+        sessionStorage.setItem('pg', '1');
+        showApp();
+      } else {
+        document.getElementById('err').textContent = 'Incorrect password. Please try again.';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('pg');
+      location.reload();
+    }
+
+    function showApp() {
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      fillSettingsForm();
+      refresh();
+      loadRemote();
+    }
+
+    if (sessionStorage.getItem('pg')) showApp();
+
+    function page(id, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.nav').forEach(n => n.classList.remove('active'));
+      if (el) el.classList.add('active');
+      refresh();
+    }
+
+    function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function waPhone(p) {
+      const d = String(p || '').replace(/\D/g, '');
+      return d.length === 10 ? '91' + d : d;
+    }
+
+    /* Calendar state */
+    let calDate = new Date();
+    function shiftMonth(delta) { calDate.setMonth(calDate.getMonth() + delta); renderCal(); }
+    function resetMonth() { calDate = new Date(); renderCal(); }
+
+    function refresh() {
+      const booked = leads.filter(l => l.status === 'Booked');
+      const newCount = leads.filter(l => l.status === 'New').length;
+      document.getElementById('kLeads').textContent = leads.length;
+      document.getElementById('kNew').textContent = newCount + ' new enquiries';
+      document.getElementById('kBooked').textContent = booked.length;
+      document.getElementById('kConv').textContent = leads.length ? Math.round(booked.length / leads.length * 100) + '% conversion' : '0% conversion';
+      document.getElementById('kRevenue').textContent = money(booked.reduce((s, l) => s + Number(l.budget || 0), 0));
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const soon = new Date(); soon.setDate(soon.getDate() + 30);
+      const soonStr = soon.toISOString().slice(0, 10);
+      document.getElementById('kUpcoming').textContent = booked.filter(l => l.date && l.date >= todayStr && l.date <= soonStr).length;
+
+      document.getElementById('recent').innerHTML = leads.slice(-5).reverse().map(l => `
+        <div class="recent-item">
+          <div>
+            <b>${esc(l.name)}</b><br>
+            <small>${esc(l.event)}${l.city ? ' · ' + esc(l.city) : ''}${l.date ? ' · ' + esc(l.date) : ''}</small>
+          </div>
+          <span class="badge ${esc(l.status)}">${esc(l.status)}</span>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-size:13px">No leads yet. Enquiries from the website will appear here.</p>';
+
+      renderLeads();
+      renderCal();
+      charts();
+      insights();
+    }
+
+    function getFilteredLeads() {
+      const q = (document.getElementById('q').value || '').toLowerCase();
+      const fs = document.getElementById('fStatus').value;
+      const fe = document.getElementById('fEvent').value.toLowerCase();
+      return leads.map((l, i) => ({ l, i })).filter(x => {
+        const hay = (x.l.name + ' ' + x.l.phone + ' ' + x.l.city + ' ' + x.l.event + ' ' + x.l.notes).toLowerCase();
+        return (!q || hay.includes(q)) && (!fs || x.l.status === fs) && (!fe || x.l.event.toLowerCase().includes(fe));
+      });
+    }
+
+    function renderLeads() {
+      const rows = getFilteredLeads();
+      document.getElementById('leadRows').innerHTML = rows.map(({ l, i }) => `
+        <tr>
+          <td><b>${esc(l.name)}</b><br><small>${esc(l.phone)}</small>${l.notes ? `<br><small style="color:var(--gold-dark)">${esc(l.notes.slice(0, 46))}${l.notes.length > 46 ? '…' : ''}</small>` : ''}</td>
+          <td>${esc(l.event)}</td>
+          <td>${esc(l.date || '—')}<br><small>${esc(l.city || '—')}</small></td>
+          <td><b>${l.budget ? money(l.budget) : '—'}</b></td>
+          <td>
+            <select onchange="setStatus(${i},this.value)" style="width:auto;padding:5px 8px;font-size:12.5px">
+              ${['New', 'Called', 'Quoted', 'Booked', 'Lost'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a class="icon-btn" href="tel:+${waPhone(l.phone)}" title="Call">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+              <a class="icon-btn" target="_blank" rel="noopener" href="https://wa.me/${waPhone(l.phone)}" title="WhatsApp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </a>
+              <button class="icon-btn" type="button" onclick="openLeadModal(${i})" title="Edit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button class="icon-btn del" type="button" onclick="delLead(${i})" title="Delete">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">No matching leads found.</td></tr>';
+    }
+
+    function setStatus(i, s) {
+      leads[i].status = s;
+      saveLocal();
+      if (leads[i]._id) {
+        fetch(FS + '/' + leads[i]._id + '?updateMask.fieldPaths=status', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: { status: { stringValue: s } } }),
+        }).catch(() => {});
+      }
+      refresh();
+    }
+
+    function delLead(i) {
+      if (!confirm('Delete this lead permanently?')) return;
+      const id = leads[i]._id;
+      leads.splice(i, 1);
+      saveLocal();
+      if (id) fetch(FS + '/' + id, { method: 'DELETE' }).catch(() => {});
+      refresh();
+    }
+
+    /* Lead Modal */
+    let editingIdx = -1;
+    function openLeadModal(idx = -1) {
+      editingIdx = idx;
+      const isEdit = idx >= 0 && leads[idx];
+      document.getElementById('leadModalTitle').textContent = isEdit ? 'Edit Lead' : 'Add New Lead';
+      const l = isEdit ? leads[idx] : { name: '', phone: '', event: 'Wedding', date: new Date().toISOString().slice(0, 10), city: '', budget: '', status: 'New', notes: '' };
+      document.getElementById('lName').value = l.name;
+      document.getElementById('lPhone').value = l.phone;
+      document.getElementById('lEvent').value = l.event;
+      document.getElementById('lDate').value = l.date;
+      document.getElementById('lCity').value = l.city;
+      document.getElementById('lBudget').value = l.budget || '';
+      document.getElementById('lStatus').value = l.status;
+      document.getElementById('lNotes').value = l.notes;
+      document.getElementById('leadModal').classList.add('open');
+    }
+
+    function closeLeadModal() {
+      document.getElementById('leadModal').classList.remove('open');
+    }
+
+    function submitLeadForm(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('lName').value.trim(),
+        phone: document.getElementById('lPhone').value.trim(),
+        event: document.getElementById('lEvent').value.trim(),
+        date: document.getElementById('lDate').value,
+        city: document.getElementById('lCity').value.trim(),
+        budget: Number(document.getElementById('lBudget').value) || 0,
+        status: document.getElementById('lStatus').value,
+        notes: document.getElementById('lNotes').value.trim(),
+      };
+      if (editingIdx >= 0 && leads[editingIdx]) {
+        Object.assign(leads[editingIdx], data);
+      } else {
+        leads.push(normalizeLead(Object.assign(data, { created: new Date().toISOString().slice(0, 10) })));
+      }
+      saveLocal();
+      closeLeadModal();
+      refresh();
+    }
+
+    document.getElementById('leadModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLeadModal();
+    });
+
+    /* Export CSV */
+    function exportCSV() {
+      const rows = getFilteredLeads().map(x => x.l);
+      const header = ['Name', 'Phone', 'Event', 'Date', 'City', 'Budget', 'Status', 'Notes', 'Created'];
+      const csv = [header.join(',')].concat(rows.map(l =>
+        [l.name, l.phone, l.event, l.date, l.city, l.budget, l.status, l.notes, l.created]
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')
+      )).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `phoolghar-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    /* Calendar */
+    function renderCal() {
+      const y = calDate.getFullYear(), m = calDate.getMonth();
+      document.getElementById('calTitle').textContent = calDate.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(y, m, 1).getDay();
+      const days = new Date(y, m + 1, 0).getDate();
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let html = '';
+      for (let b = 0; b < firstDay; b++) html += '<div class="cal-cell empty"></div>';
+      for (let d = 1; d <= days; d++) {
+        const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const ev = leads.filter(l => l.date === ds && l.status === 'Booked');
+        html += `<div class="cal-cell${ds === todayStr ? ' today' : ''}${ev.length ? ' ev' : ''}"><b>${d}</b>${ev.map(l => `<span class="cal-pill" title="${esc(l.name)} — ${esc(l.event)}">${esc(l.event)}</span>`).join('')}</div>`;
+      }
+      document.getElementById('cal').innerHTML = html;
+    }
+
+    /* Charts */
+    const CH = {};
+    function chart(id, cfg) {
+      const el = document.getElementById(id);
+      if (!el || typeof Chart === 'undefined') return;
+      if (CH[id]) CH[id].destroy();
+      CH[id] = new Chart(el, cfg);
+    }
+
+    function charts() {
+      const days = [...Array(7)].map((_, i) => {
+        const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d;
+      });
+      chart('chTrend', {
+        type: 'line',
+        data: {
+          labels: days.map(d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })),
+          datasets: [{
+            label: 'Leads',
+            data: days.map(d => leads.filter(l => l.created === d.toISOString().slice(0, 10)).length),
+            borderColor: '#9A7835', backgroundColor: 'rgba(154,120,53,0.14)',
+            fill: true, tension: 0.4, pointBackgroundColor: '#7F6126', pointRadius: 4,
+          }],
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } },
+      });
+
+      const st = ['New', 'Called', 'Quoted', 'Booked', 'Lost'];
+      chart('chStatus', {
+        type: 'doughnut',
+        data: {
+          labels: st,
+          datasets: [{
+            data: st.map(s => leads.filter(l => l.status === s).length),
+            backgroundColor: ['#6B829E', '#C99A45', '#9A7835', '#4D8B62', '#B86565'],
+            borderWidth: 2, borderColor: '#FFFFFF',
+          }],
+        },
+        options: { plugins: { legend: { position: 'bottom' } } },
+      });
+
+      const ev = {}; leads.forEach(l => { const k = l.event || 'Other'; ev[k] = (ev[k] || 0) + 1; });
+      chart('chEvent', {
+        type: 'bar',
+        data: {
+          labels: Object.keys(ev),
+          datasets: [{ data: Object.values(ev), backgroundColor: ['#9A7835', '#B4924A', '#7F6126', '#C9B282', '#6E665B'], borderRadius: 8 }],
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } },
+      });
+
+      const rc = [0, 0, 0, 0];
+      leads.forEach(l => { const b = Number(l.budget || 0); rc[b < 50000 ? 0 : b < 100000 ? 1 : b < 200000 ? 2 : 3]++; });
+      chart('chBudget', {
+        type: 'bar',
+        data: { labels: ['<50k', '50k–1L', '1–2L', '2L+'], datasets: [{ data: rc, backgroundColor: '#B4924A', borderRadius: 8 }] },
+        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } } },
+      });
+
+      chart('chFunnel', {
+        type: 'bar',
+        data: {
+          labels: ['Leads', 'Called+', 'Quoted+', 'Booked'],
+          datasets: [{
+            data: [
+              leads.length,
+              leads.filter(l => l.status !== 'New').length,
+              leads.filter(l => ['Quoted', 'Booked'].includes(l.status)).length,
+              leads.filter(l => l.status === 'Booked').length,
+            ],
+            backgroundColor: ['#6B829E', '#C99A45', '#9A7835', '#4D8B62'],
+            borderRadius: 8,
+          }],
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } },
+      });
+    }
+
+    function insights() {
+      const ev = {}; leads.forEach(l => { const k = l.event || 'Other'; ev[k] = (ev[k] || 0) + 1; });
+      const top = Object.keys(ev).sort((a, b) => ev[b] - ev[a])[0] || '—';
+      const avg = leads.length ? Math.round(leads.reduce((s, l) => s + Number(l.budget || 0), 0) / leads.length) : 0;
+      const newCount = leads.filter(l => l.status === 'New').length;
+      const bookedCount = leads.filter(l => l.status === 'Booked').length;
+      document.getElementById('insights').innerHTML =
+        `• Highest demand: <b>${esc(top)}</b> events — focus promotions on this category.<br>` +
+        `• Average customer budget: <b>${money(avg)}</b> — align package highlights near this range.<br>` +
+        `• Follow-up needed: <b>${newCount}</b> new leads are waiting for a call today.<br>` +
+        `• Confirmed pipeline: <b>${bookedCount}</b> booked events — confirm 20% advance to lock dates.`;
+    }
+
+    /* Settings */
+    function fillSettingsForm() {
+      const s = getSettings();
+      document.getElementById('sName').value = s.name;
+      document.getElementById('sInsta').value = s.insta;
+      document.getElementById('sPhone1').value = s.phone1;
+      document.getElementById('sPhone2').value = s.phone2;
+      document.getElementById('sEmail').value = s.email;
+      document.getElementById('sAddr').value = s.addr;
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      const s = getSettings();
+      s.name = document.getElementById('sName').value.trim();
+      s.insta = document.getElementById('sInsta').value.trim();
+      s.phone1 = document.getElementById('sPhone1').value.trim();
+      s.phone2 = document.getElementById('sPhone2').value.trim();
+      s.email = document.getElementById('sEmail').value.trim();
+      s.addr = document.getElementById('sAddr').value.trim();
+      const np = document.getElementById('sPass').value;
+      if (np) s.pass = np;
+      localStorage.setItem('pg_settings', JSON.stringify(s));
+      document.getElementById('sPass').value = '';
+      const msg = document.getElementById('saveMsg');
+      msg.textContent = 'Settings saved ✓';
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    }
+  </script>
+</body>
+</html>
