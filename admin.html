@@ -91,12 +91,16 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <div class="card"><h3 id="calTitle"></h3><p class="sub">Gulabi din = event booked</p><div class="cal" id="cal"></div></div></section>
 
 <section class="page" id="page-packages">
-<div class="topbar"><div><h2>Packages 📦</h2><p>Website par dikhne wale packages (placeholder prices)</p></div></div>
+<div class="topbar"><div><h2>Packages 📦</h2><p>Website par dikhne wale asli packages aur prices</p></div></div>
 <div class="pkg">
-<div class="card"><h3>🌼 Silver</h3><div class="price">₹51,000</div><p>Haldi / Mehndi / Birthday<br>Basic decor + sound + photo</p></div>
-<div class="card" style="border:2px solid #db2777"><h3>🌸 Gold ⭐</h3><div class="price">₹1,51,000</div><p>Shaadi full setup<br>Decor + catering + DJ + photo/video</p></div>
-<div class="card"><h3>👑 Platinum</h3><div class="price">₹3,51,000</div><p>Destination / Royal Shaadi<br>Sab kuch premium, dedicated team</p></div>
-</div></section>
+<div class="card"><h3>🎂 Birthday Silver</h3><div class="price">₹15,000</div><p>Birthday package</p></div>
+<div class="card"><h3>🎂 Birthday Gold</h3><div class="price">₹40,000</div><p>Birthday package</p></div>
+<div class="card"><h3>🎂 Birthday Platinum</h3><div class="price">₹1,00,000+</div><p>Birthday package</p></div>
+<div class="card"><h3>🌼 Wedding Silver</h3><div class="price">On Request</div><p>Price confirm hona baki hai</p></div>
+<div class="card" style="border:2px solid #db2777"><h3>🌸 Wedding Gold ⭐</h3><div class="price">₹6,00,000</div><p>Wedding package</p></div>
+<div class="card"><h3>👑 Wedding Platinum</h3><div class="price">₹10,00,000</div><p>Wedding package</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Services — Starting Prices</h3><p style="line-height:2">Birthday ₹4,999 · Anniversary ₹4,999 · Haldi ₹45,000 · Mehndi ₹45,000 · Baby Shower/God Bharai ₹7,999 · Engagement ₹30,000 · Sangeet ₹60,000 · Wedding ₹1,10,000 · Corporate ₹9,999 · Ganesh Pandal ₹85,000 · Destination Weddings ₹9,99,999<br>Booking: 20% advance, 60% event se 7 din pehle, 20% setup ke baad · UPI/Bank/Cash</p></div></section>
 
 <section class="page" id="page-reports">
 <div class="topbar"><div><h2>Reports & Analysis 📈</h2><p>Business samjho, sahi faisla lo</p></div></div>
@@ -107,11 +111,14 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <div class="card"><h3>Smart Insights 💡</h3><p class="sub">Data se nikli baatein</p><div id="insights" style="line-height:2"></div></div></section>
 
 <section class="page" id="page-settings">
-<div class="topbar"><div><h2>Settings ⚙️</h2><p>Client ki asli details aate hi yahan update hongi</p></div></div>
+<div class="topbar"><div><h2>Settings ⚙️</h2><p>Phoolghar ki asli details</p></div></div>
 <div class="card" style="max-width:640px">
 <label>Business Naam</label><input value="Phoolghar" style="margin:6px 0 14px">
-<label>WhatsApp Number (placeholder)</label><input value="+91 00000 00000" style="margin:6px 0 14px">
-<label>City / Service Area</label><input placeholder="Client se confirm hona baki" style="margin:6px 0 14px">
+<label>WhatsApp / Call Number</label><input value="+91 97700 83866" style="margin:6px 0 14px">
+<label>WhatsApp Number 2</label><input value="+91 70007 71928" style="margin:6px 0 14px">
+<label>Email</label><input value="abhiiishek143@gmail.com" style="margin:6px 0 14px">
+<label>Instagram</label><input value="@phoolghar.co" style="margin:6px 0 14px">
+<label>Address / Service Area</label><input value="Adawal, Jagdalpur, Bastar, Chhattisgarh — Jagdalpur, Raipur, Chhattisgarh + Destination India" style="margin:6px 0 14px">
 <label>Admin Password</label><input type="password" placeholder="Password yahan dikhaya nahi jata" style="margin:6px 0 18px">
 <button class="btn" onclick="alert('Saved ✓')">Save Karo</button>
 <button class="btn ghost" onclick="sessionStorage.removeItem('pg');location.reload()">Logout</button>
@@ -121,10 +128,7 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <script>
 var PASS='phoolghar@2026';
 var leads=JSON.parse(localStorage.getItem('pg_leads')||'null');
-if(!leads){leads=[
-{name:'Demo — Priya Sharma',phone:'9876543210',event:'Shaadi',date:'2027-01-18',city:'Lucknow',budget:250000,status:'Quoted',created:'2026-12-21'},
-{name:'Demo — Rahul Verma',phone:'9812345678',event:'Sangeet',date:'2027-01-05',city:'Kanpur',budget:80000,status:'New',created:'2026-12-21'},
-{name:'Demo — Sneha Gupta',phone:'9900112233',event:'Birthday',date:'2026-12-28',city:'Lucknow',budget:40000,status:'Booked',created:'2026-12-20'}];save()}
+if(!leads){leads=[];save()}
 function save(){localStorage.setItem('pg_leads',JSON.stringify(leads.filter(function(l){return !l._id})))}
 var FS='https://firestore.googleapis.com/v1/projects/klinixy-68521/databases/(default)/documents/phoolgharLeads';
 function fv(f,k){return f&&f[k]?(f[k].stringValue||f[k].integerValue||''):''}

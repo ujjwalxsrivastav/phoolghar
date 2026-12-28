@@ -165,7 +165,7 @@ function delSel(){if(selected){scene.remove(selected);placed=placed.filter(funct
 function clearAll(){placed.forEach(function(p){scene.remove(p)});placed=[];select(null);hint('Saaf ho gaya! Nayi sajawat shuru karo 🌸')}
 function shareWA(){var names=placed.map(function(p){var o=OBJECTS.find(function(x){return x.id===p.userData.id});return o?o.name:p.userData.id});
  var txt=encodeURIComponent('Namaste Phoolghar! Maine apna event design banaya hai 🌸\nJagah: '+cur.name+' ('+cur.size+')\nCheezein: '+(names.join(', ')||'abhi sajawat baki hai')+'\nAisi hi sajawat chahiye, date book karni hai.');
- window.open('https://wa.me/910000000000?text='+txt,'_blank')}
+ window.open('https://wa.me/919770083866?text='+txt,'_blank')}
 
 function resize(){var w=document.getElementById('wrap');renderer.setSize(w.clientWidth,w.clientHeight);
  camera.aspect=w.clientWidth/w.clientHeight;camera.updateProjectionMatrix();setView(view)}
