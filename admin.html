@@ -42,7 +42,7 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 .cal .ev{background:#fdf2f8;border:1px solid #fbcfe8}.cal b{display:block}
 @media(max-width:860px){.sidebar{width:70px}.brand div,.nav span,.side-foot{display:none}.main{margin-left:70px;padding:16px}.grid{grid-template-columns:1fr}}
 </style></head><body>
-<div id="login"><div class="login-card"><div class="logo">🌸</div><h1>Phoolghar ERP</h1><p>Admin Panel me login karo</p>
+<div id="login"><div class="login-card"><div class="logo">🌸</div><h1>Phoolghar ERP</h1><p>Sign in to the admin panel</p>
 <input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter')login()">
 <button class="btn" onclick="login()">Login →</button><div id="err"></div></div></div>
 
@@ -55,12 +55,12 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <div class="nav" onclick="page('packages',this)">📦 <span>Packages</span></div>
 <div class="nav" onclick="page('reports',this)">📈 <span>Reports & Analysis</span></div>
 <div class="nav" onclick="page('settings',this)">⚙️ <span>Settings</span></div>
-<div class="side-foot">🌐 Website live hai<br><a href="./" target="_blank">phoolghar-website</a></div>
+<div class="side-foot">🌐 Website is live<br><a href="./" target="_blank">phoolghar-website</a></div>
 </aside>
 <main class="main">
 <section class="page active" id="page-dash">
 <div class="topbar"><div><h2>Dashboard 👋</h2><p>Phoolghar business ka pura haal ek nazar me</p></div>
-<div style="display:flex;gap:10px"><button class="btn ghost" onclick="refresh()">↻ Refresh</button><button class="btn" onclick="page('leads',document.querySelectorAll('.nav')[1])">Leads Dekho</button></div></div>
+<div style="display:flex;gap:10px"><button class="btn ghost" onclick="refresh()">↻ Refresh</button><button class="btn" onclick="page('leads',document.querySelectorAll('.nav')[1])">View Leads</button></div></div>
 <div class="kpis">
 <div class="kpi"><div class="ic" style="background:#ede9fe">🎯</div><h3 id="kLeads">0</h3><p>Total Leads</p><span style="color:#16a34a" id="kNew"></span></div>
 <div class="kpi"><div class="ic" style="background:#dcfce7">✅</div><h3 id="kBooked">0</h3><p>Booked Events</p><span style="color:#16a34a" id="kConv"></span></div>
@@ -69,20 +69,20 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 </div>
 <div class="grid">
 <div class="card"><h3>Leads Trend</h3><p class="sub">Pichhle 7 din ki enquiries</p><canvas id="chTrend" height="130"></canvas></div>
-<div class="card"><h3>Lead Status</h3><p class="sub">Pipeline kahan khadi hai</p><canvas id="chStatus" height="220"></canvas></div>
+<div class="card"><h3>Lead Status</h3><p class="sub">Where the pipeline stands</p><canvas id="chStatus" height="220"></canvas></div>
 </div>
 <div class="grid">
-<div class="card"><h3>Event Type Analysis</h3><p class="sub">Kaunsi service sabse zyada bik rahi hai</p><canvas id="chEvent" height="150"></canvas></div>
+<div class="card"><h3>Event Type Analysis</h3><p class="sub">Which services are in highest demand</p><canvas id="chEvent" height="150"></canvas></div>
 <div class="card"><h3>Recent Leads</h3><p class="sub">Sabse nayi enquiries</p><div id="recent"></div></div>
 </div></section>
 
 <section class="page" id="page-leads">
-<div class="topbar"><div><h2>Leads / Enquiries 🎯</h2><p>Har enquiry yahan — call karo, quote do, book karo</p></div>
+<div class="topbar"><div><h2>Leads / Enquiries 🎯</h2><p>Every enquiry in one place — call, quote and book</p></div>
 <button class="btn" onclick="addLead()">+ Manual Lead</button></div>
 <div class="card"><div class="toolbar">
-<input id="q" placeholder="🔍 Naam, phone, city search karo..." oninput="renderLeads()">
+<input id="q" placeholder="🔍 Search name, phone or city..." oninput="renderLeads()">
 <select id="fStatus" onchange="renderLeads()"><option value="">Sab Status</option><option>New</option><option>Called</option><option>Quoted</option><option>Booked</option><option>Lost</option></select>
-<select id="fEvent" onchange="renderLeads()"><option value="">Sab Events</option><option>Shaadi</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Birthday</option><option>Corporate</option><option>Destination</option></select></div>
+<select id="fEvent" onchange="renderLeads()"><option value="">All Events</option><option>Wedding</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Birthday</option><option>Corporate</option><option>Destination</option></select></div>
 <div style="overflow:auto"><table><thead><tr><th>Customer</th><th>Event</th><th>Date / City</th><th>Budget</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="leadRows"></tbody></table></div></div></section>
 
@@ -96,7 +96,7 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <div class="card"><h3>🎂 Birthday Silver</h3><div class="price">₹15,000</div><p>Birthday package</p></div>
 <div class="card"><h3>🎂 Birthday Gold</h3><div class="price">₹40,000</div><p>Birthday package</p></div>
 <div class="card"><h3>🎂 Birthday Platinum</h3><div class="price">₹1,00,000+</div><p>Birthday package</p></div>
-<div class="card"><h3>🌼 Wedding Silver</h3><div class="price">On Request</div><p>Price confirm hona baki hai</p></div>
+<div class="card"><h3>🌼 Wedding Silver</h3><div class="price">Price on Request</div><p>Price to be confirmed</p></div>
 <div class="card" style="border:2px solid #db2777"><h3>🌸 Wedding Gold ⭐</h3><div class="price">₹6,00,000</div><p>Wedding package</p></div>
 <div class="card"><h3>👑 Wedding Platinum</h3><div class="price">₹10,00,000</div><p>Wedding package</p></div>
 </div>
@@ -105,7 +105,7 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <section class="page" id="page-reports">
 <div class="topbar"><div><h2>Reports & Analysis 📈</h2><p>Business samjho, sahi faisla lo</p></div></div>
 <div class="grid">
-<div class="card"><h3>Budget Range Analysis</h3><p class="sub">Customers kitna kharch karna chahte hain</p><canvas id="chBudget" height="160"></canvas></div>
+<div class="card"><h3>Budget Range Analysis</h3><p class="sub">How much customers plan to spend</p><canvas id="chBudget" height="160"></canvas></div>
 <div class="card"><h3>Conversion Funnel</h3><p class="sub">Lead se booking tak</p><canvas id="chFunnel" height="160"></canvas></div>
 </div>
 <div class="card"><h3>Smart Insights 💡</h3><p class="sub">Data se nikli baatein</p><div id="insights" style="line-height:2"></div></div></section>
@@ -120,7 +120,7 @@ td{padding:12px 8px;border-bottom:1px solid #f5f7fb}
 <label>Instagram</label><input value="@phoolghar.co" style="margin:6px 0 14px">
 <label>Address / Service Area</label><input value="Adawal, Jagdalpur, Bastar, Chhattisgarh — Jagdalpur, Raipur, Chhattisgarh + Destination India" style="margin:6px 0 14px">
 <label>Admin Password</label><input type="password" placeholder="Password yahan dikhaya nahi jata" style="margin:6px 0 18px">
-<button class="btn" onclick="alert('Saved ✓')">Save Karo</button>
+<button class="btn" onclick="alert('Saved ✓')">Save</button>
 <button class="btn ghost" onclick="sessionStorage.removeItem('pg');location.reload()">Logout</button>
 </div></section>
 </main></div>
@@ -145,7 +145,7 @@ function loadRemote(){
  }).catch(function(){});
 }
 
-function login(){if(document.getElementById('pw').value===PASS){sessionStorage.setItem('pg','1');show()}else document.getElementById('err').textContent='Galat password hai'}
+function login(){if(document.getElementById('pw').value===PASS){sessionStorage.setItem('pg','1');show()}else document.getElementById('err').textContent='Incorrect password'}
 function show(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';refresh();loadRemote()}
 if(sessionStorage.getItem('pg'))show();
 function page(id,el){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('page-'+id).classList.add('active');
@@ -171,8 +171,8 @@ function renderLeads(){
  '<td><a href="tel:+91'+l.phone+'">📞</a> <a target="_blank" href="https://wa.me/91'+l.phone+'">💬</a> <a href="#" onclick="delLead('+x.i+');return false">🗑️</a></td></tr>'}).join('')||'<tr><td colspan="6">Koi lead nahi mili</td></tr>';
 }
 function setStatus(i,s){leads[i].status=s;save();if(leads[i]._id){fetch(FS+'/'+leads[i]._id+'?updateMask.fieldPaths=status',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{status:{stringValue:s}}})}).catch(function(){})}refresh()}
-function delLead(i){if(confirm('Lead delete karein?')){var id=leads[i]._id;leads.splice(i,1);save();if(id){fetch(FS+'/'+id,{method:'DELETE'}).catch(function(){})}refresh()}}
-function addLead(){var n=prompt('Customer naam:');if(!n)return;var p=prompt('Phone:','');var e=prompt('Event (Shaadi/Haldi/Mehndi/Sangeet/Birthday/Corporate):','Shaadi');
+function delLead(i){if(confirm('Delete this lead?')){var id=leads[i]._id;leads.splice(i,1);save();if(id){fetch(FS+'/'+id,{method:'DELETE'}).catch(function(){})}refresh()}}
+function addLead(){var n=prompt('Customer name:');if(!n)return;var p=prompt('Phone:','');var e=prompt('Event (Wedding/Haldi/Mehndi/Sangeet/Birthday/Corporate):','Wedding');
 var b=prompt('Budget ₹:','100000');leads.push({name:n,phone:p,event:e,date:new Date().toISOString().slice(0,10),city:'',budget:Number(b)||0,status:'New',created:new Date().toISOString().slice(0,10)});save();refresh()}
 function renderCal(){
  var now=new Date(),y=now.getFullYear(),m=now.getMonth();
@@ -213,9 +213,9 @@ function insights(){
  var top=Object.keys(ev).sort(function(a,b){return ev[b]-ev[a]})[0]||'—';
  var avg=leads.length?Math.round(leads.reduce(function(s,l){return s+Number(l.budget||0)},0)/leads.length):0;
  document.getElementById('insights').innerHTML=
- '🌸 Sabse zyada demand: <b>'+top+'</b> events ki hai — iski marketing badhao.<br>'+
+ '🌸 Highest demand: <b>'+top+'</b> events — increase marketing for this category.<br>'+
  '💰 Average customer budget: <b>'+money(avg)+'</b> — package pricing iske aas-paas rakho.<br>'+
- '🎯 <b>'+leads.filter(function(l){return l.status==='New'}).length+'</b> leads par abhi call nahi hui — aaj hi call karo.<br>'+
- '📅 Booked events: <b>'+leads.filter(function(l){return l.status==='Booked'}).length+'</b> — advance confirm karke date lock karo.';
+ '🎯 <b>'+leads.filter(function(l){return l.status==='New'}).length+'</b> leads have not been called yet — call them today.<br>'+
+ '📅 Booked events: <b>'+leads.filter(function(l){return l.status==='Booked'}).length+'</b> — confirm the advance and lock the date.';
 }
 </script></body></html>

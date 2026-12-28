@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<title>Phoolghar — Shaadi, Sangeet &amp; Celebration Planners</title>
-<meta name="description" content="Haldi se Reception tak — shaadi, sangeet, corporate aur birthday events ki complete planning. Decor, catering, DJ, photo-video, sab ek hi team ke saath.">
+<title>Phoolghar — Luxury Wedding &amp; Event Planners in Jagdalpur, Chhattisgarh</title>
+<meta name="description" content="Phoolghar crafts luxury weddings and celebrations across Jagdalpur, Raipur and Chhattisgarh — decor, catering, DJ, photography and complete event management by one dedicated team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -233,6 +233,34 @@ footer a:hover{color:var(--gold2)}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
 }
+
+/* ---------- luxury polish ---------- */
+::selection{background:var(--gold2);color:#241016}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--maroon));border-radius:8px}
+.eyebrow{display:flex;align-items:center;gap:.9rem}
+.eyebrow::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,var(--gold),transparent)}
+.testi .eyebrow,.est-out .cap{justify-content:center}
+.testi .eyebrow::before{content:"";height:1px;width:52px;background:linear-gradient(270deg,var(--gold),transparent)}
+.sec-head h2{letter-spacing:-.01em}
+.hero h1{text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.hero-in>div:first-child>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in>div:first-child>*:nth-child(2){animation-delay:.12s}
+.hero-in>div:first-child>*:nth-child(3){animation-delay:.24s}
+.hero-in>div:first-child>*:nth-child(4){animation-delay:.36s}
+.hero-in>div:first-child>*:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.arch{outline:1px solid rgba(217,178,106,.35);outline-offset:10px}
+.svc,.pkg,.est-card,.form-card{transition:transform .35s,box-shadow .35s,border-color .35s}
+.svc:hover,.pkg:hover{border-color:rgba(185,138,62,.55);box-shadow:0 34px 70px rgba(42,18,24,.24)}
+.gal figure{box-shadow:0 16px 38px rgba(42,18,24,.16);transition:transform .4s,box-shadow .4s}
+.gal figure:hover{transform:translateY(-5px);box-shadow:0 28px 54px rgba(42,18,24,.28)}
+.btn{letter-spacing:.02em}
+.btn-gold:hover,.btn-wa:hover{box-shadow:0 20px 44px rgba(185,138,62,.45)}
+.pkg .amt{letter-spacing:-.01em}
+footer{border-top:1px solid rgba(217,178,106,.35)}
+.faq summary:hover{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.hero-in>div:first-child>*{animation:none}}
 /* ---------- responsive ---------- */
 @media(max-width:980px){
   .hero-in{grid-template-columns:1fr;padding-top:118px}
@@ -277,14 +305,14 @@ footer a:hover{color:var(--gold2)}
     <a class="logo" href="#top"><img src="img/phoolghar-logo.webp" alt="Phoolghar.co logo"><span style="color:inherit">PHOOLGHAR<span>✦</span><small>EVENTS &amp; WEDDINGS</small></span></a>
     <nav class="nav-links">
       <a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a>
-      <a href="#reviews">Reviews</a><a href="#faq">Sawaal-Jawaab</a>
+      <a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-gold" href="#enquiry">Date Book Karein</a>
-    <button class="burger" id="burger" aria-label="Menu kholein">☰</button>
+    <a class="btn btn-gold" href="#enquiry">Book Your Date</a>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
   </div>
   <nav class="mobile-menu" id="mobileMenu">
     <a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a>
-    <a href="#reviews">Reviews</a><a href="#faq">Sawaal-Jawaab</a><a href="#enquiry">Date Book Karein</a>
+    <a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#enquiry">Book Your Date</a>
   </nav>
 </header>
 
@@ -294,26 +322,26 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap hero-in">
     <div>
       <p class="eyebrow">Weddings · Sangeet · Corporate · Birthday</p>
-      <h1>Shaadi ka jashn,<br><em>bina tension.</em></h1>
-      <p class="sub">Haldi se Reception tak — decor, khana, DJ, photo-video, sab hum sambhalte hain. Aap bas family ke saath enjoy karo, baaki tension hamari.</p>
+      <h1>Your wedding,<br><em>beautifully handled.</em></h1>
+      <p class="sub">From Haldi to Reception, we design and manage every detail — decor, catering, music and photography — so your family can simply celebrate.</p>
       <div class="hero-ctas">
-        <a class="btn btn-wa" data-wa="Namaste! Mujhe apne event ke baare me baat karni hai.">WhatsApp par Baat Karein</a>
-        <a class="btn btn-ghost" href="#packages">Packages Dekhein ↓</a>
+        <a class="btn btn-wa" data-wa="Hello Phoolghar! I would like to discuss my event.">Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href="#packages">Explore Packages ↓</a>
       </div>
       <div class="hero-stats">
         <div><b data-count="100">0</b><span>Events Done</span></div>
-        <div><b>5</b><span>Saal Ka Experience</span></div>
+        <div><b>5+</b><span>Years of Experience</span></div>
         <div><b>★</b><span>Jagdalpur · Raipur · Chhattisgarh</span></div>
       </div>
-      <p style="margin-top:.7rem;font-size:.8rem;color:rgba(247,241,230,.75)">📍 Adawal, Jagdalpur, Bastar, Chhattisgarh · Jagdalpur, Raipur, poore Chhattisgarh aur destination events poore India me</p>
+      <p style="margin-top:.7rem;font-size:.8rem;color:rgba(247,241,230,.75)">📍 Adawal, Jagdalpur, Bastar, Chhattisgarh · Serving Jagdalpur, Raipur, all of Chhattisgarh and destination events across India</p>
     </div>
     <div class="hero-stage">
-      <div class="arch" id="archCard"><img src="img/flower-home-decor.webp" alt="Phoolghar.co flower home decor, ghar ke entrance par phoolon ki sajawat"></div>
-      <div class="float-card fc1"><div class="ic">🌼</div><div><b>Haldi–Mehndi Ready</b><span>Theme, decor, dhol — sab set</span></div></div>
-      <div class="float-card fc2"><div class="ic">✦</div><div><b>Ek Team, Sab Kaam</b><span>Venue se vidaai tak saath</span></div></div>
+      <div class="arch" id="archCard"><img src="img/flower-home-decor.webp" alt="Phoolghar.co floral home decor at a residence entrance"></div>
+      <div class="float-card fc1"><div class="ic">🌼</div><div><b>Haldi &amp; Mehndi Ready</b><span>Themes, decor and dhol — all arranged</span></div></div>
+      <div class="float-card fc2"><div class="ic">✦</div><div><b>One Team, Every Detail</b><span>With you from venue to vidaai</span></div></div>
     </div>
   </div>
-  <div class="scroll-hint">Neeche Dekhein</div>
+  <div class="scroll-hint">Scroll to Explore</div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
@@ -322,9 +350,9 @@ footer a:hover{color:var(--gold2)}
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Hum Kya Karte Hain</p>
-      <h2>Har function, <em>full shaan</em> ke saath</h2>
-      <p>Chhoti haldi ho ya 1000 mehmaan wali shaadi — plan, sajawat aur management, sab ek hi jagah.</p>
+      <p class="eyebrow">What We Do</p>
+      <h2>Every celebration, <em>crafted with grandeur</em></h2>
+      <p>From an intimate Haldi to a wedding of a thousand guests — planning, decor and management, all under one roof.</p>
     </div>
     <div class="grid3" id="svcGrid"></div>
   </div>
@@ -334,15 +362,15 @@ footer a:hover{color:var(--gold2)}
 <section class="sec process">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Kaam Kaise Hota Hai</p>
-      <h2>Bas 4 step, <em>phir jashn</em></h2>
-      <p>Koi bhaag-daud nahi. Pehli call se vidaai tak, ek hi team aapke saath.</p>
+      <p class="eyebrow">How It Works</p>
+      <h2>Four simple steps, <em>then the celebration</em></h2>
+      <p>No running around. One dedicated team stays with you from the first call to the final farewell.</p>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="num">01</div><h3>Baat-Cheet</h3><p>WhatsApp ya call par date, city aur budget batao. Hum turant plan aur estimate bhejte hain.</p></div>
-      <div class="step rv"><div class="num">02</div><h3>Design &amp; Theme</h3><p>Rang, phool, stage, entry — sab pehle design me dikhate hain. Pasand aaye tabhi aage badhte hain.</p></div>
-      <div class="step rv"><div class="num">03</div><h3>Booking Pakki</h3><p>Venue, caterer, DJ, photographer — sab vendors hum book karte hain, ek hi payment me.</p></div>
-      <div class="step rv"><div class="num">04</div><h3>Jashn Wala Din</h3><p>Hamari team subah se raat tak ground par. Aap mehmaan-nawazi karo, hum show chalate hain.</p></div>
+      <div class="step rv"><div class="num">01</div><h3>Consultation</h3><p>Share your date, city and budget on WhatsApp or a call. We respond with a plan and estimate.</p></div>
+      <div class="step rv"><div class="num">02</div><h3>Design &amp; Theme</h3><p>Colours, florals, stage and entry — we present the design first and proceed only when you love it.</p></div>
+      <div class="step rv"><div class="num">03</div><h3>Bookings Confirmed</h3><p>Venue, catering, DJ and photography — we book and coordinate every vendor for you.</p></div>
+      <div class="step rv"><div class="num">04</div><h3>The Celebration</h3><p>Our team is on the ground from morning to night. You host your guests; we run the show.</p></div>
     </div>
   </div>
 </section>
@@ -352,17 +380,17 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">Gallery</p>
-      <h2>Dekho, <em>phir decide</em> karo</h2>
-      <p>Asli sajawat, asli rang. Photo par tap karke bada dekhein.</p>
+      <h2>See our work, <em>then decide</em></h2>
+      <p>Real decor, real colour. Tap any photograph to view it in full.</p>
     </div>
     <div class="filters" id="filters">
-      <button class="active" data-f="all">Sab</button>
-      <button data-f="wedding">Shaadi</button>
+      <button class="active" data-f="all">All</button>
+      <button data-f="wedding">Weddings</button>
       <button data-f="function">Haldi · Mehndi · Sangeet</button>
-      <button data-f="party">Corporate · Birthday</button>
+      <button data-f="party">Corporate · Birthdays</button>
     </div>
     <div class="gal" id="galGrid"></div>
-    <div class="reel-cta"><a class="btn btn-gold" href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">▶ Instagram Reel Dekhein</a></div>
+    <div class="reel-cta"><a class="btn btn-gold" href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">▶ Watch Our Instagram Reel</a></div>
   </div>
 </section>
 
@@ -371,8 +399,8 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">Packages</p>
-      <h2>Budget clear, <em>koi surprise nahi</em></h2>
-      <p>Neeche starting price hai. Final quote aapki date, city aur mehmaano par banta hai — pehle hi likh kar dete hain.</p>
+      <h2>Transparent pricing, <em>no surprises</em></h2>
+      <p>Starting prices are listed below. Your final quotation depends on the date, city and guest count — and is always shared in writing first.</p>
     </div>
     <div class="grid3" id="pkgGrid"></div>
   </div>
@@ -382,23 +410,23 @@ footer a:hover{color:var(--gold2)}
 <section class="sec" id="estimator">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Budget Andaaza</p>
-      <h2>30 second me <em>estimate</em> nikalo</h2>
-      <p>Event chuno, mehmaan batao — andaaza turant. Pakka quote WhatsApp par milega.</p>
+      <p class="eyebrow">Budget Estimator</p>
+      <h2>Your estimate, <em>in 30 seconds</em></h2>
+      <p>Choose your event and guest count for an instant estimate. Your confirmed quotation follows on WhatsApp.</p>
     </div>
     <div class="est">
       <div class="est-card">
-        <label class="lbl">Event kya hai?</label>
+        <label class="lbl">What is the event?</label>
         <div class="pills" id="estType"></div>
-        <label class="lbl">Kitne mehmaan aayenge?</label>
-        <input type="range" id="estGuests" min="50" max="2000" step="50" value="400" aria-label="Mehmaano ki sankhya">
-        <div class="range-row"><span>50</span><b id="guestVal">400 mehmaan</b><span>2000+</span></div>
-        <label class="lbl">Kitne function hain?</label>
+        <label class="lbl">How many guests?</label>
+        <input type="range" id="estGuests" min="50" max="2000" step="50" value="400" aria-label="Number of guests">
+        <div class="range-row"><span>50</span><b id="guestVal">400 guests</b><span>2000+</span></div>
+        <label class="lbl">How many functions?</label>
         <div class="stepper">
-          <button id="fnMinus" aria-label="Function kam karein">−</button><b id="fnVal">3</b>
-          <button id="fnPlus" aria-label="Function badhayein">+</button>
+          <button id="fnMinus" aria-label="Fewer functions">−</button><b id="fnVal">3</b>
+          <button id="fnPlus" aria-label="More functions">+</button>
         </div>
-        <label class="lbl">Style kaisa chahiye?</label>
+        <label class="lbl">Preferred style</label>
         <div class="pills" id="estStyle">
           <button data-s="0.8">Classic</button>
           <button data-s="1" class="active">Premium</button>
@@ -406,10 +434,10 @@ footer a:hover{color:var(--gold2)}
         </div>
       </div>
       <div class="est-out">
-        <p class="cap">Aapka Andaaza Budget</p>
+        <p class="cap">Your Estimated Budget</p>
         <div class="big" id="estBig">—</div>
-        <p id="estDesc">Decor, venue setup, khana-peena aur management ke saath ka andaaza hai. Date aur city ke hisaab se final quote badal sakta hai.</p>
-        <a class="btn btn-wa" id="estWa" href="#" target="_blank" rel="noopener">Ye Estimate WhatsApp Karein</a>
+        <p id="estDesc">An indicative estimate covering decor, venue setup, catering and event management. The final quotation may vary by date and city.</p>
+        <a class="btn btn-wa" id="estWa" href="#" target="_blank" rel="noopener">Send This Estimate on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -418,13 +446,13 @@ footer a:hover{color:var(--gold2)}
 <!-- TESTIMONIALS -->
 <section class="sec testi" id="reviews">
   <div class="wrap">
-    <p class="eyebrow">Families Kya Kehti Hain</p>
+    <p class="eyebrow">What Families Say</p>
     <div class="stars">★ ★ ★ ★ ★</div>
     <div class="t-viewport" id="tView"></div>
     <div class="t-nav">
-      <button id="tPrev" aria-label="Pichla review">←</button>
+      <button id="tPrev" aria-label="Previous review">←</button>
       <span id="tDots" style="display:flex;gap:.45rem"></span>
-      <button id="tNext" aria-label="Agla review">→</button>
+      <button id="tNext" aria-label="Next review">→</button>
     </div>
   </div>
 </section>
@@ -434,34 +462,34 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap two">
     <div class="faq">
       <div class="sec-head" style="margin-bottom:1.2rem">
-        <p class="eyebrow">Sawaal-Jawaab</p>
-        <h2>Jo sab <em>poochte hain</em></h2>
+        <p class="eyebrow">Frequently Asked Questions</p>
+        <h2>Questions, <em>answered</em></h2>
       </div>
-      <details><summary>Booking kitne pehle karni chahiye?</summary><p>Shaadi ke liye 2–3 mahine pehle best hai, taaki achha venue aur date mil jaye. Haldi, birthday jaise chhote function 2–3 hafte me bhi ho jate hain. Date paas hai to bhi call kar lo — koshish poori karte hain.</p></details>
-      <details><summary>Kya aap hamare city me aate hain?</summary><p>Hum Adawal, Jagdalpur (Bastar, Chhattisgarh) se hain aur Jagdalpur, Raipur, poore Chhattisgarh ke saath destination events ke liye poore India me kaam karte hain. WhatsApp par apna city batao, turant confirm karte hain.</p></details>
-      <details><summary>Khana (catering) bhi aap hi karte ho?</summary><p>Haan. North Indian, South Indian, Chinese, chaat counter, live counter — menu aapke budget aur taste ke hisaab se banta hai. Pehle tasting bhi karwa dete hain.</p></details>
-      <details><summary>Payment kaise hota hai?</summary><p>20% advance booking confirm karne par, 60% event se 7 din pehle, aur 20% setup ke baad. Payment UPI, bank transfer ya cash se kar sakte hain. Har event ke liye customised quotation milta hai — final price size, design, materials aur venue par nirbhar hai.</p></details>
-      <details><summary>Sirf decor chahiye, poora package nahi — hoga?</summary><p>Bilkul hoga. Sirf stage, sirf haldi setup, ya sirf DJ-sound — jo chahiye wahi lo. Chhote kaam ko bhi utni hi shaan se karte hain.</p></details>
+      <details><summary>How early should we book?</summary><p>For weddings, two to three months in advance is ideal to secure the best venues and dates. Smaller functions such as Haldi or birthdays can be arranged within two to three weeks. If your date is near, call us anyway — we will do our best.</p></details>
+      <details><summary>Do you travel to our city?</summary><p>We are based in Adawal, Jagdalpur (Bastar, Chhattisgarh) and serve Jagdalpur, Raipur and all of Chhattisgarh, along with destination events anywhere in India. Share your city on WhatsApp and we will confirm right away.</p></details>
+      <details><summary>Do you also handle catering?</summary><p>Yes. North Indian, South Indian, Chinese, chaat and live counters — the menu is designed around your budget and taste, with a tasting arranged in advance.</p></details>
+      <details><summary>How does payment work?</summary><p>20% advance to confirm the booking, 60% seven days before the event, and the 20% balance after setup is complete. We accept UPI, bank transfer and cash. Every event receives a customised quotation — the final price depends on size, design, materials and venue.</p></details>
+      <details><summary>Can we book decor only, without a full package?</summary><p>Absolutely. Book just the stage, just the Haldi setup, or just DJ and sound — choose exactly what you need. Smaller bookings receive the same care and finish.</p></details>
     </div>
 
     <div class="form-card" id="enquiry">
-      <h3>Date book karein</h3>
-      <p>Form bharo, seedha WhatsApp par message ban jayega. Jawab usi din milta hai.</p>
+      <h3>Book Your Date</h3>
+      <p>Complete the form and it opens as a ready WhatsApp message. We reply the same day.</p>
       <form id="enqForm" novalidate>
         <div class="f-grid">
-          <div class="field"><label for="fName">Aapka Naam *</label><input id="fName" name="name" placeholder="e.g. Rahul Sharma" autocomplete="name"></div>
+          <div class="field"><label for="fName">Your Name *</label><input id="fName" name="name" placeholder="e.g. Rahul Sharma" autocomplete="name"></div>
           <div class="field"><label for="fPhone">Mobile Number *</label><input id="fPhone" name="phone" placeholder="98XXXXXXXX" inputmode="tel" autocomplete="tel"></div>
           <div class="field"><label for="fType">Event</label>
-            <select id="fType" name="event"><option>Shaadi / Wedding</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Reception</option><option>Destination Wedding</option><option>Corporate Event</option><option>Birthday / Anniversary</option><option>Anniversary</option><option>Baby Shower / God Bharai</option><option>Engagement</option><option>Ganesh Pandal</option><option>Kuch Aur</option></select></div>
+            <select id="fType" name="event"><option>Wedding</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Reception</option><option>Destination Wedding</option><option>Corporate Event</option><option>Birthday / Anniversary</option><option>Anniversary</option><option>Baby Shower / God Bharai</option><option>Engagement</option><option>Ganesh Pandal</option><option>Something Else</option></select></div>
           <div class="field"><label for="fDate">Event Date</label><input id="fDate" name="date" type="date"></div>
-          <div class="field"><label for="fCity">City</label><input id="fCity" name="city" placeholder="Apna sheher"></div>
-          <div class="field"><label for="fGuests">Mehmaan (andaaza)</label>
-            <select id="fGuests" name="guests"><option>100 se kam</option><option selected>100 – 300</option><option>300 – 600</option><option>600 – 1000</option><option>1000 se zyada</option></select></div>
-          <div class="field full"><label for="fMsg">Kuch khaas baat?</label><textarea id="fMsg" name="message" placeholder="e.g. Palace theme chahiye, budget lagbhag 5 lakh hai…"></textarea></div>
+          <div class="field"><label for="fCity">City</label><input id="fCity" name="city" placeholder="Your city"></div>
+          <div class="field"><label for="fGuests">Guests (approx.)</label>
+            <select id="fGuests" name="guests"><option>Under 100</option><option selected>100 – 300</option><option>300 – 600</option><option>600 – 1000</option><option>Over 1000</option></select></div>
+          <div class="field full"><label for="fMsg">Anything special?</label><textarea id="fMsg" name="message" placeholder="e.g. We would love a palace theme; our budget is around ₹5 lakh…"></textarea></div>
         </div>
-        <p class="err" id="formErr">Naam aur sahi mobile number bhar dein, phir bhejein.</p>
-        <button class="btn btn-wa" type="submit">WhatsApp Par Enquiry Bhejein</button>
-        <p class="form-note">Call karna hai? <a href="tel:+919770083866" style="font-weight:800;color:var(--gold)">+91 97700 83866</a> · WhatsApp: 97700 83866 / 70007 71928</p>
+        <p class="err" id="formErr">Please enter your name and a valid mobile number.</p>
+        <button class="btn btn-wa" type="submit">Send Enquiry on WhatsApp</button>
+        <p class="form-note">Prefer to call? <a href="tel:+919770083866" style="font-weight:800;color:var(--gold)">+91 97700 83866</a> · WhatsApp: 97700 83866 / 70007 71928</p>
       </form>
     </div>
   </div>
@@ -472,42 +500,42 @@ footer a:hover{color:var(--gold2)}
     <div class="foot">
       <div>
         <a class="logo" href="#top"><img src="img/phoolghar-logo.webp" alt="Phoolghar.co logo"><span style="color:inherit">PHOOLGHAR<span>✦</span><small>EVENTS &amp; WEDDINGS</small></span></a>
-        <p style="margin-top:1rem;max-width:22rem">Haldi se Reception tak, har jashn ki poori zimmedari — taaki family sirf enjoy kare.</p>
+        <p style="margin-top:1rem;max-width:22rem">From Haldi to Reception, complete responsibility for every celebration — so your family can simply enjoy.</p>
       </div>
       <div>
         <h4>Services</h4>
-        <a href="#services">Shaadi / Wedding</a><a href="#services">Haldi · Mehndi · Sangeet</a>
+        <a href="#services">Weddings</a><a href="#services">Haldi · Mehndi · Sangeet</a>
         <a href="#services">Destination Wedding</a><a href="#services">Corporate Events</a><a href="#services">Birthday &amp; Anniversary</a>
       </div>
       <div>
-        <h4>Sampark</h4>
+        <h4>Contact</h4>
         <a href="tel:+919770083866">Call: +91 97700 83866</a>
-        <a data-wa="Namaste! Mujhe event planning ke baare me jaanna hai." href="#">WhatsApp: 97700 83866</a>
+        <a data-wa="Hello Phoolghar! I would like to know more about your event planning services." href="#">WhatsApp: 97700 83866</a>
         <a href="https://wa.me/917000771928" target="_blank" rel="noopener">WhatsApp 2: 70007 71928</a>
         <a href="mailto:abhiiishek143@gmail.com">abhiiishek143@gmail.com</a>
         <a href="https://www.instagram.com/phoolghar.co" target="_blank" rel="noopener">Instagram: @phoolghar.co</a>
         <a href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">Instagram Reel</a>
         <p style="margin-top:.6rem;font-size:.9rem">Adawal, Jagdalpur, Bastar, Chhattisgarh</p>
-        <a href="#enquiry">Date Book Karein</a>
+        <a href="#enquiry">Book Your Date</a>
       </div>
     </div>
-    <div class="placeholder-note">✦ <b>Booking Terms:</b> 20% advance booking confirm karne par, 60% event se 7 din pehle, 20% setup ke baad. Payment: UPI / Bank Transfer / Cash. Har event ke liye customised quotation — final price size, design, materials aur venue par nirbhar hai.</div>
+    <div class="placeholder-note">✦ <b>Booking Terms:</b> 20% advance to confirm the booking, 60% seven days before the event, and the 20% balance after setup. Payment via UPI, bank transfer or cash. Every event receives a customised quotation — the final price depends on size, design, materials and venue.</div>
   </div>
 <div class="wrap" style="padding-bottom:1.2rem;font-size:.75rem;opacity:.65">Haldi ceremony photo: Pexels</div>
 </footer>
 
-<a class="wa-float" data-wa="Namaste! Mujhe apne event ke baare me baat karni hai." href="#" aria-label="WhatsApp par baat karein">
+<a class="wa-float" data-wa="Hello Phoolghar! I would like to discuss my event." href="#" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5 2.4 7L5 29l7.3-1.9c1.2.6 2.4.9 3.7.9 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.6c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.2-3.7-.8-3.1-1.2-5.1-4.4-5.3-4.6-.1-.2-1.2-1.7-1.2-3.2s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.6l1 2.4c.1.2.1.4 0 .6l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.6.1.8-.1l1.1-1.3c.2-.3.5-.2.8-.1l2.3 1.1c.3.2.6.3.6.4.1.2.1.8-.3 1.7z"/></svg>
 </a>
 <nav class="mobile-bar">
   <a href="tel:+919770083866">📞 Call</a>
-  <a class="wa" data-wa="Namaste! Mujhe apne event ke baare me baat karni hai." href="#">WhatsApp</a>
-  <a class="gold" href="#enquiry">Date Book</a>
+  <a class="wa" data-wa="Hello Phoolghar! I would like to discuss my event." href="#">WhatsApp</a>
+  <a class="gold" href="#enquiry">Book Date</a>
 </nav>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo badi dekhein">
-  <button class="lb-close" id="lbClose" aria-label="Band karein">✕</button>
-  <div><img id="lbImg" src="img/2bed57329c.webp" alt="Badi photo"><p class="cap" id="lbCap"></p></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="View photograph">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <div><img id="lbImg" src="img/2bed57329c.webp" alt="Enlarged photograph"><p class="cap" id="lbCap"></p></div>
 </div>
 
 <script>
@@ -520,58 +548,58 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
 
 /* ===== data ===== */
 var SERVICES = [
-  {img:"img/wedding-stage.webp", alt:"Shaadi ka stage", title:"Shaadi / Wedding", desc:"Mandap, stage, entry aur poori wedding decoration — shaan ke saath.", price:"₹1,10,000"},
-  {img:"img/haldi-ceremony.webp", alt:"Haldi sajawat", title:"Haldi Ceremony", desc:"Gende ke phool, peeli sajawat aur haldi setup.", price:"₹45,000"},
-  {img:"img/floral-wall.webp", alt:"Mehndi sajawat", title:"Mehndi Ceremony", desc:"Rang-birangi mehndi decoration aur photo setup.", price:"₹45,000"},
-  {img:"img/dj-laser.webp", alt:"Sangeet night", title:"Sangeet", desc:"Stage, lights, DJ setup aur sangeet night decoration.", price:"₹60,000"},
-  {img:"img/birthday-decor.webp", alt:"Birthday sajawat", title:"Birthday", desc:"Theme decoration, cake table aur photo corner.", price:"₹4,999"},
-  {img:"img/heart-roses.webp", alt:"Anniversary sajawat", title:"Anniversary", desc:"Romantic theme decoration aur celebration setup.", price:"₹4,999"},
-  {img:"img/baby-shower.webp", alt:"Baby shower sajawat", title:"Baby Shower / God Bharai", desc:"Pyara sa theme setup god bharai aur baby shower ke liye.", price:"₹7,999"},
-  {img:"img/amar-jaspreet.webp", alt:"Engagement stage", title:"Engagement", desc:"Ring ceremony stage, backdrop aur entry decoration.", price:"₹30,000"},
-  {img:"img/stage-concert.webp", alt:"Corporate event", title:"Corporate Events", desc:"Office function, annual day aur corporate decoration.", price:"₹9,999"},
-  {img:"img/ganesh-pandal.webp", alt:"Ganesh pandal", title:"Ganesh Pandal", desc:"Bhavya Ganesh pandal decoration.", price:"₹85,000"},
-  {img:"img/elephant-entrance.webp", alt:"Destination wedding", title:"Destination Weddings", desc:"Jagdalpur, Raipur, Chhattisgarh aur poore India me destination events.", price:"₹9,99,999"}
+  {img:"img/wedding-stage.webp", alt:"Wedding stage decor", title:"Wedding", desc:"Mandap, stage, grand entry and complete wedding decor, finished with grandeur.", price:"₹1,10,000"},
+  {img:"img/haldi-ceremony.webp", alt:"Haldi ceremony decor", title:"Haldi Ceremony", desc:"Marigold florals, sunshine-yellow drapes and a complete Haldi setup.", price:"₹45,000"},
+  {img:"img/floral-wall.webp", alt:"Mehndi ceremony decor", title:"Mehndi Ceremony", desc:"Vibrant Mehndi decor with styled photo corners.", price:"₹45,000"},
+  {img:"img/dj-laser.webp", alt:"Sangeet night", title:"Sangeet", desc:"Stage, lighting, DJ setup and full Sangeet-night styling.", price:"₹60,000"},
+  {img:"img/birthday-decor.webp", alt:"Birthday decor", title:"Birthday", desc:"Themed decor, styled cake table and photo corner.", price:"₹4,999"},
+  {img:"img/heart-roses.webp", alt:"Anniversary decor", title:"Anniversary", desc:"Romantic themed decor and celebration styling.", price:"₹4,999"},
+  {img:"img/baby-shower.webp", alt:"Baby shower decor", title:"Baby Shower / God Bharai", desc:"A tender themed setup for God Bharai and baby showers.", price:"₹7,999"},
+  {img:"img/amar-jaspreet.webp", alt:"Engagement stage", title:"Engagement", desc:"Ring-ceremony stage, designer backdrop and entry decor.", price:"₹30,000"},
+  {img:"img/stage-concert.webp", alt:"Corporate event", title:"Corporate Events", desc:"Office celebrations, annual days and corporate decor.", price:"₹9,999"},
+  {img:"img/ganesh-pandal.webp", alt:"Ganesh pandal", title:"Ganesh Pandal", desc:"Majestic Ganesh pandal decor.", price:"₹85,000"},
+  {img:"img/elephant-entrance.webp", alt:"Destination wedding", title:"Destination Weddings", desc:"Destination celebrations in Jagdalpur, Raipur, Chhattisgarh and across India.", price:"₹9,99,999"}
 ];
 var GALLERY = [
-  {img:"img/wedding-stage.webp", cap:"Wedding Stage", cat:"wedding", cls:"wide tall", alt:"Phoolon se sajaa wedding stage"},
+  {img:"img/wedding-stage.webp", cap:"Wedding Stage", cat:"wedding", cls:"wide tall", alt:"Floral wedding stage"},
   {img:"img/flower-home-decor.webp", cap:"Flower Home Décor", cat:"wedding", cls:"tall", alt:"Phoolghar.co flower home decor"},
-  {img:"img/elephant-entrance.webp", cap:"Grand Entrance", cat:"wedding", cls:"wide", alt:"Haathi wali phoolon ki grand entrance sajawat"},
-  {img:"img/haldi-ceremony.webp", cap:"Haldi Ceremony", cat:"function", cls:"wide", alt:"Haldi ceremony setup, gende ke phool aur peeli sajawat"},
-  {img:"img/welcome-wall.webp", cap:"Welcome Wall", cat:"wedding", cls:"wide", alt:"Shaadi ki welcome photo wall"},
-  {img:"img/mandap-decor.webp", cap:"Mandap Decor", cat:"wedding", cls:"", alt:"Safed mandap aur phoolon ki sajawat"},
-  {img:"img/heart-floral.webp", cap:"Heart Floral Setup", cat:"wedding", cls:"tall", alt:"Dil ke aakaar ki phoolon wali sajawat"},
-  {img:"img/amar-jaspreet.webp", cap:"Amar & Jaspreet", cat:"wedding", cls:"wide", alt:"Amar aur Jaspreet ki welcome sajawat"},
-  {img:"img/ganesh-pandal.webp", cap:"Ganesh Pandal", cat:"function", cls:"tall", alt:"Ganesh pandal ki bhavya sajawat"},
-  {img:"img/baby-shower.webp", cap:"Baby Shower", cat:"party", cls:"wide", alt:"Krishna theme baby shower sajawat"},
-  {img:"img/garba-canopy.webp", cap:"Garba Night", cat:"function", cls:"wide", alt:"Garba night canopy aur lights"},
-  {img:"img/birthday-ring.webp", cap:"Birthday Setup", cat:"party", cls:"tall", alt:"Safed phoolon ka birthday ring setup"},
-  {img:"img/heart-roses.webp", cap:"Heart of Roses", cat:"wedding", cls:"wide", alt:"Laal gulabon ka dil wala setup"},
-  {img:"img/dholida-entrance.webp", cap:"Dholida Entrance", cat:"function", cls:"wide", alt:"Dholida entrance gate sajawat"},
-  {img:"img/canopy-seating.webp", cap:"Canopy Seating", cat:"wedding", cls:"wide", alt:"Laal safed canopy ke neeche baithak sajawat"},
-  {img:"img/floral-wall.webp", cap:"Floral Wall", cat:"wedding", cls:"tall", alt:"Deewaar par phoolon ki sajawat"},
-  {img:"img/birthday-decor.webp", cap:"Birthday Decor", cat:"party", cls:"tall", alt:"Happy birthday balloon sajawat"},
-  {img:"img/dining-decor.webp", cap:"Dining Setup", cat:"wedding", cls:"tall", alt:"Outdoor dining table sajawat"},
-  {img:"img/stage-concert.webp", cap:"Concert Stage", cat:"party", cls:"tall", alt:"Concert stage lights"},
-  {img:"img/aerial-stage.webp", cap:"Aerial Event View", cat:"party", cls:"wide", alt:"Upar se event stage ka nazara"},
-  {img:"img/dj-laser.webp", cap:"DJ & Laser Night", cat:"party", cls:"tall", alt:"DJ laser lights wala event"},
-  {img:"img/table-floral.webp", cap:"Table Florals", cat:"wedding", cls:"tall", alt:"Table par safed phoolon ki sajawat"},
-  {img:"img/temple-decor.webp", cap:"Temple Decor", cat:"function", cls:"tall", alt:"Mandir ki roshni aur phool sajawat"},
+  {img:"img/elephant-entrance.webp", cap:"Grand Entrance", cat:"wedding", cls:"wide", alt:"Grand floral entrance with elephant motif"},
+  {img:"img/haldi-ceremony.webp", cap:"Haldi Ceremony", cat:"function", cls:"wide", alt:"Haldi ceremony setup with marigolds and yellow drapes"},
+  {img:"img/welcome-wall.webp", cap:"Welcome Wall", cat:"wedding", cls:"wide", alt:"Wedding welcome photo wall"},
+  {img:"img/mandap-decor.webp", cap:"Mandap Decor", cat:"wedding", cls:"", alt:"White mandap with floral decor"},
+  {img:"img/heart-floral.webp", cap:"Heart Floral Setup", cat:"wedding", cls:"tall", alt:"Heart-shaped floral installation"},
+  {img:"img/amar-jaspreet.webp", cap:"Amar & Jaspreet", cat:"wedding", cls:"wide", alt:"Welcome decor for Amar and Jaspreet"},
+  {img:"img/ganesh-pandal.webp", cap:"Ganesh Pandal", cat:"function", cls:"tall", alt:"Majestic Ganesh pandal decor"},
+  {img:"img/baby-shower.webp", cap:"Baby Shower", cat:"party", cls:"wide", alt:"Krishna-themed baby shower decor"},
+  {img:"img/garba-canopy.webp", cap:"Garba Night", cat:"function", cls:"wide", alt:"Garba night canopy and lights"},
+  {img:"img/birthday-ring.webp", cap:"Birthday Setup", cat:"party", cls:"tall", alt:"White floral birthday ring setup"},
+  {img:"img/heart-roses.webp", cap:"Heart of Roses", cat:"wedding", cls:"wide", alt:"Heart installation of red roses"},
+  {img:"img/dholida-entrance.webp", cap:"Dholida Entrance", cat:"function", cls:"wide", alt:"Dholida entrance gate decor"},
+  {img:"img/canopy-seating.webp", cap:"Canopy Seating", cat:"wedding", cls:"wide", alt:"Seating beneath a red and white canopy"},
+  {img:"img/floral-wall.webp", cap:"Floral Wall", cat:"wedding", cls:"tall", alt:"Floral wall installation"},
+  {img:"img/birthday-decor.webp", cap:"Birthday Decor", cat:"party", cls:"tall", alt:"Birthday balloon decor"},
+  {img:"img/dining-decor.webp", cap:"Dining Setup", cat:"wedding", cls:"tall", alt:"Outdoor dining table styling"},
+  {img:"img/stage-concert.webp", cap:"Concert Stage", cat:"party", cls:"tall", alt:"Concert stage lighting"},
+  {img:"img/aerial-stage.webp", cap:"Aerial Event View", cat:"party", cls:"wide", alt:"Aerial view of an event stage"},
+  {img:"img/dj-laser.webp", cap:"DJ & Laser Night", cat:"party", cls:"tall", alt:"DJ event with laser lighting"},
+  {img:"img/table-floral.webp", cap:"Table Florals", cat:"wedding", cls:"tall", alt:"White floral table arrangements"},
+  {img:"img/temple-decor.webp", cap:"Temple Decor", cat:"function", cls:"tall", alt:"Temple lighting and floral decor"},
   {img:"img/concert-stage.webp", cap:"Live Concert", cat:"party", cls:"", alt:"Live concert stage"},
-  {img:"img/rainbow-aerial.webp", cap:"Rainbow Canopy", cat:"party", cls:"tall", alt:"Rang-birangi canopy ka aerial view"},
-  {img:"img/church-decor.webp", cap:"Church Decor", cat:"wedding", cls:"tall", alt:"Church me safed phoolon ki sajawat"},
-  {img:"img/dining-red.webp", cap:"Evening Dining", cat:"wedding", cls:"wide", alt:"Shaam ki dining sajawat"},
-  {img:"img/tent-lights.webp", cap:"Tent Lights", cat:"party", cls:"wide", alt:"Tent aur rang-birangi lights"},
-  {img:"img/singer-live.webp", cap:"Live Singer", cat:"party", cls:"wide", alt:"Stage par live singer"},
-  {img:"img/arch-lights.webp", cap:"Arch Lights", cat:"party", cls:"tall", alt:"Roshni wale arch entrance"},
-  {img:"img/tree-lights.webp", cap:"Tree Lights", cat:"wedding", cls:"tall", alt:"Ped par fairy lights ki sajawat"}
+  {img:"img/rainbow-aerial.webp", cap:"Rainbow Canopy", cat:"party", cls:"tall", alt:"Aerial view of a colourful canopy"},
+  {img:"img/church-decor.webp", cap:"Church Decor", cat:"wedding", cls:"tall", alt:"White floral decor in a church"},
+  {img:"img/dining-red.webp", cap:"Evening Dining", cat:"wedding", cls:"wide", alt:"Evening dining decor"},
+  {img:"img/tent-lights.webp", cap:"Tent Lights", cat:"party", cls:"wide", alt:"Tent with colourful festoon lights"},
+  {img:"img/singer-live.webp", cap:"Live Singer", cat:"party", cls:"wide", alt:"Live singer on stage"},
+  {img:"img/arch-lights.webp", cap:"Arch Lights", cat:"party", cls:"tall", alt:"Illuminated arch entrance"},
+  {img:"img/tree-lights.webp", cap:"Tree Lights", cat:"wedding", cls:"tall", alt:"Fairy lights draped over trees"}
 ];
 var PACKAGES = [
-  {name:"Birthday Silver", for:"Birthday celebration ke liye", amt:"₹15,000", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance"]},
-  {name:"Birthday Gold", for:"Birthday celebration ke liye", amt:"₹40,000", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance"]},
-  {name:"Birthday Platinum", for:"Birthday celebration ke liye", amt:"₹1,00,000+", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance"]},
-  {name:"Wedding Silver", for:"Shaadi ke liye", amt:"On Request", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance, 60% event se 7 din pehle, 20% setup ke baad"]},
-  {name:"Wedding Gold", for:"Shaadi ke liye", amt:"₹6,00,000", hot:true, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance, 60% event se 7 din pehle, 20% setup ke baad"]},
-  {name:"Wedding Platinum", for:"Shaadi ke liye", amt:"₹10,00,000", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance, 60% event se 7 din pehle, 20% setup ke baad"]}
+  {name:"Birthday Silver", for:"For birthday celebrations", amt:"₹15,000", hot:false, feats:["Themed birthday decoration","Designer backdrop","Balloon decoration","Cake table styling","Welcome area and props"]},
+  {name:"Birthday Gold", for:"For birthday celebrations", amt:"₹40,000", hot:false, feats:["Premium theme-based decoration","Designer stage and backdrop","Balloon and floral arrangements","Entrance decoration","Cake and dessert table styling","Photo booth setup"]},
+  {name:"Birthday Platinum", for:"For birthday celebrations", amt:"₹1,00,000+", hot:false, feats:["Luxury customised theme","Grand stage and backdrop design","Premium floral installations","Designer entrance and luxury seating","Themed photo booth","Premium lighting and complete venue styling"]},
+  {name:"Wedding Silver", for:"Includes Haldi, Mehndi, Sangeet and Reception", amt:"Price on Request", hot:false, feats:["Wedding tent, stage and backdrop","Floral and fabric decoration","Venue lighting and DJ setup","Entrance and mandap decoration","Guest seating and event coordination"]},
+  {name:"Wedding Gold", for:"Includes Haldi, Mehndi, home decor, Tilak and Reception", amt:"₹6,00,000", hot:true, feats:["Everything in Wedding Silver, plus:","Premium decor and enhanced florals","Special bride and groom entry with SFX","Seating for 200+ guests","Professional anchor / host","Enhanced stage, lighting and DJ experience"]},
+  {name:"Wedding Platinum", for:"Includes carnival Haldi, Mehndi, home decor, Sangeet, Reception and Tilak", amt:"₹10,00,000", hot:false, feats:["Everything in Wedding Gold, plus:","Grand Baraat on Wheels","Dry catering arrangements","Professional makeup artist","Dedicated event management team","Seating for 500+ guests","Luxury entrance, SFX and hospitality"]}
 ];
 var REVIEWS = [
   {q:"“Best floral work was done for my wedding event by you guys loved it!!”", n:"Rajbeer Shrivastava", w:"Phoolghar Customer"},
@@ -586,8 +614,8 @@ SERVICES.forEach(function(s){
   el.className = "svc tilt";
   el.innerHTML = '<div class="ph"><img src="'+s.img+'" alt="'+s.alt+'" loading="lazy"></div>' +
     '<div class="bd"><h3>'+s.title+'</h3><p>'+s.desc+'</p>' +
-    '<div class="row"><span class="price-chip"><small>Shuruaat</small> '+s.price+'</span>' +
-    '<button class="go" aria-label="'+s.title+' ke liye enquiry">→</button></div></div><div class="glare"></div>';
+    '<div class="row"><span class="price-chip"><small>Starting at</small> '+s.price+'</span>' +
+    '<button class="go" aria-label="Enquire about '+s.title+'">→</button></div></div><div class="glare"></div>';
   el.querySelector(".go").addEventListener("click", function(){
     var sel = document.getElementById("fType");
     for (var i=0;i<sel.options.length;i++){ if (s.title.indexOf(sel.options[i].text.split(" ")[0])>-1){ sel.selectedIndex=i; break; } }
@@ -629,23 +657,23 @@ var pkgGrid = document.getElementById("pkgGrid");
 PACKAGES.forEach(function(p){
   var el = document.createElement("article");
   el.className = "pkg tilt" + (p.hot ? " hot" : "");
-  el.innerHTML = (p.hot ? '<span class="tag">SABSE POPULAR</span>' : '') +
+  el.innerHTML = (p.hot ? '<span class="tag">MOST POPULAR</span>' : '') +
     '<h3>'+p.name+'</h3><p class="for">'+p.for+'</p>' +
-    '<div class="amt">'+p.amt+' <small>se shuru</small></div><ul>' +
+    '<div class="amt">'+p.amt+(p.amt.indexOf('Request')>-1?'':' <small>starting at</small>')+'</div><ul>' +
     p.feats.map(function(x){ return "<li>"+x+"</li>"; }).join("") + '</ul>' +
     '<a class="btn '+(p.hot ? "btn-gold" : "btn-line")+'" target="_blank" rel="noopener" href="'+
-      waLink("Namaste! Mujhe '"+p.name+"' package ("+p.amt+" se shuru) ke baare me jaanna hai.")+'">Ye Package Chahiye</a><div class="glare"></div>';
+      waLink("Hello Phoolghar! I would like to know more about the '"+p.name+"' package ("+p.amt+").")+'">Enquire About This Package</a><div class="glare"></div>';
   pkgGrid.appendChild(el);
 });
 
 /* ===== marquee ===== */
-var words = ["HALDI","MEHNDI","SANGEET","SHAADI","RECEPTION","CORPORATE","BIRTHDAY","DESTINATION"];
+var words = ["HALDI","MEHNDI","SANGEET","WEDDINGS","RECEPTION","CORPORATE","BIRTHDAYS","DESTINATION"];
 var seq = words.map(function(w){ return "<span>"+w+"</span><i>✦</i>"; }).join("");
 document.getElementById("marquee").innerHTML = seq + seq;
 
 /* ===== estimator ===== */
 var EST = [
-  {name:"Shaadi", base:110000}, {name:"Haldi / Mehndi", base:45000}, {name:"Sangeet", base:60000},
+  {name:"Wedding", base:110000}, {name:"Haldi / Mehndi", base:45000}, {name:"Sangeet", base:60000},
   {name:"Destination", base:999999}, {name:"Corporate", base:9999}, {name:"Birthday", base:4999}
 ];
 var estType = document.getElementById("estType"), curType = 0, curStyle = 1, curFn = 3;
@@ -674,7 +702,7 @@ function fmtINR(n){
 }
 function calcEst(){
   var guests = parseInt(guestsEl.value, 10);
-  document.getElementById("guestVal").textContent = guests + " mehmaan";
+  document.getElementById("guestVal").textContent = guests + " guests";
   document.getElementById("fnVal").textContent = curFn;
   var guestFactor = 1 + Math.max(0, guests - 300) / 900;
   var fnFactor = 1 + (curFn - 1) * 0.32;
@@ -683,9 +711,9 @@ function calcEst(){
   document.getElementById("estBig").textContent = fmtINR(lo) + " – " + fmtINR(hi);
   var styleName = curStyle === 0.8 ? "Classic" : (curStyle === 1 ? "Premium" : "Royal");
   document.getElementById("estWa").href = waLink(
-    "Namaste! Maine website par estimate nikala hai:\n• Event: " + EST[curType].name +
-    "\n• Mehmaan: " + guests + "\n• Function: " + curFn + "\n• Style: " + styleName +
-    "\n• Andaaza: " + fmtINR(lo) + " – " + fmtINR(hi) + "\nPakka quote bhej dijiye.");
+    "Hello Phoolghar! I used the estimator on your website:\n• Event: " + EST[curType].name +
+    "\n• Guests: " + guests + "\n• Functions: " + curFn + "\n• Style: " + styleName +
+    "\n• Estimate: " + fmtINR(lo) + " – " + fmtINR(hi) + "\nPlease share a confirmed quotation.");
 }
 calcEst();
 
@@ -720,17 +748,17 @@ document.getElementById("enqForm").addEventListener("submit", function(e){
   var err = document.getElementById("formErr");
   if (!name || phone.length < 10){ err.style.display = "block"; return; }
   err.style.display = "none";
-  var lines = ["Namaste! Mera naam " + name + " hai.",
+  var lines = ["Hello Phoolghar! My name is " + name + ".",
     "Event: " + document.getElementById("fType").value];
   var date = document.getElementById("fDate").value;
   if (date) lines.push("Date: " + new Date(date + "T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}));
   var city = document.getElementById("fCity").value.trim();
   if (city) lines.push("City: " + city);
-  lines.push("Mehmaan: " + document.getElementById("fGuests").value);
-  lines.push("Mera number: " + phone);
+  lines.push("Guests: " + document.getElementById("fGuests").value);
+  lines.push("My number: " + phone);
   var msg = document.getElementById("fMsg").value.trim();
   if (msg) lines.push("Note: " + msg);
-  lines.push("Kripya estimate aur details bhej dijiye.");
+  lines.push("Please share an estimate and further details.");
   try{ var leads=JSON.parse(localStorage.getItem('pg_leads')||'[]');
     leads.unshift({name:name,phone:phone,event:document.getElementById("fType").value,date:date||'',city:city||'',guests:document.getElementById("fGuests").value,message:msg||'',status:'New',created:new Date().toISOString().slice(0,10)});
     localStorage.setItem('pg_leads',JSON.stringify(leads)); }catch(e){}
@@ -793,9 +821,6 @@ document.querySelectorAll("[data-count]").forEach(function(el){
   }
   requestAnimationFrame(tick);
 });
-</script>
-<script>
-document.addEventListener('submit',function(e){try{var f=e.target;var d={};new FormData(f).forEach(function(v,k){d[k]=v});d._subject='Phoolghar Website Enquiry';d.source='phoolghar-website';fetch('https://firestore.googleapis.com/v1/projects/klinixy-68521/databases/(default)/documents/phoolgharLeads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(d).map(function(e){return[e[0],{stringValue:String(e[1])}]}).concat([['createdAt',{stringValue:new Date().toISOString()}],['status',{stringValue:'New'}]]))})}).catch(function(){});fetch('https://formsubmit.co/ajax/ujjwalsvs123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).catch(function(){});}catch(err){}},true);
 </script>
 <a href="planner/editor" style="position:fixed;right:16px;bottom:86px;z-index:999;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 12px 28px #0006;font-family:system-ui">🎨 3D Event Planner</a></body>
 </html>

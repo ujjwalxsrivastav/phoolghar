@@ -33,16 +33,16 @@ header a{color:#be185d;font-weight:800;text-decoration:none;font-size:14px}
 .btn.ghost{background:#f5e6f0;color:#7c2d4e;flex:0 0 auto;padding:14px 16px}
 </style></head><body>
 <header><div><b>🌸 Phoolghar</b><small>Easy 3D Event Planner</small></div><a href="./">← Website</a></header>
-<div id="steps"><div class="step on" id="s1">1. Jagah Chuno</div><div class="step on" id="s2">2. Cheezein Rakho</div><div class="step" id="s3">3. 3D Dekho</div></div>
+<div id="steps"><div class="step on" id="s1">1. Choose a Venue</div><div class="step on" id="s2">2. Place Items</div><div class="step" id="s3">3. View in 3D</div></div>
 <div id="templates"></div>
 <div id="wrap"><div id="scene"></div>
-<div id="hint">👇 Neeche se cheez chuno, fir jagah par tap karo</div>
+<div id="hint">👇 Choose an item below, then tap the venue to place it</div>
 <div id="viewBtns"><button id="vTop" class="on" onclick="setView('top')">Upar<br>se</button><button id="v3d" onclick="setView('3d')">3D</button><button onclick="walk()">🚶<br>Chalo</button></div>
 <div id="selBar"><button onclick="rotateSel()">🔄 Ghumao</button><button onclick="scaleSel()">↔️ Bada/Chota</button><button onclick="delSel()">🗑️ Hatao</button></div>
 </div>
-<div id="tray"><h3>Cheezein — tap karke rakho 👇</h3><div id="objects"></div>
-<div id="actions"><button class="btn ghost" onclick="clearAll()">Saaf Karo</button>
-<button class="btn" onclick="shareWA()">💬 Ye Design WhatsApp Karo</button></div></div>
+<div id="tray"><h3>Items — tap to place 👇</h3><div id="objects"></div>
+<div id="actions"><button class="btn ghost" onclick="clearAll()">Clear All</button>
+<button class="btn" onclick="shareWA()">💬 Send This Design on WhatsApp</button></div></div>
 
 <script>
 var TEMPLATES=[
@@ -53,9 +53,9 @@ var TEMPLATES=[
 var OBJECTS=[
  {id:'stage',em:'🎤',name:'Stage'},{id:'mandap',em:'🛕',name:'Mandap'},{id:'dj',em:'🎧',name:'DJ'},
  {id:'food',em:'🍽️',name:'Khana Counter'},{id:'photo',em:'📸',name:'Photo Booth'},
- {id:'chairs',em:'🪑',name:'Kursiyan'},{id:'table',em:'🍰',name:'Round Table'},
+ {id:'chairs',em:'🪑',name:'Chairs'},{id:'table',em:'🍰',name:'Round Table'},
  {id:'gate',em:'🚪',name:'Entry Gate'},{id:'dance',em:'💃',name:'Dance Floor'},
- {id:'sofa',em:'🛋️',name:'Sofa Set'},{id:'lights',em:'💡',name:'Lights'},{id:'flowers',em:'🌸',name:'Phool Sajawat'}];
+ {id:'sofa',em:'🛋️',name:'Sofa Set'},{id:'lights',em:'💡',name:'Lights'},{id:'flowers',em:'🌸',name:'Floral Decor'}];
 
 var scene=new THREE.Scene();scene.background=new THREE.Color(0xfdf3e3);
 var camera=new THREE.PerspectiveCamera(50,1,.1,300);
@@ -115,12 +115,12 @@ var tplEl=document.getElementById('templates');
 TEMPLATES.forEach(function(t,i){var b=document.createElement('button');b.className='tpl'+(i===0?' on':'');
  b.innerHTML='<span class="em">'+t.em+'</span><b>'+t.name+'</b><small>'+t.size+'</small>';
  b.onclick=function(){document.querySelectorAll('.tpl').forEach(function(x){x.classList.remove('on')});b.classList.add('on');buildArea(t);
-  hint('✅ '+t.name+' taiyaar! Ab neeche se cheezein rakho')};tplEl.appendChild(b)});
+  hint('✅ '+t.name+' ready! Now place items from below')};tplEl.appendChild(b)});
 /* objects UI */
 var pending=null,objEl=document.getElementById('objects');
 OBJECTS.forEach(function(o){var b=document.createElement('button');b.className='obj';
  b.innerHTML='<span class="em">'+o.em+'</span><small>'+o.name+'</small>';
- b.onclick=function(){pending=o;hint('👆 Ab jagah par tap karo jahan '+o.name+' rakhna hai')};objEl.appendChild(b)});
+ b.onclick=function(){pending=o;hint('👆 Tap the venue where you want to place the '+o.name)};objEl.appendChild(b)});
 
 function hint(t){document.getElementById('hint').textContent=t}
 function setView(v){view=v;document.getElementById('vTop').classList.toggle('on',v==='top');
@@ -153,7 +153,7 @@ el.addEventListener('pointermove',function(e){if(!dragObj)return;moved=true;
 el.addEventListener('pointerup',function(e){
  if(pending){var hit=castAt(e);if(hit.point){var p=clampPos(hit.point);
    var o=makeObject(pending.id);o.position.set(p.x,0,p.z);scene.add(o);placed.push(o);select(o);
-   hint('✅ '+pending.name+' lag gaya! Aur rakho ya 3D dekho');pending=null}return}
+   hint('✅ '+pending.name+' placed! Add more or view in 3D');pending=null}return}
  if(dragObj&&!moved)select(dragObj);
  if(!dragObj&&!moved)select(null);
  dragObj=null});
@@ -162,9 +162,9 @@ function select(o){selected=o;document.getElementById('selBar').style.display=o?
 function rotateSel(){if(selected)selected.rotation.y+=Math.PI/4}
 function scaleSel(){if(selected){var s=selected.scale.x>=1.4?.8:selected.scale.x+.2;selected.scale.set(s,s,s)}}
 function delSel(){if(selected){scene.remove(selected);placed=placed.filter(function(p){return p!==selected});select(null)}}
-function clearAll(){placed.forEach(function(p){scene.remove(p)});placed=[];select(null);hint('Saaf ho gaya! Nayi sajawat shuru karo 🌸')}
+function clearAll(){placed.forEach(function(p){scene.remove(p)});placed=[];select(null);hint('Cleared! Start designing afresh 🌸')}
 function shareWA(){var names=placed.map(function(p){var o=OBJECTS.find(function(x){return x.id===p.userData.id});return o?o.name:p.userData.id});
- var txt=encodeURIComponent('Namaste Phoolghar! Maine apna event design banaya hai 🌸\nJagah: '+cur.name+' ('+cur.size+')\nCheezein: '+(names.join(', ')||'abhi sajawat baki hai')+'\nAisi hi sajawat chahiye, date book karni hai.');
+ var txt=encodeURIComponent('Hello Phoolghar! I designed my event in your 3D planner 🌸\nVenue: '+cur.name+' ('+cur.size+')\nItems: '+(names.join(', ')||'decor to be decided')+'\nI would like a similar setup — please help me book a date.');
  window.open('https://wa.me/919770083866?text='+txt,'_blank')}
 
 function resize(){var w=document.getElementById('wrap');renderer.setSize(w.clientWidth,w.clientHeight);
