@@ -1,257 +1,69 @@
 /* ==========================================================================
-   Phoolghar — Interactive Website Logic
-   All real services, packages, gallery, reviews, FAQs & enquiry flow
-   Preserves pg_leads localStorage schema for admin.html compatibility
+   Phoolghar — Interactive Website Logic (Live CMS + Firestore Leads Sync)
+   Reads live site config from PG.getConfig() (customized via admin.html)
+   Saves every enquiry to BOTH localStorage (pg_leads) & Firestore REST API
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const WA_NUMBER = '919770083866';
+  const PG = window.PG;
+  let CFG = PG.getConfig();
 
-  /* ---------------- Data ---------------- */
-  const SERVICES = [
-    {
-      name: 'Wedding Planning',
-      desc: 'Complete wedding planning & execution.',
-      price: '₹1,10,000',
-      img: 'img/service-wedding-luxury.jpg',
-      featured: true,
-    },
-    {
-      name: 'Haldi Ceremony',
-      desc: 'Vibrant, traditional & fun setups.',
-      price: '₹45,000',
-      img: 'img/haldi-ceremony.webp',
-      featured: true,
-    },
-    {
-      name: 'Mehndi Ceremony',
-      desc: 'Colorful decor with a modern touch.',
-      price: '₹45,000',
-      img: 'img/canopy-seating.webp',
-      featured: true,
-    },
-    {
-      name: 'Birthday Decoration',
-      desc: 'Themed & personalized birthday setups.',
-      price: '₹4,999',
-      img: 'img/service-birthday-luxury.jpg',
-      featured: true,
-    },
-    {
-      name: 'Anniversary Decoration',
-      desc: 'Romantic floral & candlelight styling.',
-      price: '₹4,999',
-      img: 'img/heart-roses.webp',
-    },
-    {
-      name: 'Baby Shower / God Bharai',
-      desc: 'Warm pastel themes for little beginnings.',
-      price: '₹7,999',
-      img: 'img/baby-shower.webp',
-    },
-    {
-      name: 'Engagement Decoration',
-      desc: 'Statement floral rings & couple stage.',
-      price: '₹30,000',
-      img: 'img/heart-floral.webp',
-    },
-    {
-      name: 'Sangeet Decoration',
-      desc: 'Lights, dance floor & grand stage production.',
-      price: '₹60,000',
-      img: 'img/garba-canopy.webp',
-    },
-    {
-      name: 'Corporate Events',
-      desc: 'Professional stage, branding & venue setup.',
-      price: '₹9,999',
-      img: 'img/stage-concert.webp',
-    },
-    {
-      name: 'Ganesh Pandal Decoration',
-      desc: 'Grand festive pandals & floral artistry.',
-      price: '₹85,000',
-      img: 'img/ganesh-pandal.webp',
-    },
-    {
-      name: 'Destination Weddings',
-      desc: 'End-to-end luxury production across India.',
-      price: '₹9,99,999',
-      img: 'img/elephant-entrance.webp',
-    },
-  ];
-
-  const PACKAGES = {
-    celebrations: [
-      {
-        name: 'Essential',
-        price: '₹4,999',
-        sub: 'Onwards',
-        features: [
-          'Themed Decoration',
-          'Basic Setup & Backdrop',
-          'Lighting & Ambience',
-          'On-ground Support',
-        ],
-        popular: false,
-      },
-      {
-        name: 'Celebration',
-        price: '₹45,000',
-        sub: 'Onwards',
-        features: [
-          'Customized Theme & Decor',
-          'Complete Event Setup',
-          'Lighting, Floral & Styling',
-          'On-site Coordination Team',
-        ],
-        popular: true,
-      },
-      {
-        name: 'Royal',
-        price: '₹1,25,000',
-        sub: 'Onwards',
-        features: [
-          'End-to-End Event Planning',
-          'Premium Decor & Florals',
-          'Stage, Seating & Guest Setup',
-          'Dedicated Event Manager',
-        ],
-        popular: false,
-      },
-    ],
-    weddings: [
-      {
-        name: 'Silver Wedding',
-        price: 'Price on Request',
-        sub: 'Custom Quote',
-        features: [
-          'Haldi · Mehndi · Sangeet · Reception',
-          'Tent, Stage & Mandap Decor',
-          'DJ Setup & Lighting',
-          'Guest Seating Arrangement',
-        ],
-        popular: false,
-      },
-      {
-        name: 'Gold Wedding',
-        price: '₹6,00,000',
-        sub: 'Onwards',
-        features: [
-          'Everything in Silver Wedding',
-          'Couple Entry + SFX Effects',
-          '200+ Luxury Guest Seating',
-          'Anchor / Host & Premium DJ',
-        ],
-        popular: true,
-      },
-      {
-        name: 'Platinum Wedding',
-        price: '₹10,00,000',
-        sub: 'Onwards',
-        features: [
-          'Everything in Gold Wedding',
-          'Baraat on Wheels & Makeup Artist',
-          '500+ Luxury Guest Seating',
-          'Complete End-to-End Production',
-        ],
-        popular: false,
-      },
-    ],
-  };
-
-  const GALLERY = [
-    { src: 'img/service-wedding-luxury.jpg', alt: 'Floral wedding aisle and illuminated stage', cat: 'weddings', featured: true },
-    { src: 'img/garba-canopy.webp', alt: 'Draped canopy lights and celebration seating', cat: 'lighting', featured: true },
-    { src: 'img/table-floral.webp', alt: 'Elegant floral table centerpiece and candles', cat: 'weddings', featured: true },
-    { src: 'img/heart-floral.webp', alt: 'Blush floral double heart couple backdrop', cat: 'weddings', featured: true },
-    { src: 'img/amar-jaspreet.webp', alt: 'Minimal ivory & gold wedding welcome backdrop', cat: 'weddings', featured: true },
-    { src: 'img/service-birthday-luxury.jpg', alt: 'Luxury gold & white birthday balloon arch', cat: 'birthdays' },
-    { src: 'img/haldi-ceremony.webp', alt: 'Traditional yellow marigold haldi ceremony setup', cat: 'haldi' },
-    { src: 'img/canopy-seating.webp', alt: 'Pastel draped canopy seating lounge', cat: 'haldi' },
-    { src: 'img/wedding-stage.webp', alt: 'Grand royal wedding reception stage', cat: 'weddings' },
-    { src: 'img/elephant-entrance.webp', alt: 'Grand floral elephant wedding entrance', cat: 'weddings' },
-    { src: 'img/mandap-decor.webp', alt: 'White and floral royal mandap decor', cat: 'weddings' },
-    { src: 'img/flower-home-decor.webp', alt: 'Soft pastel flower home entrance decor', cat: 'haldi' },
-    { src: 'img/welcome-wall.webp', alt: 'Custom couple photo welcome wall', cat: 'weddings' },
-    { src: 'img/baby-shower.webp', alt: 'Baby shower and God Bharai theme decor', cat: 'birthdays' },
-    { src: 'img/ganesh-pandal.webp', alt: 'Grand Ganesh pandal floral decoration', cat: 'lighting' },
-    { src: 'img/birthday-ring.webp', alt: 'Ivory floral heart ring birthday setup', cat: 'birthdays' },
-    { src: 'img/dholida-entrance.webp', alt: 'Vibrant Dholida themed sangeet entrance', cat: 'lighting' },
-    { src: 'img/floral-wall.webp', alt: 'Fresh vertical garden floral wall', cat: 'haldi' },
-    { src: 'img/arch-lights.webp', alt: 'Illuminated circular arch lights', cat: 'lighting' },
-    { src: 'img/dining-decor.webp', alt: 'Warm outdoor lawn dining decor', cat: 'weddings' },
-    { src: 'img/heart-roses.webp', alt: 'Red roses heart anniversary setup', cat: 'birthdays' },
-    { src: 'img/temple-decor.webp', alt: 'Traditional temple floral styling', cat: 'haldi' },
-    { src: 'img/tent-lights.webp', alt: 'Fairy lights canopy tent ceiling', cat: 'lighting' },
-    { src: 'img/tree-lights.webp', alt: 'Garden tree fairy lighting installation', cat: 'lighting' },
-    { src: 'img/aerial-stage.webp', alt: 'Aerial view of grand wedding venue setup', cat: 'lighting' },
-    { src: 'img/church-decor.webp', alt: 'White rose church wedding aisle decor', cat: 'weddings' },
-    { src: 'img/concert-stage.webp', alt: 'Live concert and sangeet stage lighting', cat: 'lighting' },
-    { src: 'img/dining-red.webp', alt: 'Evening banquet dining setup', cat: 'weddings' },
-    { src: 'img/dj-laser.webp', alt: 'Sangeet DJ laser and sound setup', cat: 'lighting' },
-    { src: 'img/rainbow-aerial.webp', alt: 'Colorful draped outdoor celebration venue', cat: 'haldi' },
-    { src: 'img/stage-concert.webp', alt: 'Corporate & live event stage setup', cat: 'lighting' },
-  ];
-
-  const REVIEWS = [
-    {
-      quote: '“Best floral work was done for my wedding event by you guys. The decor, coordination and attention to detail were just perfect!”',
-      name: 'Rajbeer Shrivastava',
-      meta: 'Wedding · Jagdalpur',
-      initials: 'RS',
-    },
-    {
-      quote: '“Bahut hi pyaara decoration — jitna expected tha, usse bhi accha. Our whole family couldn’t stop praising the stage and lighting.”',
-      name: 'Gautam Dewangan',
-      meta: 'Wedding Reception · Bastar',
-      initials: 'GD',
-    },
-    {
-      quote: '“Top notch services from enquiry to final execution. Stress-free planning and gorgeous floral setups right on time.”',
-      name: 'Kanchi Guru',
-      meta: 'Celebration · Jagdalpur',
-      initials: 'KG',
-    },
-    {
-      quote: '“Phoolghar transformed our venue into a dream celebration. Every corner felt thoughtful, warm and beautifully curated.”',
-      name: 'Ritika & Arjun',
-      meta: 'Haldi & Wedding · Raipur',
-      initials: 'RA',
-    },
-  ];
-
-  const FAQS = [
-    {
-      q: 'Do you provide end-to-end event planning?',
-      a: 'Yes! From concept design, florals, lighting, stage & mandap production to guest seating, anchors, DJs and on-ground coordination — we handle everything end-to-end.',
-    },
-    {
-      q: 'Can you customize the decor and theme?',
-      a: 'Absolutely. Every event is tailored to your colors, theme, venue size and budget. Share inspiration photos or try our 3D Stage Designer and we will build a custom plan.',
-    },
-    {
-      q: 'Do you handle small events like birthdays?',
-      a: 'Yes! Intimate birthdays, anniversaries and baby showers start at just ₹4,999 onwards, with the same care and finish we bring to grand weddings.',
-    },
-    {
-      q: 'Which locations do you operate in?',
-      a: 'We are based in Adawal, Jagdalpur (Bastar, Chhattisgarh) and serve Jagdalpur, Raipur, across Chhattisgarh, and destination weddings across India.',
-    },
-    {
-      q: 'How early should we book?',
-      a: 'For weddings we recommend booking 2–3 months ahead (peak season dates fill fast). Small celebrations can be booked 1–2 weeks in advance. Payment terms: 20% advance, 60% 7 days prior, 20% after setup.',
-    },
-  ];
-
-  /* ---------------- Helpers ---------------- */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   const ARROW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`;
   const CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  /* ---------------- Apply Live Config to Hero / Footer / Contact ---------------- */
+  function applyBranding() {
+    const b = CFG.business;
+    const h = CFG.hero;
+
+    const heroEyebrow = $('.hero .eyebrow');
+    if (heroEyebrow) heroEyebrow.textContent = h.eyebrow;
+
+    const heroH1 = $('.hero h1');
+    if (heroH1) heroH1.innerHTML = `${esc(h.titleLine1)}<span class="gold-italic">${esc(h.titleLine2)}</span>`;
+
+    const heroSub = $('.hero-sub');
+    if (heroSub) heroSub.textContent = h.subtitle;
+
+    const stats = $$('.hero-stats .stat-item');
+    if (stats[0]) { $('b', stats[0]).textContent = h.stat1Val; $('span', stats[0]).textContent = h.stat1Label; }
+    if (stats[1]) { $('b', stats[1]).textContent = h.stat2Val; $('span', stats[1]).textContent = h.stat2Label; }
+    if (stats[2]) { $('b', stats[2]).textContent = h.stat3Val; $('span', stats[2]).textContent = h.stat3Label; }
+
+    $$('.brand span').forEach(el => { el.textContent = b.name; });
+    const fTag = $('.footer-brand p');
+    if (fTag) fTag.textContent = b.tagline;
+
+    const reelBtn = $('.hero-ctas a.btn-outline');
+    if (reelBtn && b.reelUrl) reelBtn.href = b.reelUrl;
+
+    const contactList = $('.contact-list');
+    if (contactList) {
+      const tel = String(b.phone1 || '').replace(/\D/g, '');
+      contactList.innerHTML = `
+        <a href="tel:+${tel}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          ${esc(b.phone1)}
+        </a>
+        <a href="mailto:${esc(b.email)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+          ${esc(b.email)}
+        </a>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${esc(b.address)}
+        </span>`;
+    }
+  }
 
   /* ---------------- Header Scroll & Mobile Menu ---------------- */
   const header = $('#siteHeader');
@@ -280,26 +92,29 @@
   let showAllServices = false;
 
   function renderServices() {
-    const list = showAllServices ? SERVICES : SERVICES.filter(s => s.featured);
+    const all = CFG.services || [];
+    const featured = all.filter(s => s.featured);
+    const list = showAllServices ? all : (featured.length ? featured : all.slice(0, 4));
     svcGrid.innerHTML = list.map(s => `
-      <article class="svc-card reveal in" data-service="${s.name}" role="button" tabindex="0" aria-label="Enquire about ${s.name}">
+      <article class="svc-card reveal in" data-service="${esc(s.name)}" role="button" tabindex="0" aria-label="Enquire about ${esc(s.name)}">
         <div class="svc-media">
-          <img src="${s.img}" alt="${s.name}" loading="lazy">
+          <img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy">
         </div>
         <div class="svc-body">
           <div>
-            <h3>${s.name}</h3>
-            <p>${s.desc}</p>
-            <span class="svc-price-tag">Starting ${s.price}</span>
+            <h3>${esc(s.name)}</h3>
+            <p>${esc(s.desc)}</p>
+            <span class="svc-price-tag">Starting ${esc(s.price)}</span>
           </div>
           <span class="svc-arrow" aria-hidden="true">${ARROW_SVG}</span>
         </div>
       </article>
     `).join('');
 
+    toggleSvcBtn.style.display = all.length > featured.length ? 'inline-flex' : 'none';
     toggleSvcBtn.innerHTML = showAllServices
       ? `Show Featured Services`
-      : `View All ${SERVICES.length} Services <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`;
+      : `View All ${all.length} Services <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>`;
   }
 
   svcGrid.addEventListener('click', (e) => {
@@ -322,25 +137,23 @@
     renderServices();
   });
 
-  renderServices();
-
   /* ---------------- Packages ---------------- */
   const pkgCards = $('#pkgCards');
   const pkgTabs = $$('.pkg-tab');
   let activePkgGroup = 'celebrations';
 
   function renderPackages() {
-    const list = PACKAGES[activePkgGroup];
+    const list = (CFG.packages && CFG.packages[activePkgGroup]) || [];
     pkgCards.innerHTML = list.map(p => `
       <div class="pkg-card${p.popular ? ' popular' : ''}">
         ${p.popular ? '<span class="pkg-badge">Most Popular</span>' : ''}
-        <h3>${p.name}</h3>
-        <div class="pkg-price">${p.price}</div>
-        <span class="pkg-onwards">${p.sub}</span>
+        <h3>${esc(p.name)}</h3>
+        <div class="pkg-price">${esc(p.price)}</div>
+        <span class="pkg-onwards">${esc(p.sub || '')}</span>
         <ul class="pkg-list">
-          ${p.features.map(f => `<li>${CHECK_SVG}<span>${f}</span></li>`).join('')}
+          ${(p.features || []).map(f => `<li>${CHECK_SVG}<span>${esc(f)}</span></li>`).join('')}
         </ul>
-        <button class="btn ${p.popular ? 'btn-gold' : 'btn-outline'} btn-sm btn-block" type="button" data-pkg="${p.name} (${p.price})">
+        <button class="btn ${p.popular ? 'btn-gold' : 'btn-outline'} btn-sm btn-block" type="button" data-pkg="${esc(p.name)} (${esc(p.price)})">
           Enquire Now <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -361,8 +174,6 @@
     openEnquiryModal(btn.dataset.pkg);
   });
 
-  renderPackages();
-
   /* ---------------- Gallery & Lightbox ---------------- */
   const galleryGrid = $('#galleryGrid');
   const galleryFilters = $('#galleryFilters');
@@ -373,7 +184,8 @@
   let lbIndex = 0;
 
   function renderGallery() {
-    const base = galleryExpanded ? GALLERY : GALLERY.filter(p => p.featured);
+    const all = CFG.gallery || [];
+    const base = galleryExpanded ? all : all.filter(p => p.featured).slice(0, 5);
     currentVisiblePhotos = (galleryExpanded && galleryCat !== 'all')
       ? base.filter(p => p.cat === galleryCat)
       : base;
@@ -382,9 +194,9 @@
     galleryFilters.classList.toggle('show', galleryExpanded);
 
     galleryGrid.innerHTML = currentVisiblePhotos.map((p, i) => `
-      <div class="gal-item" data-index="${i}" role="button" tabindex="0" aria-label="Open photo: ${p.alt}">
-        <img src="${p.src}" alt="${p.alt}" loading="lazy">
-        <span class="gal-cap">${p.alt}</span>
+      <div class="gal-item" data-index="${i}" role="button" tabindex="0" aria-label="Open photo: ${esc(p.alt)}">
+        <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">
+        <span class="gal-cap">${esc(p.alt)}</span>
       </div>
     `).join('');
 
@@ -441,8 +253,6 @@
   $('#lbNext').addEventListener('click', (e) => { e.stopPropagation(); openLightbox(lbIndex + 1); });
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
-  renderGallery();
-
   /* ---------------- Testimonials Carousel ---------------- */
   const testText = $('#testText');
   const testName = $('#testName');
@@ -453,13 +263,15 @@
   let revTimer;
 
   function renderReview(idx) {
-    revIdx = (idx + REVIEWS.length) % REVIEWS.length;
-    const r = REVIEWS[revIdx];
+    const list = CFG.reviews || [];
+    if (!list.length) return;
+    revIdx = (idx + list.length) % list.length;
+    const r = list[revIdx];
     testText.textContent = r.quote;
     testName.textContent = r.name;
     testMeta.textContent = r.meta;
-    testAvatar.textContent = r.initials;
-    testDots.innerHTML = REVIEWS.map((_, i) =>
+    testAvatar.textContent = r.initials || r.name.slice(0, 2).toUpperCase();
+    testDots.innerHTML = list.map((_, i) =>
       `<button class="test-dot${i === revIdx ? ' active' : ''}" type="button" aria-label="View review ${i + 1}" data-idx="${i}"></button>`
     ).join('');
   }
@@ -478,22 +290,22 @@
     restartReviewTimer();
   });
 
-  renderReview(0);
-  restartReviewTimer();
-
   /* ---------------- FAQ Accordion ---------------- */
   const faqList = $('#faqList');
-  faqList.innerHTML = FAQS.map((f, i) => `
-    <div class="faq-item${i === 0 ? ' open' : ''}">
-      <button class="faq-q" type="button" aria-expanded="${i === 0}">
-        <span>${f.q}</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="faq-a" style="${i === 0 ? 'max-height:220px' : ''}">
-        <div class="faq-a-inner">${f.a}</div>
+  function renderFaqs() {
+    const list = CFG.faqs || [];
+    faqList.innerHTML = list.map((f, i) => `
+      <div class="faq-item${i === 0 ? ' open' : ''}">
+        <button class="faq-q" type="button" aria-expanded="${i === 0}">
+          <span>${esc(f.q)}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a" style="${i === 0 ? 'max-height:260px' : ''}">
+          <div class="faq-a-inner">${esc(f.a)}</div>
+        </div>
       </div>
-    </div>
-  `).join('');
+    `).join('');
+  }
 
   faqList.addEventListener('click', (e) => {
     const btn = e.target.closest('.faq-q');
@@ -515,7 +327,7 @@
     }
   });
 
-  /* ---------------- Enquiry Modal & Lead Saving ---------------- */
+  /* ---------------- Enquiry Modal & Lead Sync ---------------- */
   const enqModal = $('#enqModal');
   const enqForm = $('#enqForm');
   const enqFormWrap = $('#enqFormWrap');
@@ -523,18 +335,16 @@
   const fEvent = $('#fEvent');
   const fDate = $('#fDate');
 
-  // Populate event dropdown
-  const options = SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join('') +
-    `<option value="Essential (₹4,999)">Package: Essential (₹4,999)</option>
-     <option value="Celebration (₹45,000)">Package: Celebration (₹45,000)</option>
-     <option value="Royal (₹1,25,000)">Package: Royal (₹1,25,000)</option>
-     <option value="Silver Wedding (Price on Request)">Package: Silver Wedding</option>
-     <option value="Gold Wedding (₹6,00,000)">Package: Gold Wedding (₹6,00,000)</option>
-     <option value="Platinum Wedding (₹10,00,000)">Package: Platinum Wedding (₹10,00,000)</option>
-     <option value="Other / Custom">Other / Custom Event</option>`;
-  fEvent.innerHTML = `<option value="">Select event or package</option>${options}`;
+  function populateEventSelect() {
+    const svcOpts = (CFG.services || []).map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+    const pkgOpts = []
+      .concat((CFG.packages && CFG.packages.celebrations) || [])
+      .concat((CFG.packages && CFG.packages.weddings) || [])
+      .map(p => `<option value="${esc(p.name)} (${esc(p.price)})">Package: ${esc(p.name)} (${esc(p.price)})</option>`)
+      .join('');
+    fEvent.innerHTML = `<option value="">Select event or package</option>${svcOpts}${pkgOpts}<option value="Other / Custom">Other / Custom Event</option>`;
+  }
 
-  // Set default min date to today
   fDate.min = new Date().toISOString().split('T')[0];
 
   function openEnquiryModal(preselect = '') {
@@ -570,25 +380,36 @@
   enqModal.addEventListener('click', (e) => { if (e.target === enqModal) closeEnquiryModal(); });
   $('#enqDoneBtn').addEventListener('click', closeEnquiryModal);
 
-  enqForm.addEventListener('submit', (e) => {
+  enqForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const lead = {
       name: $('#fName').value.trim(),
       phone: $('#fPhone').value.trim(),
       event: fEvent.value,
       date: fDate.value,
+      city: '',
+      budget: 0,
+      status: 'New',
       notes: $('#fNotes').value.trim(),
       at: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
     };
 
-    try {
-      const saved = JSON.parse(localStorage.getItem('pg_leads') || '[]');
-      saved.push(lead);
-      localStorage.setItem('pg_leads', JSON.stringify(saved));
-    } catch (_) {}
+    // Save locally immediately so same-browser Admin always has it
+    const local = PG.getLocalLeads();
+    local.push(PG.normalizeLead(lead));
+    PG.saveLocalLeads(local);
+
+    // Push to Firestore REST API asynchronously so cross-device Admin fetches it
+    PG.createRemoteLead(lead).then(remoteId => {
+      if (remoteId) {
+        const updated = PG.getLocalLeads().filter(x => !(x.name === lead.name && x.phone === lead.phone && x.date === lead.date));
+        PG.saveLocalLeads(updated);
+      }
+    });
 
     const lines = [
-      'Hello Phoolghar! I would like to enquire about an event:',
+      `Hello ${CFG.business.name}! I would like to enquire about an event:`,
       `Name: ${lead.name}`,
       `Phone: ${lead.phone}`,
       `Event/Package: ${lead.event}`,
@@ -597,7 +418,8 @@
     if (lead.notes) lines.push(`Notes: ${lead.notes}`);
     lines.push('Please share a customised quotation.');
 
-    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const waNum = CFG.business.waNumber || '919770083866';
+    const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(lines.join('\n'))}`;
     $('#waDirectLink').href = waUrl;
     enqFormWrap.style.display = 'none';
     enqSuccess.style.display = 'block';
@@ -611,20 +433,19 @@
   const legalTitle = $('#legalTitle');
   const legalBody = $('#legalBody');
 
-  const LEGAL_TEXT = {
-    privacy: {
-      title: 'Privacy Policy',
-      body: 'Phoolghar respects your privacy. Enquiry details submitted on this website (name, phone number, event type and date) are stored locally in your browser to pre-fill your WhatsApp consultation and support our internal admin tracker. We never sell or share your personal details with third parties.',
-    },
-    terms: {
-      title: 'Terms & Conditions',
-      body: 'Indicative starting prices are subject to event size, venue, floral availability, and customization. Bookings are confirmed upon receipt of a 20% advance, 60% is due 7 days before production begins, and the remaining 20% is payable after setup completion via UPI, Bank Transfer, or Cash.',
-    },
-  };
-
   $$('[data-legal]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const data = LEGAL_TEXT[btn.dataset.legal];
+      const legalText = {
+        privacy: {
+          title: 'Privacy Policy',
+          body: `${CFG.business.name} respects your privacy. Enquiry details submitted on this website (name, phone number, event type and date) are used solely to respond to your booking request and manage enquiries in our CRM. We never sell or share your personal details with third parties.`,
+        },
+        terms: {
+          title: 'Terms & Conditions',
+          body: `Indicative starting prices are subject to event size, venue, floral availability, and customization. Payment terms: ${CFG.business.paymentTerms}.`,
+        },
+      };
+      const data = legalText[btn.dataset.legal];
       legalTitle.textContent = data.title;
       legalBody.textContent = data.body;
       legalModal.classList.add('open');
@@ -653,6 +474,36 @@
     } else if (lightbox.classList.contains('open')) {
       if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
       if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    }
+  });
+
+  /* ---------------- Initial Render + Remote CMS Sync ---------------- */
+  function renderAll() {
+    applyBranding();
+    renderServices();
+    renderPackages();
+    renderGallery();
+    renderReview(0);
+    renderFaqs();
+    populateEventSelect();
+  }
+
+  renderAll();
+  restartReviewTimer();
+
+  // Pull latest CMS config from Firestore if available
+  PG.loadConfigRemote().then(remoteCfg => {
+    if (remoteCfg) {
+      CFG = remoteCfg;
+      renderAll();
+    }
+  });
+
+  // Live update if Admin Panel edits config in another tab
+  window.addEventListener('storage', (e) => {
+    if (e.key === PG.STORAGE_KEYS.config) {
+      CFG = PG.getConfig();
+      renderAll();
     }
   });
 
