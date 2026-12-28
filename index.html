@@ -3,302 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phoolghar — Weddings & Celebrations | Jagdalpur</title>
-<meta name="description" content="Phoolghar — luxury wedding & event decor. Jagdalpur · Raipur · Destination India. 100+ events.">
+<title>Phoolghar — Weddings, Beautifully Handled | Jagdalpur</title>
+<meta name="description" content="Phoolghar — luxury wedding & event decor in Jagdalpur, Raipur and destination India. 5 years, 100+ events.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,800;0,900;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0a08;--bg2:#171008;--maroon:#5c0e1e;--maroon2:#8a1530;--gold:#d4af37;--gold2:#f3d27a;--cream:#fff6e5;--muted:#cbb99a}
 *{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0D0B09;--maroon:#6B1220;--gold:#C9A227;--gold2:#E8C766;--cream:#F5EFE3;--muted:#B8AC97;--card:#171310;--line:rgba(201,162,39,.25)}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--cream);font-family:Poppins,sans-serif;overflow-x:hidden}
-img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-h1,h2{font-family:"Playfair Display",serif;font-weight:900;line-height:1.02}
-.eyebrow{letter-spacing:.35em;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase}
-.gold{background:linear-gradient(100deg,#b8860b,var(--gold2) 45%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:linear-gradient(rgba(0,0,0,.75),transparent);transition:.3s}
-nav.scrolled{background:rgba(13,10,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.25)}
-nav .logo{display:flex;align-items:center;gap:12px;font-family:"Cinzel Decorative",serif;font-weight:900;font-size:22px;letter-spacing:.08em}
-nav .logo img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold)}
-nav .links{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-nav .links a:hover{color:var(--gold2)}
-@media(max-width:760px){nav .links{display:none}}
-/* HERO */
-.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
-.hero .bg{position:absolute;inset:-12% 0;background:url('img/elephant-entrance.webp') center/cover;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 35%,rgba(13,10,8,.55) 65%,var(--bg))}
-.hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh}
-.hero h1{font-size:clamp(52px,10.5vw,138px);text-transform:uppercase;text-shadow:0 10px 50px rgba(0,0,0,.6)}
-.hero h1 em{font-style:italic;text-transform:none}
-.hero .sub{margin-top:16px;font-size:clamp(15px,2vw,19px);font-weight:500;color:#ffeecd;max-width:560px}
-.hero .stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
-.hero .stats b{font-family:"Playfair Display",serif;font-size:38px;color:var(--gold2);display:block;line-height:1}
-.hero .stats span{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
-.cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(100deg,var(--maroon2),#b01e3c);color:#fff;font-weight:700;padding:16px 34px;border-radius:999px;border:1px solid rgba(243,210,122,.6);box-shadow:0 12px 34px rgba(138,21,48,.55);transition:.25s}
-.cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(138,21,48,.7)}
-/* MARQUEE */
-.marquee{overflow:hidden;padding:26px 0;background:var(--maroon);border-block:1px solid rgba(212,175,55,.4);transform:rotate(-1.2deg) scale(1.03)}
-.marquee .track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite;font-family:"Cinzel Decorative",serif;font-weight:900;font-size:22px;letter-spacing:.15em;white-space:nowrap;color:var(--gold2)}
-.marquee span{padding:0 26px}
-@keyframes scroll{to{transform:translateX(-50%)}}
-/* SECTIONS */
-section{padding:110px 5vw}
-.sec-head{margin-bottom:52px}
-.sec-head h2{font-size:clamp(40px,6.5vw,76px);margin-top:12px}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.gold{background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.eyebrow{letter-spacing:.35em;font-size:11px;font-weight:600;color:var(--gold);text-transform:uppercase}
+section{padding:90px 6vw;max-width:1300px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:50px}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.1;margin-top:12px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
-/* SERVICES photo cards */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{position:relative;height:360px;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid rgba(212,175,55,.25)}
-.card img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.card:hover img{transform:scale(1.1)}
-.card .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.88));display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.card h3{font-family:"Playfair Display",serif;font-size:27px;font-weight:800}
-.card .price{color:var(--gold2);font-weight:700;font-size:15px;margin-top:4px}
-.card .price small{color:var(--muted);font-weight:500}
-/* FULL BLEED BREAK */
-.break{position:relative;height:78vh;min-height:480px;padding:0;overflow:hidden}
-.break .bg{position:absolute;inset:-15% 0;background:url('img/wedding-stage.webp') center/cover}
-.break::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,.72))}
-.break .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
-.break h2{font-size:clamp(44px,8vw,104px);text-transform:uppercase}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;transition:.4s}
+nav.scrolled{background:rgba(13,11,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .logo{display:flex;align-items:center;gap:12px}
+nav .logo img{height:44px;width:44px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+nav .logo b{font-family:'Playfair Display',serif;font-size:1.5rem;letter-spacing:.04em}
+nav .links{display:flex;gap:32px;font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+nav .links a:hover{color:var(--gold2)}
+@media(max-width:820px){nav .links{display:none}}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:-12% 0;background:url('img/elephant-entrance.webp') center/cover;will-change:transform}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,.55),rgba(13,11,9,.15) 40%,rgba(13,11,9,.92) 88%)}
+.hero-in{position:relative;z-index:2;padding:0 6vw 9vh;max-width:1300px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(3rem,9vw,6.8rem);font-weight:900;line-height:1.02;margin:18px 0}
+.hero p{color:var(--cream);opacity:.9;font-weight:300;font-size:clamp(1rem,2vw,1.2rem);max-width:560px}
+.stats{display:flex;gap:44px;margin:34px 0;flex-wrap:wrap}
+.stats div b{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold2)}
+.stats div span{display:block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(120deg,#25D366,#128C7E);color:#fff;font-weight:600;padding:16px 34px;border-radius:50px;font-size:1rem;box-shadow:0 12px 34px rgba(37,211,102,.35);transition:.3s;border:none;cursor:pointer;font-family:Poppins}
+.btn:hover{transform:translateY(-3px)}
+.btn.goldbtn{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1405;box-shadow:0 12px 34px rgba(201,162,39,.35)}
+/* MARQUEE */
+.marquee{background:linear-gradient(90deg,var(--maroon),#8a1a2c,var(--maroon));overflow:hidden;padding:16px 0;border-block:1px solid var(--line)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite;font-family:'Playfair Display',serif;font-weight:900;font-size:1.35rem;letter-spacing:.14em;color:var(--gold2);white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.svc{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;border:1px solid var(--line)}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.svc:hover img{transform:scale(1.1)}
+.svc .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.88));display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.svc h3{font-size:1.35rem;font-weight:900}
+.svc .price{color:var(--gold2);font-weight:600;font-size:.95rem;margin-top:4px}
+.svc .price small{color:var(--muted);font-weight:400}
 /* PACKAGES */
-.pack-group{font-family:"Cinzel Decorative",serif;font-size:20px;letter-spacing:.2em;color:var(--gold);margin:44px 0 22px;text-transform:uppercase}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.pack{background:linear-gradient(165deg,#211408,#120b06);border:1px solid rgba(212,175,55,.35);border-radius:24px;padding:34px 28px;position:relative;transition:.3s}
-.pack:hover{transform:translateY(-6px);border-color:var(--gold)}
-.pack.hot{background:linear-gradient(165deg,var(--maroon2),#3d0813);border-color:var(--gold)}
-.pack .tag{position:absolute;top:-14px;right:22px;background:var(--gold);color:#201404;font-size:11px;font-weight:800;letter-spacing:.15em;padding:7px 14px;border-radius:999px;text-transform:uppercase}
-.pack h3{font-family:"Playfair Display",serif;font-size:30px}
-.pack .amt{font-size:40px;font-weight:800;color:var(--gold2);margin:14px 0 4px;line-height:1}
-.pack .amt small{font-size:13px;color:var(--muted);font-weight:500}
-.pack .incl{color:var(--muted);font-size:13px;margin-bottom:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:12px;font-weight:600;border:1px solid rgba(212,175,55,.45);color:#ffe9bd;padding:7px 13px;border-radius:999px;background:rgba(212,175,55,.07)}
-/* GALLERY strip + grid */
-.strip{display:flex;gap:16px;overflow-x:auto;padding:6px 5vw 22px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.strip figure{flex:0 0 min(72vw,430px);height:520px;border-radius:22px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(212,175,55,.3)}
-.strip img{transition:transform .8s}
-.strip figure:hover img{transform:scale(1.07)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0 5vw}
-.grid figure{height:260px;border-radius:16px;overflow:hidden;cursor:pointer}
-.grid img{transition:transform .7s}
-.grid figure:hover img{transform:scale(1.1)}
+.pkg-group{margin-bottom:56px}
+.pkg-group>h3{text-align:center;font-size:1.7rem;margin-bottom:28px;letter-spacing:.06em}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px 30px;position:relative;transition:.35s}
+.pkg:hover{transform:translateY(-6px);border-color:var(--gold)}
+.pkg.pop{background:linear-gradient(160deg,#2a0d13,var(--card));border-color:var(--gold)}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1a1405;font-size:.7rem;font-weight:700;letter-spacing:.15em;padding:7px 18px;border-radius:50px;text-transform:uppercase;white-space:nowrap}
+.pkg .name{letter-spacing:.3em;font-size:.75rem;color:var(--gold);text-transform:uppercase;font-weight:600}
+.pkg .amt{font-family:'Playfair Display',serif;font-size:2.7rem;font-weight:900;margin:12px 0 4px}
+.pkg .amt small{font-size:.85rem;color:var(--muted);font-family:Poppins;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:.78rem;border:1px solid var(--line);border-radius:50px;padding:7px 14px;color:var(--cream)}
+/* GALLERY */
+.gal{columns:3;column-gap:16px}
+@media(max-width:900px){.gal{columns:2}}
+.gal img{width:100%;border-radius:16px;margin-bottom:16px;cursor:zoom-in;border:1px solid var(--line);transition:.4s}
+.gal img:hover{filter:brightness(1.12)}
+.center{text-align:center;margin-top:36px}
 /* REVIEWS */
-.reviews{position:relative;padding:130px 5vw;background:url('img/heart-floral.webp') center/cover}
-.reviews::before{content:"";position:absolute;inset:0;background:rgba(10,5,4,.84)}
-.reviews .wrap{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;max-width:1200px;margin:auto}
+.reviews{position:relative;max-width:none;background:url('img/wedding-stage.webp') center/cover fixed}
+.reviews::before{content:'';position:absolute;inset:0;background:rgba(10,6,5,.88)}
+.reviews .inner{position:relative;max-width:1300px;margin:0 auto}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .rev{text-align:center;padding:10px}
-.rev .stars{color:var(--gold);letter-spacing:.4em;font-size:18px}
-.rev p{font-family:"Playfair Display",serif;font-style:italic;font-size:24px;line-height:1.45;margin:18px 0 14px}
-.rev b{letter-spacing:.2em;font-size:12px;text-transform:uppercase;color:var(--gold2)}
-/* BOOKING steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;text-align:center}
-.step{padding:40px 20px;border:1px solid rgba(212,175,55,.3);border-radius:24px;background:var(--bg2)}
-.step b{font-family:"Playfair Display",serif;font-size:64px;color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block}
-.step h3{font-size:18px;margin:10px 0 6px}
-.step p{color:var(--muted);font-size:14px}
+.rev .stars{color:var(--gold2);letter-spacing:.4em;margin-bottom:18px}
+.rev p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;line-height:1.5}
+.rev b{display:block;margin-top:20px;color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-size:.82rem}
+/* BOOKING */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;text-align:center}
+.step .num{font-family:'Playfair Display',serif;font-size:4.6rem;font-weight:900;line-height:1}
+.step h3{margin:14px 0 8px;font-size:1.25rem}
+.step p{color:var(--muted);font-weight:300;font-size:.95rem}
 /* ENQUIRY */
-.enquiry{background:linear-gradient(160deg,var(--maroon),#2a060f);border-block:1px solid rgba(212,175,55,.4);text-align:center}
-.enquiry h2{font-size:clamp(42px,7vw,84px)}
-form{max-width:680px;margin:44px auto 0;display:grid;gap:16px}
-form input,form select{background:rgba(0,0,0,.45);border:1px solid rgba(243,210,122,.5);border-radius:14px;padding:17px 20px;color:var(--cream);font-family:Poppins;font-size:16px;width:100%}
-form input::placeholder{color:#d8c49c}
-form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:600px){form .row{grid-template-columns:1fr}}
-form button{border:none;cursor:pointer;font-family:Poppins;font-size:17px;justify-content:center}
-.contact-line{margin-top:30px;color:#ffe9bd;font-weight:600}
-.contact-line a{color:var(--gold2)}
+.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:860px){.enquiry{grid-template-columns:1fr}}
+.enquiry h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;line-height:1.12;margin:12px 0 16px}
+.enquiry .sub{color:var(--muted);font-weight:300;line-height:1.7}
+.contact-line{margin-top:26px;line-height:2;font-size:.98rem}
+.contact-line a{color:var(--gold2);font-weight:600}
+form{display:grid;gap:16px}
+form input,form select{background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--cream);padding:14px 4px;font-family:Poppins;font-size:1rem;outline:none;width:100%}
+form input:focus,form select:focus{border-color:var(--gold)}
+form select option{background:#171310}
+form input::placeholder{color:var(--muted)}
 /* FOOTER */
-footer{padding:70px 5vw 120px;text-align:center;background:#080605}
-footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 18px;border:2px solid var(--gold)}
-footer .fname{font-family:"Cinzel Decorative",serif;font-size:28px;font-weight:900;letter-spacing:.1em}
-footer p{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.9}
-footer a{color:var(--gold2);font-weight:600}
+footer{background:#080605;border-top:1px solid var(--line);padding:60px 6vw 110px;text-align:center}
+footer img{height:70px;width:70px;object-fit:cover;border-radius:50%;margin:0 auto 18px;border:1px solid var(--line)}
+footer .fname{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900}
+footer p{color:var(--muted);font-weight:300;line-height:2;margin-top:10px;font-size:.94rem}
+footer a{color:var(--gold2)}
 /* STICKY BAR */
-.bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;gap:12px;max-width:520px;margin:auto}
-.bar a{flex:1;text-align:center;padding:16px;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 14px 36px rgba(0,0,0,.6)}
-.bar .wa{background:#1faa55;color:#fff}
-.bar .call{background:var(--gold);color:#201404}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:60;display:none;grid-template-columns:1fr 1fr}
+.bar a{text-align:center;padding:17px;font-weight:700;font-size:1rem}
+.bar .call{background:var(--maroon);color:var(--cream)}
+.bar .wa{background:#25D366;color:#fff}
+@media(max-width:820px){.bar{display:grid}section{padding:64px 5vw}}
 /* LIGHTBOX */
-.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
 .lb.open{display:flex}
-.lb img{max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:14px}
-.lb button{position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:38px;cursor:pointer}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.lb img{max-height:90vh;border-radius:14px}
+.lb button{position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:2.2rem;cursor:pointer}
 </style>
 </head>
 <body>
 
 <nav id="nav">
-  <a class="logo" href="#"><img src="img/phoolghar-logo.webp" alt="Phoolghar">PHOOLGHAR</a>
+  <a class="logo" href="#"><img src="img/phoolghar-logo.webp" alt="Phoolghar"><b>Phoolghar</b></a>
   <div class="links">
-    <a href="#services">Services</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#book">Book</a>
+    <a href="#services">Services</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#enquiry">Enquire</a>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="bg" id="heroBg"></div>
-  <div class="inner">
-    <p class="eyebrow">Jagdalpur · Raipur · Destination India</p>
-    <h1>Weddings<br><em class="gold">beautifully</em><br>handled.</h1>
-    <p class="sub">Grand decor. Royal entries. Unforgettable celebrations.</p>
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-in">
+    <div class="eyebrow">Jagdalpur · Raipur · Destination India</div>
+    <h1>Weddings,<br><span class="gold">beautifully</span> handled.</h1>
+    <p>Luxury decor and complete event production — from haldi to reception.</p>
     <div class="stats">
       <div><b>100+</b><span>Events Done</span></div>
       <div><b>5</b><span>Years</span></div>
       <div><b>500+</b><span>Guest Setups</span></div>
     </div>
+    <a class="btn" href="https://wa.me/919770083866?text=Hello%20Phoolghar!%20I%20want%20to%20book%20my%20event%20date." target="_blank" rel="noopener">Book on WhatsApp</a>
   </div>
 </header>
 
-<div class="marquee"><div class="track" id="mq"></div></div>
+<div class="marquee"><div class="marquee-track" id="mq"></div></div>
 
 <section id="services">
-  <div class="sec-head reveal"><p class="eyebrow">What We Do</p><h2>Every celebration,<br><span class="gold">grand.</span></h2></div>
-  <div class="svc" id="svc"></div>
-</section>
-
-<section class="break">
-  <div class="bg" id="breakBg"></div>
-  <div class="inner reveal">
-    <p class="eyebrow">Phoolghar Signature</p>
-    <h2>Your day.<br><span class="gold">Our masterpiece.</span></h2>
-  </div>
+  <div class="sec-head reveal"><div class="eyebrow">What We Do</div><h2>Every celebration,<br><span class="gold">styled to perfection</span></h2></div>
+  <div class="svc-grid" id="svcGrid"></div>
+  <p style="text-align:center;color:var(--muted);margin-top:28px;font-weight:300">Indicative starting prices. Final quotation depends on event size, design, materials and venue.</p>
 </section>
 
 <section id="packages">
-  <div class="sec-head reveal"><p class="eyebrow">Packages</p><h2>Pick your <span class="gold">celebration.</span></h2></div>
-  <p class="pack-group">🎂 Birthday &amp; Celebrations</p>
-  <div class="packs" id="bday"></div>
-  <p class="pack-group">💍 Weddings</p>
-  <div class="packs" id="wed"></div>
+  <div class="sec-head reveal"><div class="eyebrow">Packages</div><h2>Choose your <span class="gold">celebration</span></h2></div>
+  <div class="pkg-group reveal"><h3>Birthday &amp; Celebrations</h3><div class="pkg-grid" id="bdayPkgs"></div></div>
+  <div class="pkg-group reveal"><h3>Weddings</h3><div class="pkg-grid" id="wedPkgs"></div></div>
 </section>
 
-<section id="gallery" style="padding-left:0;padding-right:0">
-  <div class="sec-head reveal" style="padding:0 5vw"><p class="eyebrow">Our Work</p><h2>Real events.<br><span class="gold">Real magic.</span></h2></div>
-  <div class="strip" id="strip"></div>
-  <div class="grid" id="grid"></div>
-  <p style="text-align:center;margin-top:44px"><a class="cta" href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">▶&nbsp; Watch Our Reel</a></p>
+<section id="gallery">
+  <div class="sec-head reveal"><div class="eyebrow">Our Work</div><h2>Moments we <span class="gold">created</span></h2></div>
+  <div class="gal" id="gal"></div>
+  <div class="center"><a class="btn goldbtn" href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">▶ Watch Our Instagram Reel</a></div>
 </section>
 
-<section class="reviews">
-  <div class="wrap" id="revs"></div>
+<section class="reviews" id="reviews">
+  <div class="inner">
+    <div class="sec-head reveal"><div class="eyebrow">Loved By Families</div><h2>Words that <span class="gold">matter</span></h2></div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>“Best floral work was done for my wedding event by you guys. Loved it!!”</p><b>Rajbeer Shrivastava</b></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>“Bahut hi pyaara decoration — jitna expected tha, usse bhi accha.”</p><b>Gautam Dewangan</b></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>“Top notch services.”</p><b>Kanchi Guru</b></div>
+    </div>
+  </div>
 </section>
 
 <section>
-  <div class="sec-head reveal" style="text-align:center"><p class="eyebrow">Booking</p><h2>Simple. <span class="gold">Transparent.</span></h2></div>
+  <div class="sec-head reveal"><div class="eyebrow">Simple Booking</div><h2>Three easy <span class="gold">steps</span></h2></div>
   <div class="steps">
-    <div class="step reveal"><b>20%</b><h3>Advance</h3><p>Your date is locked.</p></div>
-    <div class="step reveal"><b>60%</b><h3>7 Days Before</h3><p>We build your celebration.</p></div>
-    <div class="step reveal"><b>20%</b><h3>After Setup</h3><p>Pay when you see it ready.</p></div>
+    <div class="step reveal"><div class="num gold">20%</div><h3>Advance</h3><p>To confirm your booking and lock the date.</p></div>
+    <div class="step reveal"><div class="num gold">60%</div><h3>7 Days Before</h3><p>Before the event, as production begins.</p></div>
+    <div class="step reveal"><div class="num gold">20%</div><h3>After Setup</h3><p>Balance once your setup is complete. UPI / Bank / Cash.</p></div>
   </div>
-  <p style="text-align:center;color:var(--muted);margin-top:28px">UPI · Bank Transfer · Cash</p>
 </section>
 
-<section class="enquiry" id="book">
-  <p class="eyebrow">Book Your Date</p>
-  <h2>Let's make it<br><span class="gold">unforgettable.</span></h2>
-  <form id="enq">
-    <input name="name" placeholder="Your name" required>
-    <div class="row">
-      <select name="event" required>
-        <option value="">Event type</option>
-        <option>Wedding</option><option>Birthday</option><option>Haldi / Mehndi</option>
-        <option>Sangeet</option><option>Engagement</option><option>Baby Shower</option>
-        <option>Corporate</option><option>Other</option>
-      </select>
-      <input name="date" type="date" required>
+<section id="enquiry">
+  <div class="enquiry">
+    <div class="reveal">
+      <div class="eyebrow">Book Your Date</div>
+      <h2>Let's plan your <span class="gold">big day</span></h2>
+      <p class="sub">Tell us about your event — we reply on WhatsApp with a customised quotation.</p>
+      <div class="contact-line">
+        WhatsApp / Call: <a href="tel:+919770083866">9770083866</a> · <a href="https://wa.me/917000771928" target="_blank" rel="noopener">7000771928</a><br>
+        Email: <a href="mailto:abhiiishek143@gmail.com">abhiiishek143@gmail.com</a><br>
+        Instagram: <a href="https://www.instagram.com/phoolghar.co" target="_blank" rel="noopener">@phoolghar.co</a><br>
+        Adawal, Jagdalpur, Bastar, Chhattisgarh
+      </div>
     </div>
-    <button class="cta" type="submit">Send on WhatsApp →</button>
-  </form>
-  <p class="contact-line">📞 <a href="tel:+919770083866">97700 83866</a> &nbsp;·&nbsp; <a href="https://instagram.com/phoolghar.co" target="_blank" rel="noopener">@phoolghar.co</a></p>
+    <form id="enqForm" class="reveal">
+      <input id="fName" placeholder="Your name" required>
+      <input id="fPhone" placeholder="Phone / WhatsApp number" type="tel" required>
+      <select id="fEvent" required></select>
+      <input id="fDate" type="date" required>
+      <button class="btn" type="submit" style="justify-content:center">Send Enquiry on WhatsApp</button>
+    </form>
+  </div>
 </section>
 
 <footer>
   <img src="img/phoolghar-logo.webp" alt="Phoolghar">
-  <p class="fname">PHOOLGHAR</p>
+  <div class="fname">Phoolghar</div>
   <p>Adawal, Jagdalpur, Bastar, Chhattisgarh<br>
-  <a href="tel:+919770083866">97700 83866</a> · <a href="tel:+917000771928">70007 71928</a> · <a href="mailto:abhiiishek143@gmail.com">abhiiishek143@gmail.com</a><br>
-  <a href="https://instagram.com/phoolghar.co" target="_blank" rel="noopener">Instagram</a> · <a href="planner/editor">3D Planner</a> · <a href="admin.html">Admin</a></p>
-  <p style="font-size:12px;opacity:.6">Haldi photo: Pexels</p>
+  Serving Jagdalpur · Raipur · Across Chhattisgarh · Destination India<br>
+  <a href="tel:+919770083866">9770083866</a> · <a href="mailto:abhiiishek143@gmail.com">abhiiishek143@gmail.com</a> · <a href="https://www.instagram.com/phoolghar.co" target="_blank" rel="noopener">@phoolghar.co</a> · <a href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">Watch Reel</a></p>
+  <p style="font-size:.8rem">© Phoolghar. All rights reserved.</p>
 </footer>
 
 <div class="bar">
-  <a class="call" href="tel:+919770083866">📞 Call Now</a>
-  <a class="wa" href="https://wa.me/919770083866?text=Hi%20Phoolghar!%20I%20want%20to%20book%20an%20event." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="call" href="tel:+919770083866">Call Now</a>
+  <a class="wa" href="https://wa.me/919770083866?text=Hello%20Phoolghar!%20I%20want%20to%20book%20my%20event%20date." target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
-<div class="lb" id="lb"><button id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt=""></div>
+<div class="lb" id="lb"><button id="lbClose" aria-label="Close">×</button><img id="lbImg" alt="Phoolghar work"></div>
 
 <script>
-const WA="919770083866";
 const services=[
-["Wedding Decoration","₹1,10,000","wedding-stage.webp"],["Haldi Ceremony","₹45,000","haldi-ceremony.webp"],
-["Mehndi Ceremony","₹45,000","flower-home-decor.webp"],["Sangeet Night","₹60,000","dj-laser.webp"],
-["Engagement","₹30,000","heart-roses.webp"],["Birthday Decoration","₹4,999","birthday-decor.webp"],
-["Anniversary","₹4,999","heart-floral.webp"],["Baby Shower","₹7,999","baby-shower.webp"],
-["Corporate Events","₹9,999","concert-stage.webp"],["Ganesh Pandal","₹85,000","ganesh-pandal.webp"],
+["Birthday Decoration","₹4,999","birthday-decor.webp"],
+["Anniversary Decoration","₹4,999","heart-roses.webp"],
+["Haldi Ceremony","₹45,000","haldi-ceremony.webp"],
+["Mehndi Ceremony","₹45,000","floral-wall.webp"],
+["Baby Shower / God Bharai","₹7,999","baby-shower.webp"],
+["Engagement Decoration","₹30,000","heart-floral.webp"],
+["Sangeet Decoration","₹60,000","dj-laser.webp"],
+["Wedding Decoration","₹1,10,000","wedding-stage.webp"],
+["Corporate Events","₹9,999","stage-concert.webp"],
+["Ganesh Pandal Decoration","₹85,000","ganesh-pandal.webp"],
 ["Destination Weddings","₹9,99,999","elephant-entrance.webp"]];
-document.getElementById("svc").innerHTML=services.map(s=>
-`<div class="card reveal" onclick="pick('${s[0]}')"><img loading="lazy" src="img/${s[2]}" alt="${s[0]}">
-<div class="ov"><h3>${s[0]}</h3><p class="price"><small>Starting at</small> ${s[1]}</p></div></div>`).join("");
-function pick(n){const sel=document.querySelector('[name=event]');
-[...sel.options].forEach(o=>{if(n.toLowerCase().includes(o.text.split(" ")[0].toLowerCase()))sel.value=o.text;});
-document.getElementById("book").scrollIntoView({behavior:"smooth"});}
-
 const bday=[
-["Silver","₹15,000",["Themed Decor","Designer Backdrop","Balloons","Cake Table","Welcome Area","Props"]],
-["Gold","₹40,000",["Premium Theme","Stage & Backdrop","Floral + Balloons","Entrance","Dessert Table","Photo Booth"]],
-["Platinum","₹1,00,000+",["Luxury Theme","Grand Stage","Premium Florals","Designer Entrance","Luxury Seating","Premium Lighting","Complete Styling"]]];
+["Silver","₹15,000",["Themed Decor","Designer Backdrop","Balloons","Cake Table","Welcome Area"]],
+["Gold","₹40,000",["Premium Theme","Stage & Backdrop","Floral + Balloons","Entrance Decor","Photo Booth"]],
+["Platinum","₹1,00,000+",["Luxury Theme","Grand Stage","Premium Florals","Luxury Seating","Complete Styling"]]];
 const wed=[
-["Silver","Price on Request","Haldi · Mehndi · Sangeet · Reception",["Wedding Tent","Stage & Backdrop","Floral & Fabric","Lighting","DJ Setup","Mandap","Guest Seating"]],
-["Gold","₹6,00,000","Haldi · Mehndi · Home Decor · Tilak · Reception",["Everything in Silver","Premium Decor","Couple Entry","SFX Effects","Grand Entrance","200+ Seating","Anchor / Host","Premium DJ"],1],
-["Platinum","₹10,00,000","Carnival Haldi · Mehndi · Sangeet · Tilak · Reception",["Everything in Gold","Baraat on Wheels","Dry Catering","Makeup Artist","Dedicated Team","500+ Seating","Luxury Entry","Complete Production"]]];
-const packHTML=(p,wedding)=>`<div class="pack reveal ${p[3]===1||p[2]===1?'hot':''}">${(p[3]===1)?'<span class="tag">Most Popular</span>':''}
-<h3>${p[0]}</h3><p class="amt">${p[1]} ${p[1].includes("₹")?'<small>starting</small>':''}</p>
-${wedding?`<p class="incl">${p[2]}</p>`:'<p class="incl">&nbsp;</p>'}
-<div class="chips">${(wedding?p[3]:p[2]).map(c=>`<span>${c}</span>`).join("")}</div></div>`;
-document.getElementById("bday").innerHTML=bday.map(p=>packHTML(p,false)).join("");
-document.getElementById("wed").innerHTML=wed.map(p=>packHTML(p,true)).join("");
+["Silver","Price on Request",["Haldi · Mehndi · Sangeet · Reception","Tent & Stage","Mandap Decor","DJ Setup","Guest Seating"]],
+["Gold","₹6,00,000",["Everything in Silver","Couple Entry + SFX","200+ Seating","Anchor / Host","Premium DJ"],true],
+["Platinum","₹10,00,000",["Everything in Gold","Baraat on Wheels","Makeup Artist","500+ Seating","Complete Production"]]];
+const photos=["wedding-stage","elephant-entrance","flower-home-decor","mandap-decor","heart-floral","welcome-wall","haldi-ceremony","baby-shower","ganesh-pandal","birthday-decor","dholida-entrance","amar-jaspreet","floral-wall","arch-lights","canopy-seating","dining-decor","garba-canopy","heart-roses","table-floral","temple-decor","tent-lights","tree-lights","aerial-stage","birthday-ring","church-decor","concert-stage","dining-red","dj-laser","rainbow-aerial","singer-live","stage-concert"];
 
-const photos=["elephant-entrance","wedding-stage","flower-home-decor","heart-floral","mandap-decor","welcome-wall","haldi-ceremony","dj-laser","ganesh-pandal","baby-shower","birthday-ring","garba-canopy","dholida-entrance","amar-jaspreet","floral-wall","heart-roses","aerial-stage","rainbow-aerial","concert-stage","stage-concert","singer-live","dining-decor","dining-red","table-floral","temple-decor","church-decor","canopy-seating","tent-lights","tree-lights","arch-lights","birthday-decor"];
-document.getElementById("strip").innerHTML=photos.slice(0,8).map(p=>`<figure><img loading="lazy" src="img/${p}.webp" alt="Phoolghar event"></figure>`).join("");
-document.getElementById("grid").innerHTML=photos.slice(8).map(p=>`<figure><img loading="lazy" src="img/${p}.webp" alt="Phoolghar event"></figure>`).join("");
+document.getElementById('mq').textContent=("WEDDINGS ✦ HALDI ✦ SANGEET ✦ MEHNDI ✦ BIRTHDAYS ✦ DESTINATION ✦ ").repeat(4);
 
-const revs=[["Best floral work was done for my wedding event by you guys. Loved it!!","Rajbeer Shrivastava"],
-["Bahut hi pyaara decoration — jitna expected tha, usse bhi accha.","Gautam Dewangan"],
-["Top notch services.","Kanchi Guru"]];
-document.getElementById("revs").innerHTML=revs.map(r=>
-`<div class="rev reveal"><p class="stars">★★★★★</p><p>“${r[0]}”</p><b>${r[1]}</b></div>`).join("");
+const grid=document.getElementById('svcGrid'),sel=document.getElementById('fEvent');
+sel.innerHTML='<option value="">Select event type</option>'+services.map(s=>`<option>${s[0]}</option>`).join('')+'<option>Other / Custom</option>';
+grid.innerHTML=services.map(s=>`<div class="svc reveal" data-svc="${s[0]}"><img loading="lazy" src="img/${s[2]}" alt="${s[0]}"><div class="ov"><h3>${s[0]}</h3><div class="price"><small>Starting at</small> ${s[1]}</div></div></div>`).join('');
+grid.addEventListener('click',e=>{const c=e.target.closest('.svc');if(!c)return;sel.value=c.dataset.svc;document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});});
 
-const mqItems=["WEDDINGS","✦","HALDI","✦","SANGEET","✦","BIRTHDAYS","✦","DESTINATION","✦","100+ EVENTS","✦"];
-document.getElementById("mq").innerHTML=(mqItems.concat(mqItems)).map(t=>`<span>${t}</span>`).join("");
+function pkgHTML(p){return `<div class="pkg${p[3]?' pop':''}">${p[3]?'<div class="tag">Most Popular</div>':''}<div class="name">${p[0]}</div><div class="amt">${p[1]}${p[1].includes('₹')?' <small>starting</small>':''}</div><div class="chips">${p[2].map(c=>`<span>${c}</span>`).join('')}</div></div>`;}
+document.getElementById('bdayPkgs').innerHTML=bday.map(pkgHTML).join('');
+document.getElementById('wedPkgs').innerHTML=wed.map(pkgHTML).join('');
 
-document.getElementById("enq").addEventListener("submit",e=>{
-e.preventDefault();const f=new FormData(e.target);
-const lead={name:f.get("name"),event:f.get("event"),date:f.get("date"),at:new Date().toISOString()};
-try{const a=JSON.parse(localStorage.getItem("pg_leads")||"[]");a.push(lead);localStorage.setItem("pg_leads",JSON.stringify(a));}catch(_){}
-const msg=`Hi Phoolghar! I'm ${lead.name}. I want to book: ${lead.event} on ${lead.date}. Please share details.`;
-window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");});
+document.getElementById('gal').innerHTML=photos.map(p=>`<img loading="lazy" src="img/${p}.webp" alt="Phoolghar event decor">`).join('');
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.getElementById('gal').addEventListener('click',e=>{if(e.target.tagName==='IMG'){lbImg.src=e.target.src;lb.classList.add('open');}});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
 
-/* lightbox */
-const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg");
-document.querySelectorAll(".strip figure,.grid figure").forEach(f=>f.addEventListener("click",()=>{
-lbImg.src=f.querySelector("img").src;lb.classList.add("open");}));
-lb.addEventListener("click",()=>lb.classList.remove("open"));
+document.getElementById('enqForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const lead={name:fName.value.trim(),phone:fPhone.value.trim(),event:fEvent.value,date:fDate.value,at:new Date().toISOString()};
+  try{const a=JSON.parse(localStorage.getItem('pg_leads')||'[]');a.push(lead);localStorage.setItem('pg_leads',JSON.stringify(a));}catch(_){}
+  const msg=`Hello Phoolghar!%0AName: ${encodeURIComponent(lead.name)}%0APhone: ${encodeURIComponent(lead.phone)}%0AEvent: ${encodeURIComponent(lead.event)}%0ADate: ${encodeURIComponent(lead.date)}%0APlease share a quotation.`;
+  window.open('https://wa.me/919770083866?text='+msg,'_blank');
+});
 
-/* nav + parallax + reveal */
-const nav=document.getElementById("nav"),heroBg=document.getElementById("heroBg"),breakBg=document.getElementById("breakBg");
-addEventListener("scroll",()=>{const y=scrollY;nav.classList.toggle("scrolled",y>60);
-heroBg.style.transform=`translateY(${y*.28}px)`;
-const r=breakBg.parentElement.getBoundingClientRect();
-if(r.top<innerHeight&&r.bottom>0)breakBg.style.transform=`translateY(${(r.top-innerHeight/2)*-.12}px)`;},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const nav=document.getElementById('nav'),heroBg=document.getElementById('heroBg');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>60);if(scrollY<innerHeight)heroBg.style.transform=`translateY(${scrollY*.28}px)`;},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
