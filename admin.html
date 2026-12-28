@@ -259,6 +259,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span>Bookings Calendar</span>
       </div>
+      <div class="nav" data-page="designs" onclick="page('designs',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>3D Designs</span>
+      </div>
       <div class="nav" data-page="reports" onclick="page('reports',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
         <span>Reports &amp; Analytics</span>
@@ -381,6 +385,22 @@
           <div class="cal-days"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
           <div class="cal" id="cal"></div>
         </div>
+      </section>
+
+      <!-- 3D DESIGNS (CUSTOMER SUBMISSIONS) -->
+      <section class="page" id="page-designs">
+        <div class="topbar">
+          <div>
+            <span class="eyebrow">3D Event Studio Submissions</span>
+            <h2>Customer <span class="gold-italic">3D Designs</span></h2>
+            <p>Every layout created by customers in the 3D Event Planner appears here automatically.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost sm" type="button" onclick="loadDesigns()">↻ Refresh Designs</button>
+            <a class="btn sm" href="planner.html" target="_blank">Open 3D Studio ↗</a>
+          </div>
+        </div>
+        <div class="cms-grid" id="designsGrid"></div>
       </section>
 
       <!-- REPORTS -->
@@ -721,11 +741,94 @@
         if (remoteCfg) { CFG = remoteCfg; fillSettingsForm(); }
         setSyncState('ok', `Synced (${leads.length})`);
         refresh();
+        loadDesigns();
       } catch (_) {
         leads = PG.getLocalLeads();
         setSyncState('err', 'Local Mode');
         refresh();
+        loadDesigns();
       }
+    }
+
+    let designs = [];
+    async function loadDesigns() {
+      let local = [];
+      try { local = JSON.parse(localStorage.getItem('pg_designs') || '[]'); } catch (_) {}
+      let remote = [];
+      try {
+        const res = await fetch('https://firestore.googleapis.com/v1/projects/klinixy-68521/databases/(default)/documents/phoolgharDesigns?pageSize=100');
+        if (res.ok) {
+          const j = await res.json();
+          remote = (j.documents || []).map(d => {
+            const f = d.fields || {};
+            const str = k => f[k] && f[k].stringValue ? f[k].stringValue : '';
+            let parsed = null;
+            try { parsed = JSON.parse(str('designJson')); } catch (_) {}
+            return {
+              _id: d.name.split('/').pop(),
+              id: str('designId') || d.name.split('/').pop(),
+              customerName: str('customerName'),
+              phone: str('phone'),
+              date: str('date'),
+              city: str('city'),
+              notes: str('notes'),
+              thumb: '',
+              design: parsed,
+              createdAt: str('createdAt'),
+              source: 'Firestore',
+            };
+          });
+        }
+      } catch (_) {}
+      const seen = new Set();
+      designs = local.concat(remote).filter(d => {
+        if (!d || seen.has(d.id)) return false;
+        seen.add(d.id); return true;
+      });
+      renderDesigns();
+    }
+
+    function renderDesigns() {
+      const grid = document.getElementById('designsGrid');
+      if (!grid) return;
+      grid.innerHTML = designs.map((d, i) => {
+        const ds = d.design || {};
+        const v = ds.venue || {};
+        const itemsCnt = Array.isArray(ds.items) ? ds.items.length : 0;
+        return `
+        <div class="cms-card">
+          ${d.thumb ? `<div class="cms-thumb"><img src="${d.thumb}" alt="Customer 3D Design"></div>` : `<div class="cms-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">3D Layout (${itemsCnt} items)</div>`}
+          <div class="cms-body">
+            <div class="cms-meta"><span>${esc(ds.themeName || 'Custom Theme')}</span><span>${itemsCnt} items</span></div>
+            <h4>${esc(d.customerName || 'Guest')} — ${esc(ds.eventTitle || ds.eventTypeName || 'Event')}</h4>
+            <p>${esc(v.name || 'Venue')} (${v.wFt || '?'}×${v.dFt || '?'} ft) · ${esc(d.date || 'Date TBD')}${d.city ? ' · ' + esc(d.city) : ''}<br>${esc(d.phone || '')}</p>
+            <div class="cms-actions">
+              <a class="btn sm" href="planner.html?loadDesign=${encodeURIComponent(d.id)}" target="_blank">Open 3D</a>
+              <button class="btn ghost sm" type="button" onclick="dlDesignJson(${i})">JSON</button>
+              <button class="btn danger sm" type="button" onclick="delDesign(${i})">Delete</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') || '<div class="card"><p style="color:var(--muted);font-size:13.5px">No customer 3D designs submitted yet. When a visitor finishes designing in planner.html and clicks "Send Design", it will appear right here!</p></div>';
+    }
+
+    function dlDesignJson(i) {
+      const d = designs[i]; if (!d) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
+      a.download = `phoolghar-${d.id}.json`; a.click(); toast('Design JSON downloaded');
+    }
+
+    async function delDesign(i) {
+      if (!confirm('Delete this customer 3D design?')) return;
+      const d = designs[i];
+      designs.splice(i, 1);
+      try {
+        const local = JSON.parse(localStorage.getItem('pg_designs') || '[]').filter(x => x.id !== d.id);
+        localStorage.setItem('pg_designs', JSON.stringify(local));
+      } catch (_) {}
+      if (d._id) fetch(`https://firestore.googleapis.com/v1/projects/klinixy-68521/databases/(default)/documents/phoolgharDesigns/${d._id}`, { method: 'DELETE' }).catch(() => {});
+      renderDesigns(); toast('Design deleted');
     }
 
     async function persistConfig(msg) {

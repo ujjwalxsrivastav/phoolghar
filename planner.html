@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>Phoolghar Studio — Luxury 3D Event Planner</title>
+  <title>Phoolghar Studio — Luxury 3D Event Designer</title>
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="studio-shell">
-    <!-- ==================== HEADER / 7-STEP GUIDED WORKFLOW ==================== -->
+    <!-- ==================== HEADER / 6-STEP GUIDED WORKFLOW ==================== -->
     <header class="studio-header">
       <a class="brand" href="./" title="Back to Phoolghar Website">
         <div class="brand-mark">
@@ -25,39 +25,32 @@
         <div><b>Phoolghar</b><small>Event Studio</small></div>
       </a>
 
-      <nav class="stepper" aria-label="Planning steps">
-        <button class="step-pill active" type="button" onclick="goToStep('event')"><span class="num">1</span>Event Type</button>
+      <nav class="stepper" aria-label="Design steps">
+        <button class="step-pill active" type="button" onclick="goToStep('event')"><span class="num">1</span>Event</button>
         <button class="step-pill" type="button" onclick="goToStep('venue')"><span class="num">2</span>Venue</button>
         <button class="step-pill" type="button" onclick="goToStep('template')"><span class="num">3</span>Templates</button>
-        <button class="step-pill" type="button" onclick="goToStep('planner')"><span class="num">4</span>3D Planner</button>
-        <button class="step-pill" type="button" onclick="goToStep('budget')"><span class="num">5</span>Budget</button>
-        <button class="step-pill" type="button" onclick="goToStep('preview')"><span class="num">6</span>Preview</button>
-        <button class="step-pill" type="button" onclick="goToStep('enquiry')"><span class="num">7</span>Enquiry</button>
+        <button class="step-pill" type="button" onclick="goToStep('planner')"><span class="num">4</span>3D Studio</button>
+        <button class="step-pill" type="button" onclick="goToStep('summary')"><span class="num">5</span>Summary</button>
+        <button class="step-pill" type="button" onclick="goToStep('preview')"><span class="num">6</span>Preview &amp; Send</button>
       </nav>
 
       <div class="header-right">
-        <button class="live-budget-chip" type="button" onclick="goToStep('budget')" title="View live itemized budget">
-          <span class="lbl">Estimate:</span>
-          <span id="headerBudget">₹0</span>
-        </button>
+        <button class="cap-chip" id="headerCap" type="button" onclick="goToStep('summary')" title="View layout summary">0 items · 0 seats</button>
         <a class="btn btn-outline btn-sm" href="./">Exit</a>
       </div>
     </header>
 
     <!-- ==================== STUDIO BODY ==================== -->
     <div class="studio-body">
-      <!-- Live 3D Engine Viewport (always mounted underneath) -->
-      <div class="viewport-wrap">
-        <div id="scene"></div>
-      </div>
+      <div class="viewport-wrap"><div id="scene"></div></div>
 
       <!-- STEP 1: EVENT TYPE -->
       <section class="step-overlay active" data-step="event">
         <div class="step-container">
           <div class="step-head">
-            <span class="eyebrow">Step 1 of 7</span>
+            <span class="eyebrow">Step 1 of 6</span>
             <h1>What Are We <span class="gold-italic">Celebrating?</span></h1>
-            <p>Choose your occasion — we will curate matching themes, lighting and starter layouts automatically.</p>
+            <p>Choose your occasion — we will curate matching color palettes, lighting and starter layouts.</p>
           </div>
           <div class="card-grid-4" id="eventGrid"></div>
           <div class="step-footer">
@@ -70,17 +63,21 @@
       <section class="step-overlay" data-step="venue">
         <div class="step-container">
           <div class="step-head">
-            <span class="eyebrow">Step 2 of 7</span>
+            <span class="eyebrow">Step 2 of 6</span>
             <h1>Tell Us About Your <span class="gold-italic">Venue</span></h1>
-            <p>Select a venue preset and fine-tune exact dimensions, guest count and floor finish.</p>
+            <p>Pick a venue preset, add your event title, adjust exact dimensions and choose your floor texture.</p>
           </div>
 
           <div class="card-grid-3" id="venuePresets" style="margin-bottom:20px"></div>
 
           <div class="card-grid-2">
             <div class="panel-card">
-              <h3>Dimensions &amp; Capacity</h3>
-              <p class="sub">Adjust sliders to match your venue layout live in 3D</p>
+              <h3>Dimensions &amp; Event Details</h3>
+              <p class="sub">Fine-tune your space live in 3D</p>
+              <div class="field">
+                <label><span>Event Title (Optional)</span></label>
+                <input id="vEventTitle" type="text" placeholder="e.g. Ritika &amp; Arjun's Wedding">
+              </div>
               <div class="field">
                 <label><span>Venue Width</span><b id="vWidthVal">80 ft</b></label>
                 <input id="vWidth" type="range" min="30" max="140" step="5" value="80">
@@ -90,14 +87,14 @@
                 <input id="vDepth" type="range" min="40" max="160" step="5" value="100">
               </div>
               <div class="field" style="margin-bottom:0">
-                <label><span>Expected Guest Count</span><b id="vGuestsVal">300 guests</b></label>
+                <label><span>Expected Guests</span><b id="vGuestsVal">300 guests</b></label>
                 <input id="vGuests" type="range" min="30" max="800" step="10" value="300">
               </div>
             </div>
 
             <div class="panel-card">
-              <h3>Floor Surface Finish</h3>
-              <p class="sub">Rendered with realistic PBR textures from our asset library</p>
+              <h3>Floor Surface Texture</h3>
+              <p class="sub">Choose realistic marble, oak wood, carpet, stone or lush lawn</p>
               <div class="surface-pills" id="surfacePills"></div>
             </div>
           </div>
@@ -109,13 +106,13 @@
         </div>
       </section>
 
-      <!-- STEP 3: TEMPLATE SELECTION -->
+      <!-- STEP 3: TEMPLATES -->
       <section class="step-overlay" data-step="template">
         <div class="step-container">
           <div class="step-head">
-            <span class="eyebrow">Step 3 of 7</span>
+            <span class="eyebrow">Step 3 of 6</span>
             <h1>Pick a Curated <span class="gold-italic">Template</span></h1>
-            <p>Start with a designer-arranged event layout and customize every single piece effortlessly in 3D.</p>
+            <p>Start with a designer layout and freely customize colors, textures, sizes and positions in 3D.</p>
           </div>
           <div class="card-grid-3" id="templateGrid"></div>
           <div class="step-footer">
@@ -125,72 +122,115 @@
         </div>
       </section>
 
-      <!-- STEP 4: INTERACTIVE 3D PLANNER HUD -->
+      <!-- STEP 4: 3D STUDIO HUD -->
       <div class="planner-hud" id="plannerHud">
-        <!-- Left Floating Asset Library -->
         <aside class="asset-drawer" id="assetDrawer">
           <div class="drawer-head">
-            <h3>Event Elements <a href="planner/" target="_blank" style="font-family:var(--font-sans);font-size:10px;font-weight:700;color:var(--gold)" title="Open openPlan3D CAD engine">CAD ↗</a></h3>
-            <input id="assetSearch" class="asset-search" placeholder="Search stages, arches, tables...">
+            <h3>Design Elements <a href="planner/" target="_blank" style="font-family:var(--font-sans);font-size:10px;font-weight:700;color:var(--gold)" title="Open openPlan3D CAD engine">CAD ↗</a></h3>
+            <input id="assetSearch" class="asset-search" placeholder="Search stages, mandaps, arches...">
           </div>
           <div class="cat-strip" id="catStrip"></div>
           <div class="asset-list" id="assetList"></div>
         </aside>
 
-        <!-- Floating Top Center Toolbar -->
         <div class="top-toolbar">
           <button class="btn btn-outline btn-sm mobile-asset-btn" id="mobileAssetToggle" type="button">+ Items</button>
           <button class="btn-icon" id="undoBtn" type="button" title="Undo (Ctrl+Z)" disabled>↶</button>
           <button class="btn-icon" id="redoBtn" type="button" title="Redo (Ctrl+Y)" disabled>↷</button>
           <span class="tb-sep"></span>
-          <button class="btn-icon active" id="snapBtn" type="button" title="Toggle Magnetic Snap">⊞</button>
-          <button class="btn-icon active" id="gridBtn" type="button" title="Toggle Grid">▦</button>
+          <button class="btn-icon active" id="snapBtn" type="button" title="Magnetic Snap">⊞</button>
+          <button class="btn-icon active" id="gridBtn" type="button" title="Show/Hide Grid">▦</button>
+          <button class="btn-icon" id="petalsBtn" type="button" title="Toggle Ambient Petals / Sparkles">✿</button>
           <span class="tb-sep"></span>
-          <button class="btn-icon" id="saveBtn" type="button" title="Save Design">💾</button>
+          <button class="btn-icon" id="saveBtn" type="button" title="Save Locally">💾</button>
           <button class="btn-icon" id="loadBtn" type="button" title="Load Saved Design">📂</button>
+          <button class="btn-icon" id="exportJsonBtn" type="button" title="Export Design JSON">↓</button>
+          <label class="btn-icon" title="Import Design JSON" style="cursor:pointer">↑<input id="importJsonInput" type="file" accept=".json" style="display:none"></label>
           <button class="btn-icon" id="clearBtn" type="button" title="Clear Venue">✕</button>
           <span class="tb-sep"></span>
-          <button class="btn btn-gold btn-sm" type="button" onclick="goToStep('preview')">Preview →</button>
+          <button class="btn btn-gold btn-sm" type="button" onclick="goToStep('preview')">Preview &amp; Send →</button>
         </div>
 
-        <div class="hint-pill" id="hintPill">Drag to orbit · Click any item to edit · Pick from left to add</div>
+        <div class="hint-pill" id="hintPill">Drag to orbit · Click any element to customize colors &amp; textures</div>
 
-        <!-- Right Floating Contextual Property Panel -->
+        <!-- Contextual Property Panel (High Customization) -->
         <aside class="prop-drawer" id="propDrawer">
           <div class="prop-head">
             <div>
               <h3 id="propTitle">Selected Item</h3>
-              <span id="propPrice">₹0</span>
+              <span id="propSub" style="font-size:11px;color:var(--gold-dark);font-weight:700">Element</span>
             </div>
             <button class="btn-icon" id="propClose" type="button" style="width:28px;height:28px">×</button>
           </div>
+
           <div class="field">
-            <label>Label</label>
+            <label>Custom Label</label>
             <input id="propLabel" type="text">
           </div>
+
+          <div class="field">
+            <label>Primary Color</label>
+            <div class="swatch-grid" id="primarySwatches"></div>
+          </div>
+
+          <div class="field">
+            <label>Accent / Trim Color</label>
+            <div class="swatch-grid" id="accentSwatches"></div>
+          </div>
+
+          <div class="field">
+            <label>Material / Texture Finish</label>
+            <div class="tex-grid" id="texSwatches"></div>
+          </div>
+
+          <div class="field">
+            <label><span>Matte ↔ Glossy</span></label>
+            <input id="propRough" type="range" min="0.1" max="1" step="0.05" value="0.65">
+          </div>
+
           <div class="prop-row-2">
             <div class="field"><label>X (ft)</label><input id="propX" type="number" step="1"></div>
             <div class="field"><label>Z (ft)</label><input id="propZ" type="number" step="1"></div>
           </div>
+
           <div class="field">
             <label><span>Rotation</span><b id="propRotVal">0°</b></label>
             <input id="propRot" type="range" min="0" max="360" step="15" value="0">
           </div>
+
           <div class="field">
             <label><span>Scale</span><b id="propScaleVal">100%</b></label>
-            <input id="propScale" type="range" min="0.6" max="1.6" step="0.05" value="1">
+            <input id="propScale" type="range" min="0.55" max="1.75" step="0.05" value="1">
           </div>
-          <div class="prop-row-2" style="align-items:center">
-            <div class="field" style="margin:0"><label>Accent Color</label><input id="propColor" type="color" style="height:34px;padding:2px"></div>
-            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:14px"><input id="propLock" type="checkbox"> Lock</label>
+
+          <div class="field">
+            <label>Quick Align &amp; Nudge</label>
+            <div class="align-row">
+              <button type="button" onclick="window._pgAlign('left')">Left</button>
+              <button type="button" onclick="window._pgAlign('center')">Center</button>
+              <button type="button" onclick="window._pgAlign('right')">Right</button>
+            </div>
+            <div class="nudge-pad">
+              <span></span>
+              <button class="nudge-btn" type="button" onclick="window._pgNudge(0,-1)">↑</button>
+              <span></span>
+              <button class="nudge-btn" type="button" onclick="window._pgNudge(-1,0)">←</button>
+              <button class="nudge-btn" type="button" onclick="window._pgNudge(0,1)">↓</button>
+              <button class="nudge-btn" type="button" onclick="window._pgNudge(1,0)">→</button>
+            </div>
           </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0">
+            <button class="btn btn-outline btn-sm" id="propFlip" type="button">⇄ Mirror X</button>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600"><input id="propLock" type="checkbox"> Lock</label>
+          </div>
+
           <div class="prop-actions">
             <button class="btn btn-outline btn-sm" id="propDup" type="button">Duplicate</button>
             <button class="btn btn-danger btn-sm" id="propDel" type="button">Delete</button>
           </div>
         </aside>
 
-        <!-- Floating Bottom Center Toolbar (Camera, Themes, Lighting) -->
         <div class="bottom-toolbar">
           <div class="seg" id="viewSeg">
             <button type="button" data-view="top">2D Top</button>
@@ -198,7 +238,7 @@
             <button type="button" class="active" data-view="3d">3D</button>
           </div>
           <span class="tb-sep"></span>
-          <div class="theme-dots" id="themeDots" title="Event Theme"></div>
+          <div class="theme-dots" id="themeDots" title="Venue Theme"></div>
           <span class="tb-sep"></span>
           <div class="seg" id="timeSeg">
             <button type="button" data-time="day">Day</button>
@@ -208,66 +248,42 @@
         </div>
       </div>
 
-      <!-- STEP 5: LIVE BUDGET -->
-      <section class="step-overlay" data-step="budget">
+      <!-- STEP 5: LAYOUT SUMMARY (NO COST) -->
+      <section class="step-overlay" data-step="summary">
         <div class="step-container">
           <div class="step-head">
-            <span class="eyebrow">Step 5 of 7</span>
-            <h1>Live Event <span class="gold-italic">Budget</span></h1>
-            <p>Real-time itemized pricing calculated directly from every element placed in your 3D venue.</p>
+            <span class="eyebrow">Step 5 of 6</span>
+            <h1>Your Event <span class="gold-italic">Layout Summary</span></h1>
+            <p>Review every element placed in your 3D venue and fine-tune quantities before previewing.</p>
           </div>
 
           <div class="panel-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-              <label style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px">
-                <input id="prodFeeToggle" type="checkbox" checked> Include Styling, Coordination &amp; Production (12%)
-              </label>
-              <button class="btn btn-outline btn-sm" id="exportQuoteBtn" type="button">↓ Download Estimate CSV</button>
+            <div class="card-grid-3" style="margin-bottom:14px">
+              <div class="milestone"><b id="sumItemCount">0</b><span>Total Elements Placed</span></div>
+              <div class="milestone"><b id="sumSeatCount">0</b><span>Estimated Seats Arranged</span></div>
+              <div class="milestone"><b id="sumGuestTarget">300</b><span>Expected Guests Target</span></div>
             </div>
-            <div style="overflow-x:auto">
-              <table class="budget-table">
-                <thead><tr><th>Element</th><th>Unit Price</th><th>Quantity</th><th style="text-align:right">Total</th></tr></thead>
-                <tbody id="budgetRows"></tbody>
-              </table>
-            </div>
-            <div style="max-width:340px;margin:18px 0 0 auto;display:grid;gap:6px;font-size:13.5px">
-              <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Decor Subtotal</span><b id="budgetSubtotal">₹0</b></div>
-              <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Styling &amp; Production (12%)</span><b id="budgetProdFee">₹0</b></div>
-              <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1.5px solid var(--border);font-size:18px">
-                <span class="serif">Estimated Total</span>
-                <b class="serif" style="color:var(--gold-dark)" id="budgetTotal">₹0</b>
-              </div>
-            </div>
-
-            <div class="milestone-grid">
-              <div class="milestone"><b id="msAdvance">₹0</b><span>20% Advance to Lock Date</span></div>
-              <div class="milestone"><b id="msMid">₹0</b><span>60% · 7 Days Before Event</span></div>
-              <div class="milestone"><b id="msFinal">₹0</b><span>20% · After Setup Completion</span></div>
-            </div>
+            <div class="summary-grid" id="summaryGrid"></div>
           </div>
 
           <div class="step-footer">
             <button class="btn btn-outline" type="button" onclick="goToStep('planner')">← Back to 3D Studio</button>
-            <button class="btn btn-gold" type="button" onclick="goToStep('preview')">Preview Your Event →</button>
+            <button class="btn btn-gold" type="button" onclick="goToStep('preview')">Preview &amp; Send Design →</button>
           </div>
         </div>
       </section>
 
-      <!-- STEP 6: PRESENTATION PREVIEW HUD -->
+      <!-- STEP 6: PRESENTATION PREVIEW & SEND TO ADMIN -->
       <div class="preview-hud" id="previewHud">
         <aside class="preview-summary">
-          <span class="eyebrow">Design Summary</span>
+          <span class="eyebrow">Ready to Share</span>
           <h3 id="pvEvent">Royal Wedding</h3>
           <div class="summary-row"><span>Venue</span><b id="pvVenue">Grand Lawn</b></div>
           <div class="summary-row"><span>Dimensions</span><b id="pvSize">80 × 100 ft</b></div>
-          <div class="summary-row"><span>Guests</span><b id="pvGuests">300 guests</b></div>
+          <div class="summary-row"><span>Seating</span><b id="pvGuests">0 / 300</b></div>
           <div class="summary-row"><span>Theme</span><b id="pvTheme">Ivory &amp; Gold</b></div>
-          <div class="summary-row"><span>Elements</span><b id="pvItems">0</b></div>
-          <div class="summary-row" style="border:none;padding-top:12px">
-            <span style="font-weight:700;color:var(--navy)">Estimated Total</span>
-            <b class="serif" style="font-size:19px;color:var(--gold-dark)" id="pvTotal">₹0</b>
-          </div>
-          <button class="btn btn-gold btn-sm" style="width:100%;margin-top:12px" type="button" onclick="goToStep('enquiry')">Send Enquiry →</button>
+          <div class="summary-row" style="border:none"><span>Elements</span><b id="pvItems">0 elements</b></div>
+          <button class="btn btn-gold btn-sm" style="width:100%;margin-top:14px" id="openSendModalBtn" type="button">Send Design to Phoolghar →</button>
         </aside>
 
         <div class="preview-bar">
@@ -275,55 +291,42 @@
           <button class="btn btn-outline btn-sm" id="turntableBtn" type="button">⟳ 360° Rotate</button>
           <button class="btn btn-outline btn-sm" id="walkBtn" type="button">🚶 Walkthrough</button>
           <button class="btn btn-navy btn-sm" id="snapshotBtn" type="button">📸 Save PNG</button>
-          <button class="btn btn-gold btn-sm" type="button" onclick="goToStep('enquiry')">Book This Design →</button>
+          <button class="btn btn-gold btn-sm" type="button" onclick="document.getElementById('openSendModalBtn').click()">Send to Team →</button>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- STEP 7: ENQUIRY -->
-      <section class="step-overlay" data-step="enquiry">
-        <div class="step-container" style="max-width:640px">
-          <div class="step-head">
-            <span class="eyebrow">Step 7 of 7</span>
-            <h1>Bring This Design <span class="gold-italic">to Life</span></h1>
-            <p id="enqSummaryLine">Your complete 3D layout and budget estimate are attached automatically.</p>
+  <!-- Send Design Modal (saves directly to Admin Panel + Firestore + WhatsApp) -->
+  <div class="modal-backdrop" id="sendModal">
+    <div class="modal-card">
+      <button class="modal-close" id="sendClose" type="button">×</button>
+      <div id="sendFormBox">
+        <span class="eyebrow">Share With Our Planners</span>
+        <h3 style="margin:4px 0 6px;font-size:23px">Send Your <span class="gold-italic">3D Design</span></h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px">Your 3D layout, snapshot &amp; custom colors are sent directly to Phoolghar’s Admin Panel.</p>
+        <form id="sendForm">
+          <div class="card-grid-2" style="gap:10px">
+            <div class="field"><label>Your Name *</label><input id="sName" type="text" required placeholder="e.g. Ritika Sharma"></div>
+            <div class="field"><label>Phone / WhatsApp *</label><input id="sPhone" type="tel" required placeholder="+91 98765 43210"></div>
           </div>
-
-          <div class="panel-card">
-            <div id="enqFormBox">
-              <div style="background:var(--gold-tint);border:1px solid var(--border-strong);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
-                <span style="font-weight:600;color:var(--navy-soft)">Estimated 3D Plan Total</span>
-                <b class="serif" style="font-size:22px;color:var(--gold-dark)" id="enqEst">₹0</b>
-              </div>
-
-              <form id="enqForm">
-                <div class="card-grid-2" style="gap:12px">
-                  <div class="field"><label>Your Name *</label><input id="eName" type="text" required placeholder="e.g. Ritika Sharma"></div>
-                  <div class="field"><label>Phone / WhatsApp *</label><input id="ePhone" type="tel" required placeholder="+91 98765 43210"></div>
-                </div>
-                <div class="card-grid-2" style="gap:12px">
-                  <div class="field"><label>Event Date *</label><input id="eDate" type="date" required></div>
-                  <div class="field"><label>City / Venue Name</label><input id="eCity" type="text" placeholder="Jagdalpur / Raipur"></div>
-                </div>
-                <div class="field"><label>Additional Notes (Optional)</label><textarea id="eNotes" rows="3" placeholder="Any special floral requests, rituals or timing notes..."></textarea></div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-                  <button class="btn btn-outline" type="button" onclick="goToStep('preview')">← Back</button>
-                  <button class="btn btn-gold" type="submit" style="flex:1">Send Design &amp; Get Quote on WhatsApp →</button>
-                </div>
-              </form>
-            </div>
-
-            <div id="enqSuccessBox" style="display:none;text-align:center;padding:16px 0">
-              <div style="width:56px;height:56px;border-radius:50%;background:var(--gold-tint);border:1.5px solid var(--gold);color:var(--gold-dark);font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">✓</div>
-              <h3>Design Sent to Phoolghar!</h3>
-              <p style="color:var(--muted);font-size:13.5px;margin:8px 0 20px">Your 3D event plan is saved in our CRM and ready on WhatsApp for our senior planner.</p>
-              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-                <a class="btn btn-gold" id="enqWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp Chat</a>
-                <a class="btn btn-outline" href="./">Return to Website</a>
-              </div>
-            </div>
+          <div class="card-grid-2" style="gap:10px">
+            <div class="field"><label>Event Date *</label><input id="sDate" type="date" required></div>
+            <div class="field"><label>City / Venue</label><input id="sCity" type="text" placeholder="Jagdalpur / Raipur"></div>
           </div>
+          <div class="field"><label>Special Requests (Optional)</label><textarea id="sNotes" rows="2" placeholder="Flower preferences, entry ideas, timing..."></textarea></div>
+          <button class="btn btn-gold" type="submit" style="width:100%">Submit Design &amp; Connect on WhatsApp →</button>
+        </form>
+      </div>
+      <div id="sendSuccessBox" style="display:none;text-align:center;padding:12px 0">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--gold-tint);border:1.5px solid var(--gold);color:var(--gold-dark);font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">✓</div>
+        <h3>Design Submitted!</h3>
+        <p style="color:var(--muted);font-size:13px;margin:8px 0 18px">Our team can now view your exact 3D layout inside the Phoolghar Admin Panel.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-gold btn-sm" id="sendWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+          <a class="btn btn-outline btn-sm" href="./">Back to Website</a>
         </div>
-      </section>
+      </div>
     </div>
   </div>
 
@@ -332,7 +335,7 @@
     <div class="modal-card">
       <button class="modal-close" id="savedClose" type="button">×</button>
       <h3>Saved Event Designs</h3>
-      <p style="font-size:12px;color:var(--muted);margin:4px 0 14px">Load a previously saved 3D layout anytime.</p>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 14px">Load a saved 3D layout anytime.</p>
       <div id="savedList"></div>
     </div>
   </div>
