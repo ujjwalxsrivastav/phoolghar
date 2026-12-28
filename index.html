@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <title>Phoolghar — Shaadi, Sangeet &amp; Celebration Planners</title>
 <meta name="description" content="Haldi se Reception tak — shaadi, sangeet, corporate aur birthday events ki complete planning. Decor, catering, DJ, photo-video, sab ek hi team ke saath.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,8 +49,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05}
 .nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,box-shadow .3s}
 .nav.scrolled{background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .nav-in{display:flex;align-items:center;gap:1.4rem;height:68px}
-.logo{font-family:var(--serif);font-size:1.55rem;font-weight:700;letter-spacing:.14em;color:#f7f1e6}
+.logo{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--serif);font-size:1.55rem;font-weight:700;letter-spacing:.14em;color:#f7f1e6}
 .logo span{color:var(--gold2)}
+.logo img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid rgba(217,178,106,.55)}
+.reel-cta{display:flex;justify-content:center;margin-top:1.8rem}
 .logo small{display:block;font-family:var(--sans);font-size:.52rem;letter-spacing:.42em;font-weight:800;color:rgba(247,241,230,.65);margin-top:-4px}
 .nav-links{display:flex;gap:1.7rem;margin-left:auto}
 .nav-links a{color:rgba(247,241,230,.85);font-weight:600;font-size:.92rem;padding:.6rem 0;position:relative}
@@ -63,7 +65,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05}
 .mobile-menu a{display:block;color:#f7f1e6;font-family:var(--serif);font-size:1.6rem;padding:.65rem 0;border-bottom:1px solid rgba(247,241,230,.12)}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#f7f1e6;overflow:hidden;background:var(--deep)}
-.hero-bg{position:absolute;inset:-6% 0;background:url(img/2bed57329c.webp) center/cover;will-change:transform;transform:scale(1.08)}
+.hero-bg{position:absolute;inset:-6% 0;background:url(img/elephant-entrance.webp) center/cover;will-change:transform;transform:scale(1.08)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(23,10,14,.92) 8%,rgba(23,10,14,.62) 46%,rgba(23,10,14,.18) 78%),linear-gradient(to top,var(--deep) 0%,transparent 26%)}
 .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:130px 0 90px}
 .hero h1{font-size:clamp(3rem,8.2vw,5.9rem);letter-spacing:-.01em}
@@ -272,7 +274,7 @@ footer a:hover{color:var(--gold2)}
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top">PHOOLGHAR<span>✦</span><small>EVENTS &amp; WEDDINGS</small></a>
+    <a class="logo" href="#top"><img src="img/phoolghar-logo.webp" alt="Phoolghar.co logo"><span style="color:inherit">PHOOLGHAR<span>✦</span><small>EVENTS &amp; WEDDINGS</small></span></a>
     <nav class="nav-links">
       <a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#packages">Packages</a>
       <a href="#reviews">Reviews</a><a href="#faq">Sawaal-Jawaab</a>
@@ -306,7 +308,7 @@ footer a:hover{color:var(--gold2)}
       <p style="margin-top:.7rem;font-size:.8rem;color:rgba(247,241,230,.75)">📍 Adawal, Jagdalpur, Bastar, Chhattisgarh · Jagdalpur, Raipur, poore Chhattisgarh aur destination events poore India me</p>
     </div>
     <div class="hero-stage">
-      <div class="arch" id="archCard"><img src="img/3a456549f9.webp" alt="Palace ke saamne sajaa hua shaadi ka mandap, gulab ki pankhudiyon ke saath"></div>
+      <div class="arch" id="archCard"><img src="img/flower-home-decor.webp" alt="Phoolghar.co flower home decor, ghar ke entrance par phoolon ki sajawat"></div>
       <div class="float-card fc1"><div class="ic">🌼</div><div><b>Haldi–Mehndi Ready</b><span>Theme, decor, dhol — sab set</span></div></div>
       <div class="float-card fc2"><div class="ic">✦</div><div><b>Ek Team, Sab Kaam</b><span>Venue se vidaai tak saath</span></div></div>
     </div>
@@ -360,6 +362,7 @@ footer a:hover{color:var(--gold2)}
       <button data-f="party">Corporate · Birthday</button>
     </div>
     <div class="gal" id="galGrid"></div>
+    <div class="reel-cta"><a class="btn btn-gold" href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">▶ Instagram Reel Dekhein</a></div>
   </div>
 </section>
 
@@ -468,7 +471,7 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="#top">PHOOLGHAR<span>✦</span><small>EVENTS &amp; WEDDINGS</small></a>
+        <a class="logo" href="#top"><img src="img/phoolghar-logo.webp" alt="Phoolghar.co logo"><span style="color:inherit">PHOOLGHAR<span>✦</span><small>EVENTS &amp; WEDDINGS</small></span></a>
         <p style="margin-top:1rem;max-width:22rem">Haldi se Reception tak, har jashn ki poori zimmedari — taaki family sirf enjoy kare.</p>
       </div>
       <div>
@@ -483,12 +486,14 @@ footer a:hover{color:var(--gold2)}
         <a href="https://wa.me/917000771928" target="_blank" rel="noopener">WhatsApp 2: 70007 71928</a>
         <a href="mailto:abhiiishek143@gmail.com">abhiiishek143@gmail.com</a>
         <a href="https://www.instagram.com/phoolghar.co" target="_blank" rel="noopener">Instagram: @phoolghar.co</a>
+        <a href="https://www.instagram.com/reel/CnWarNdBCN1/" target="_blank" rel="noopener">Instagram Reel</a>
         <p style="margin-top:.6rem;font-size:.9rem">Adawal, Jagdalpur, Bastar, Chhattisgarh</p>
         <a href="#enquiry">Date Book Karein</a>
       </div>
     </div>
     <div class="placeholder-note">✦ <b>Booking Terms:</b> 20% advance booking confirm karne par, 60% event se 7 din pehle, 20% setup ke baad. Payment: UPI / Bank Transfer / Cash. Har event ke liye customised quotation — final price size, design, materials aur venue par nirbhar hai.</div>
   </div>
+<div class="wrap" style="padding-bottom:1.2rem;font-size:.75rem;opacity:.65">Haldi ceremony photo: Pexels</div>
 </footer>
 
 <a class="wa-float" data-wa="Namaste! Mujhe apne event ke baare me baat karni hai." href="#" aria-label="WhatsApp par baat karein">
@@ -515,28 +520,50 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
 
 /* ===== data ===== */
 var SERVICES = [
-  {img:"img/b470b0e416.webp", alt:"Shaadi ka stage", title:"Shaadi / Wedding", desc:"Mandap, stage, entry aur poori wedding decoration — shaan ke saath.", price:"₹1,10,000"},
-  {img:"img/78350269cd.webp", alt:"Haldi sajawat", title:"Haldi Ceremony", desc:"Gende ke phool, peeli sajawat aur haldi setup.", price:"₹45,000"},
-  {img:"img/6efaee8a2d.webp", alt:"Mehndi sajawat", title:"Mehndi Ceremony", desc:"Rang-birangi mehndi decoration aur photo setup.", price:"₹45,000"},
-  {img:"img/4709a0398d.webp", alt:"Sangeet night", title:"Sangeet", desc:"Stage, lights, DJ setup aur sangeet night decoration.", price:"₹60,000"},
-  {img:"img/c75be94919.webp", alt:"Birthday sajawat", title:"Birthday", desc:"Theme decoration, cake table aur photo corner.", price:"₹4,999"},
-  {img:"img/c75be94919.webp", alt:"Anniversary sajawat", title:"Anniversary", desc:"Romantic theme decoration aur celebration setup.", price:"₹4,999"},
-  {img:"img/6efaee8a2d.webp", alt:"Baby shower sajawat", title:"Baby Shower / God Bharai", desc:"Pyara sa theme setup god bharai aur baby shower ke liye.", price:"₹7,999"},
-  {img:"img/b470b0e416.webp", alt:"Engagement stage", title:"Engagement", desc:"Ring ceremony stage, backdrop aur entry decoration.", price:"₹30,000"},
-  {img:"img/2a828d7c27.webp", alt:"Corporate event", title:"Corporate Events", desc:"Office function, annual day aur corporate decoration.", price:"₹9,999"},
-  {img:"img/2bed57329c.webp", alt:"Ganesh pandal", title:"Ganesh Pandal", desc:"Bhavya Ganesh pandal decoration.", price:"₹85,000"},
-  {img:"img/0d82e1dacc.webp", alt:"Destination wedding", title:"Destination Weddings", desc:"Jagdalpur, Raipur, Chhattisgarh aur poore India me destination events.", price:"₹9,99,999"}
+  {img:"img/wedding-stage.webp", alt:"Shaadi ka stage", title:"Shaadi / Wedding", desc:"Mandap, stage, entry aur poori wedding decoration — shaan ke saath.", price:"₹1,10,000"},
+  {img:"img/haldi-ceremony.webp", alt:"Haldi sajawat", title:"Haldi Ceremony", desc:"Gende ke phool, peeli sajawat aur haldi setup.", price:"₹45,000"},
+  {img:"img/floral-wall.webp", alt:"Mehndi sajawat", title:"Mehndi Ceremony", desc:"Rang-birangi mehndi decoration aur photo setup.", price:"₹45,000"},
+  {img:"img/dj-laser.webp", alt:"Sangeet night", title:"Sangeet", desc:"Stage, lights, DJ setup aur sangeet night decoration.", price:"₹60,000"},
+  {img:"img/birthday-decor.webp", alt:"Birthday sajawat", title:"Birthday", desc:"Theme decoration, cake table aur photo corner.", price:"₹4,999"},
+  {img:"img/heart-roses.webp", alt:"Anniversary sajawat", title:"Anniversary", desc:"Romantic theme decoration aur celebration setup.", price:"₹4,999"},
+  {img:"img/baby-shower.webp", alt:"Baby shower sajawat", title:"Baby Shower / God Bharai", desc:"Pyara sa theme setup god bharai aur baby shower ke liye.", price:"₹7,999"},
+  {img:"img/amar-jaspreet.webp", alt:"Engagement stage", title:"Engagement", desc:"Ring ceremony stage, backdrop aur entry decoration.", price:"₹30,000"},
+  {img:"img/stage-concert.webp", alt:"Corporate event", title:"Corporate Events", desc:"Office function, annual day aur corporate decoration.", price:"₹9,999"},
+  {img:"img/ganesh-pandal.webp", alt:"Ganesh pandal", title:"Ganesh Pandal", desc:"Bhavya Ganesh pandal decoration.", price:"₹85,000"},
+  {img:"img/elephant-entrance.webp", alt:"Destination wedding", title:"Destination Weddings", desc:"Jagdalpur, Raipur, Chhattisgarh aur poore India me destination events.", price:"₹9,99,999"}
 ];
 var GALLERY = [
-  {img:"img/2bed57329c.webp", cap:"Shaadi ka Mandap", cat:"wedding", cls:"wide tall", alt:"Raat me phoolon se sajaa shaadi ka mandap"},
-  {img:"img/78350269cd.webp", cap:"Haldi Setup", cat:"function", cls:"tall", alt:"Haldi ki peeli sajawat"},
-  {img:"img/4709a0398d.webp", cap:"Sangeet Night", cat:"function", cls:"wide", alt:"Sangeet me dance performance"},
-  {img:"img/6efaee8a2d.webp", cap:"Mehndi", cat:"function", cls:"tall", alt:"Mehndi lagaye dulhan, gende ki sajawat ke saamne"},
-  {img:"img/b470b0e416.webp", cap:"Reception Stage", cat:"wedding", cls:"", alt:"Reception ka phoolon wala stage"},
-  {img:"img/2a828d7c27.webp", cap:"Corporate Gala", cat:"party", cls:"wide", alt:"Corporate gala dinner ballroom"},
-  {img:"img/c75be94919.webp", cap:"Birthday Theme", cat:"party", cls:"tall", alt:"Birthday ki sunehri sajawat aur cake"},
-  {img:"img/0d82e1dacc.webp", cap:"Destination Wedding", cat:"wedding", cls:"wide", alt:"Palace me destination wedding"},
-  {img:"img/3a456549f9.webp", cap:"Palace Wedding", cat:"wedding", cls:"", alt:"Palace ke saamne mandap aur gulab ki pankhudiyan"}
+  {img:"img/wedding-stage.webp", cap:"Wedding Stage", cat:"wedding", cls:"wide tall", alt:"Phoolon se sajaa wedding stage"},
+  {img:"img/flower-home-decor.webp", cap:"Flower Home Décor", cat:"wedding", cls:"tall", alt:"Phoolghar.co flower home decor"},
+  {img:"img/elephant-entrance.webp", cap:"Grand Entrance", cat:"wedding", cls:"wide", alt:"Haathi wali phoolon ki grand entrance sajawat"},
+  {img:"img/haldi-ceremony.webp", cap:"Haldi Ceremony", cat:"function", cls:"wide", alt:"Haldi ceremony setup, gende ke phool aur peeli sajawat"},
+  {img:"img/welcome-wall.webp", cap:"Welcome Wall", cat:"wedding", cls:"wide", alt:"Shaadi ki welcome photo wall"},
+  {img:"img/mandap-decor.webp", cap:"Mandap Decor", cat:"wedding", cls:"", alt:"Safed mandap aur phoolon ki sajawat"},
+  {img:"img/heart-floral.webp", cap:"Heart Floral Setup", cat:"wedding", cls:"tall", alt:"Dil ke aakaar ki phoolon wali sajawat"},
+  {img:"img/amar-jaspreet.webp", cap:"Amar & Jaspreet", cat:"wedding", cls:"wide", alt:"Amar aur Jaspreet ki welcome sajawat"},
+  {img:"img/ganesh-pandal.webp", cap:"Ganesh Pandal", cat:"function", cls:"tall", alt:"Ganesh pandal ki bhavya sajawat"},
+  {img:"img/baby-shower.webp", cap:"Baby Shower", cat:"party", cls:"wide", alt:"Krishna theme baby shower sajawat"},
+  {img:"img/garba-canopy.webp", cap:"Garba Night", cat:"function", cls:"wide", alt:"Garba night canopy aur lights"},
+  {img:"img/birthday-ring.webp", cap:"Birthday Setup", cat:"party", cls:"tall", alt:"Safed phoolon ka birthday ring setup"},
+  {img:"img/heart-roses.webp", cap:"Heart of Roses", cat:"wedding", cls:"wide", alt:"Laal gulabon ka dil wala setup"},
+  {img:"img/dholida-entrance.webp", cap:"Dholida Entrance", cat:"function", cls:"wide", alt:"Dholida entrance gate sajawat"},
+  {img:"img/canopy-seating.webp", cap:"Canopy Seating", cat:"wedding", cls:"wide", alt:"Laal safed canopy ke neeche baithak sajawat"},
+  {img:"img/floral-wall.webp", cap:"Floral Wall", cat:"wedding", cls:"tall", alt:"Deewaar par phoolon ki sajawat"},
+  {img:"img/birthday-decor.webp", cap:"Birthday Decor", cat:"party", cls:"tall", alt:"Happy birthday balloon sajawat"},
+  {img:"img/dining-decor.webp", cap:"Dining Setup", cat:"wedding", cls:"tall", alt:"Outdoor dining table sajawat"},
+  {img:"img/stage-concert.webp", cap:"Concert Stage", cat:"party", cls:"tall", alt:"Concert stage lights"},
+  {img:"img/aerial-stage.webp", cap:"Aerial Event View", cat:"party", cls:"wide", alt:"Upar se event stage ka nazara"},
+  {img:"img/dj-laser.webp", cap:"DJ & Laser Night", cat:"party", cls:"tall", alt:"DJ laser lights wala event"},
+  {img:"img/table-floral.webp", cap:"Table Florals", cat:"wedding", cls:"tall", alt:"Table par safed phoolon ki sajawat"},
+  {img:"img/temple-decor.webp", cap:"Temple Decor", cat:"function", cls:"tall", alt:"Mandir ki roshni aur phool sajawat"},
+  {img:"img/concert-stage.webp", cap:"Live Concert", cat:"party", cls:"", alt:"Live concert stage"},
+  {img:"img/rainbow-aerial.webp", cap:"Rainbow Canopy", cat:"party", cls:"tall", alt:"Rang-birangi canopy ka aerial view"},
+  {img:"img/church-decor.webp", cap:"Church Decor", cat:"wedding", cls:"tall", alt:"Church me safed phoolon ki sajawat"},
+  {img:"img/dining-red.webp", cap:"Evening Dining", cat:"wedding", cls:"wide", alt:"Shaam ki dining sajawat"},
+  {img:"img/tent-lights.webp", cap:"Tent Lights", cat:"party", cls:"wide", alt:"Tent aur rang-birangi lights"},
+  {img:"img/singer-live.webp", cap:"Live Singer", cat:"party", cls:"wide", alt:"Stage par live singer"},
+  {img:"img/arch-lights.webp", cap:"Arch Lights", cat:"party", cls:"tall", alt:"Roshni wale arch entrance"},
+  {img:"img/tree-lights.webp", cap:"Tree Lights", cat:"wedding", cls:"tall", alt:"Ped par fairy lights ki sajawat"}
 ];
 var PACKAGES = [
   {name:"Birthday Silver", for:"Birthday celebration ke liye", amt:"₹15,000", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance"]},
@@ -547,9 +574,9 @@ var PACKAGES = [
   {name:"Wedding Platinum", for:"Shaadi ke liye", amt:"₹10,00,000", hot:false, feats:["Customised quotation","Final price size, design, materials aur venue par nirbhar","Booking: 20% advance, 60% event se 7 din pehle, 20% setup ke baad"]}
 ];
 var REVIEWS = [
-  {q:"“Phoolghar ke saath hamara event bahut hi sundar raha. Sajawat sabko bahut pasand aayi.”", n:"Rajbeer Shrivastava", w:"Phoolghar Customer"},
-  {q:"“Kaam time par aur bahut hi achhe tareeke se hua. Poori team ka vyavhaar bahut badhiya tha.”", n:"Gautam Dewangan", w:"Phoolghar Customer"},
-  {q:"“Decoration dekh kar mehmaan bahut khush hue. Phoolghar ko dil se dhanyavaad.”", n:"Kanchi Guru", w:"Phoolghar Customer"}
+  {q:"“Best floral work was done for my wedding event by you guys loved it!!”", n:"Rajbeer Shrivastava", w:"Phoolghar Customer"},
+  {q:"“Bahut hi pyaara decoration jitna expected tha usse bhi accha”", n:"Gautam Dewangan", w:"Phoolghar Customer"},
+  {q:"“top notch services”", n:"Kanchi Guru", w:"Phoolghar Customer"}
 ];
 
 /* ===== render services ===== */
