@@ -214,19 +214,21 @@ h1, h2, h3, h4, .serif {
 }
 
 .brand-logo-img {
-  width: 96px;
-  height: 96px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #000000;
   border: 2px solid var(--border-strong);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
   flex-shrink: 0;
 }
 
 .brand-wordmark {
-  font-size: clamp(2.1rem, 4.6vw, 4.8rem);
-  line-height: 0.95;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1;
   letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .brand-logo-footer {
