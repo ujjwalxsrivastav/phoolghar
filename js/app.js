@@ -477,10 +477,104 @@
     }
   });
 
+  /* ---------------- Wedding Traditions & Theme Inspiration Gallery ---------------- */
+  const WEDDING_TRADITIONS = [
+    { name: 'Hindu Wedding', desc: 'Royal mandaps, floral phere setup, varmala stage & grand baraat entry.', img: 'img/mandap-decor.webp' },
+    { name: 'Christian Wedding', desc: 'White rose aisles, draped altar, floral pew styling & elegant reception.', img: 'img/church-decor.webp' },
+    { name: 'Nikah / Muslim Wedding', desc: 'Regal arched stage, ivory & gold drapes, chandelier canopy & lounge.', img: 'img/wedding-stage.webp' },
+    { name: 'Sikh / Anand Karaj', desc: 'Daytime pastel florals, serene courtyard seating & welcoming entrance.', img: 'img/amar-jaspreet.webp' },
+  ];
+
+  const THEME_CATS = [
+    'All Themes', 'Royal Wedding', 'Minimal Luxury', 'Traditional Indian',
+    'Pastel Dream', 'Bollywood Theme', 'Bohemian Wedding', 'Floral Fantasy',
+    'Garden Wedding', 'Pinterest-Inspired', 'Custom Themes',
+  ];
+
+  const THEME_GALLERY = [
+    { cat: 'Royal Wedding', title: 'Grand Ivory & Gold Mandap', img: 'img/hero-mandap.jpg', actual: false },
+    { cat: 'Royal Wedding', title: 'Palace Arch Reception Stage', img: 'img/wedding-stage.webp', actual: true },
+    { cat: 'Minimal Luxury', title: 'Ivory Monogram Welcome Wall', img: 'img/amar-jaspreet.webp', actual: true },
+    { cat: 'Traditional Indian', title: 'Marigold Haldi Sanctuary', img: 'img/haldi-ceremony.webp', actual: true },
+    { cat: 'Traditional Indian', title: 'Grand Ganesh & Durga Pandal', img: 'img/ganesh-pandal.webp', actual: true },
+    { cat: 'Pastel Dream', title: 'Blush Floral Aisle & Stage', img: 'img/service-wedding-luxury.jpg', actual: false },
+    { cat: 'Pastel Dream', title: 'Double Heart Floral Backdrop', img: 'img/heart-floral.webp', actual: true },
+    { cat: 'Bollywood Theme', title: 'Sangeet Canopy & Fairy Lights', img: 'img/garba-canopy.webp', actual: true },
+    { cat: 'Bollywood Theme', title: 'Dholida Festive Entrance', img: 'img/dholida-entrance.webp', actual: true },
+    { cat: 'Bohemian Wedding', title: 'Warm Draped Seating Lounge', img: 'img/canopy-seating.webp', actual: true },
+    { cat: 'Floral Fantasy', title: 'Twin Floral Elephant Entry', img: 'img/elephant-entrance.webp', actual: true },
+    { cat: 'Floral Fantasy', title: 'Fresh Vertical Flower Wall', img: 'img/floral-wall.webp', actual: true },
+    { cat: 'Garden Wedding', title: 'Candlelight Lawn Dining', img: 'img/dining-decor.webp', actual: true },
+    { cat: 'Garden Wedding', title: 'White Rose Garden Heart Ring', img: 'img/birthday-ring.webp', actual: true },
+    { cat: 'Pinterest-Inspired', title: 'Ribbed Wood Gold Birthday', img: 'img/service-birthday-luxury.jpg', actual: false },
+    { cat: 'Custom Themes', title: 'Home Entrance Floral Styling', img: 'img/flower-home-decor.webp', actual: true },
+  ];
+
+  let activeThemeCat = 'All Themes';
+
+  function renderWeddingTraditions() {
+    const grid = $('#weddingTradGrid');
+    if (!grid) return;
+    grid.innerHTML = WEDDING_TRADITIONS.map(w => `
+      <article class="trad-card" data-trad="${esc(w.name)}" role="button" tabindex="0">
+        <div class="trad-media"><img src="${w.img}" alt="${esc(w.name)}" loading="lazy"></div>
+        <div class="trad-body">
+          <h3>${esc(w.name)}</h3>
+          <p>${esc(w.desc)}</p>
+        </div>
+      </article>`).join('');
+    grid.onclick = (e) => {
+      const card = e.target.closest('.trad-card');
+      if (card) openEnquiryModal(card.dataset.trad);
+    };
+  }
+
+  function renderThemeGallery() {
+    const filterRow = $('#themeFilterRow');
+    const grid = $('#themeGalleryGrid');
+    if (!filterRow || !grid) return;
+
+    filterRow.innerHTML = THEME_CATS.map(c =>
+      `<button type="button" class="filter-pill${c === activeThemeCat ? ' active' : ''}" data-tcat="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+    filterRow.onclick = (e) => {
+      const b = e.target.closest('.filter-pill');
+      if (!b) return;
+      activeThemeCat = b.dataset.tcat;
+      renderThemeGallery();
+    };
+
+    const items = activeThemeCat === 'All Themes'
+      ? THEME_GALLERY.slice(0, 9)
+      : THEME_GALLERY.filter(t => t.cat === activeThemeCat);
+
+    grid.innerHTML = items.map(t => `
+      <article class="theme-card">
+        <div class="theme-media">
+          <img src="${t.img}" alt="${esc(t.title)}" loading="lazy">
+          <span class="theme-badge ${t.actual ? 'actual' : 'concept'}">${t.actual ? 'Actual Project' : 'Inspiration Concept'}</span>
+        </div>
+        <div class="theme-body">
+          <span class="theme-cat">${esc(t.cat)}</span>
+          <h3>${esc(t.title)}</h3>
+          <button class="btn btn-outline btn-sm" type="button" data-want-theme="${esc(t.cat + ' — ' + t.title)}">
+            I want this theme →
+          </button>
+        </div>
+      </article>`).join('');
+
+    grid.onclick = (e) => {
+      const btn = e.target.closest('button[data-want-theme]');
+      if (btn) openEnquiryModal(btn.dataset.wantTheme);
+    };
+  }
+
   /* ---------------- Initial Render + Remote CMS Sync ---------------- */
   function renderAll() {
     applyBranding();
     renderServices();
+    renderWeddingTraditions();
+    renderThemeGallery();
     renderPackages();
     renderGallery();
     renderReview(0);

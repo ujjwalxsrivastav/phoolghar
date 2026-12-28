@@ -446,6 +446,69 @@
         ball(g, 0.58, 0x5f8556, 0.48, 2.15, 0.2);
         ball(g, 0.55, 0x3f6139, -0.44, 2.1, -0.18);
       }
+    } else if (id === 'elephant-entry') {
+      [-1.9, 1.9].forEach(x => {
+        box(g, 0.9, 1.0, 1.3, floral, x, 1.15, 0, pOpt);
+        ball(g, 0.52, floral, x, 1.85, 0.55);
+        cyl(g, 0.14, 0.1, 1.1, primary, x, 1.4, 1.0).rotation.x = Math.PI / 4;
+        [-0.3, 0.3].forEach(dx => [-0.4, 0.4].forEach(dz => cyl(g, 0.16, 0.18, 0.85, primary, x + dx, 0.42, dz, pOpt)));
+      });
+    } else if (id === 'mirror-aisle') {
+      box(g, 2.8, 0.08, 9.8, 0xe8edf5, 0, 0.04, 0, { r: 0.06, m: 0.82 });
+      box(g, 3.1, 0.04, 10.0, accent, 0, 0.02, 0, aOpt);
+    } else if (id === 'floral-curtain') {
+      box(g, 5.8, 0.25, 0.35, accent, 0, 3.9, 0, aOpt);
+      for (let i = 0; i < 11; i++) {
+        const x = -2.5 + i * 0.5;
+        cyl(g, 0.06, 0.06, 3.5, floral, x, 2.1, 0);
+        ball(g, 0.18, i % 2 ? floral : primary, x, 0.55 + (i % 3) * 0.4, 0);
+      }
+    } else if (id === 'welcome-easel') {
+      cyl(g, 0.05, 0.05, 2.4, gold, -0.45, 1.2, -0.2, { m: 0.65 });
+      cyl(g, 0.05, 0.05, 2.4, gold, 0.45, 1.2, -0.2, { m: 0.65 });
+      box(g, 1.35, 1.65, 0.08, primary, 0, 1.4, 0.05, pOpt);
+      box(g, 1.42, 0.08, 0.1, accent, 0, 2.25, 0.05, aOpt);
+    } else if (id === 'neon-frame') {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.12, 12, 32), makeMat(accent, { e: accent, ei: isNight ? 2.2 : 0.6, r: 0.2 }));
+      ring.position.y = 2.0; g.add(ring);
+      box(g, 3.6, 0.45, 0.7, floral, 0, 0.22, 0);
+    } else if (id === 'lantern-cluster') {
+      [[-0.5, -0.3, 0.9], [0.45, -0.2, 1.2], [0, 0.45, 0.7]].forEach(p => {
+        cyl(g, 0.2, 0.22, p[2], gold, p[0], p[2] / 2, p[1], { m: 0.65 });
+        ball(g, 0.16, 0xfff0be, p[0], p[2] + 0.15, p[1], { e: 0xffd27a, ei: isNight ? 2.2 : 0.5 });
+      });
+    } else if (id === 'fountain') {
+      cyl(g, 1.4, 1.5, 0.5, primary, 0, 0.25, 0, pOpt);
+      cyl(g, 1.25, 1.25, 0.1, 0x9ac4dc, 0, 0.48, 0, { r: 0.08, m: 0.6 });
+      cyl(g, 0.55, 0.28, 0.85, accent, 0, 0.95, 0, aOpt);
+      cyl(g, 0.25, 0.12, 0.65, primary, 0, 1.55, 0, pOpt);
+    } else if (id === 'custom-shape' && item.customSpec) {
+      const sp = item.customSpec;
+      const cw = Math.max(0.5, sp.w / UNIT_TO_FT);
+      const ch = Math.max(0.3, sp.h / UNIT_TO_FT);
+      const cd = Math.max(0.3, sp.d / UNIT_TO_FT);
+      const cCol = item.primaryColor ? parseInt(item.primaryColor.replace('#', ''), 16) : parseInt((sp.color || '#B8964C').replace('#', ''), 16);
+      const cOpt = { map: customMap, r: baseR, m: baseM };
+      if (sp.shape === 'cylinder') cyl(g, cw / 2, cw / 2, ch, cCol, 0, ch / 2, 0, cOpt);
+      else if (sp.shape === 'sphere') ball(g, cw / 2, cCol, 0, cw / 2, 0, cOpt);
+      else if (sp.shape === 'arch') {
+        const ar = new THREE.Mesh(new THREE.TorusGeometry(cw / 2, Math.max(0.18, cd / 4), 12, 32, Math.PI), makeMat(cCol, cOpt));
+        ar.position.y = ch / 2; ar.castShadow = true; g.add(ar);
+      } else if (sp.shape === 'dome') {
+        const dm = new THREE.Mesh(new THREE.ConeGeometry(cw / 2, ch, 8), makeMat(cCol, cOpt));
+        dm.position.y = ch / 2; dm.castShadow = true; g.add(dm);
+      } else box(g, cw, ch, cd, cCol, 0, ch / 2, 0, cOpt);
+    } else if (id === 'custom-image' && item.imageDataUrl) {
+      const cw = Math.max(1.5, (item.imgW || 14) / UNIT_TO_FT);
+      const ch = Math.max(1.2, (item.imgH || 9) / UNIT_TO_FT);
+      const imgTex = texLoader.load(item.imageDataUrl);
+      imgTex.colorSpace = THREE.SRGBColorSpace;
+      box(g, cw + 0.25, ch + 0.25, 0.28, accent, 0, ch / 2 + 0.12, 0, aOpt);
+      const front = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), new THREE.MeshBasicMaterial({ map: imgTex, side: THREE.DoubleSide }));
+      front.position.set(0, ch / 2 + 0.12, 0.16);
+      g.add(front);
+    } else if (id === 'custom-glb' && item.glbObject) {
+      g.add(item.glbObject.clone());
     } else {
       box(g, id === 'tent-utility' ? 4.2 : 4.8, id === 'tent-utility' ? 2.8 : 2.6, id === 'tent-utility' ? 4.2 : 0.4, primary, 0, 1.35, 0, pOpt);
       if (id === 'washroom-screen') {
@@ -1006,6 +1069,101 @@
       toast(`Theme: ${getTheme().name}`);
     });
   }
+
+  /* ---------------- Custom 3D Element Builder / Photo Backdrop / GLB Importer ---------------- */
+  $('#openCustomModalBtn').onclick = () => $('#customModal').classList.add('open');
+  $('#customClose').onclick = () => $('#customModal').classList.remove('open');
+  $$('#customTabs button').forEach(btn => btn.onclick = () => {
+    $$('#customTabs button').forEach(b => b.classList.toggle('active', b === btn));
+    $$('#customModal [data-cpane]').forEach(p => p.style.display = p.dataset.cpane === btn.dataset.ctab ? 'block' : 'none');
+  });
+
+  $('#customShapeForm').onsubmit = e => {
+    e.preventDefault();
+    snapshot();
+    const item = {
+      uid: 'i-' + (uidCounter++),
+      id: 'custom-shape',
+      label: $('#csName').value.trim() || 'Custom Element',
+      x: 0, z: 0, rot: 0, scale: 1, flipX: false, locked: false,
+      primaryColor: $('#csColor').value,
+      accentColor: '',
+      textureId: $('#csTex').value,
+      customSpec: {
+        shape: $('#csShape').value,
+        w: Number($('#csW').value) || 8,
+        h: Number($('#csH').value) || 4,
+        d: Number($('#csD').value) || 4,
+        color: $('#csColor').value,
+      },
+    };
+    state.items.push(item);
+    const m = buildAssetMesh(item); scene.add(m); itemMeshes.set(item.uid, m);
+    selectItem(item.uid); updateSummaryUI();
+    $('#customModal').classList.remove('open');
+    toast(`Added "${item.label}" to canvas!`);
+  };
+
+  $('#ciFile').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      snapshot();
+      const item = {
+        uid: 'i-' + (uidCounter++),
+        id: 'custom-image',
+        label: $('#ciName').value.trim() || 'Photo Backdrop',
+        x: 0, z: -6, rot: 0, scale: 1, flipX: false, locked: false,
+        primaryColor: '', accentColor: '', textureId: 'default',
+        imageDataUrl: reader.result,
+        imgW: Number($('#ciW').value) || 14,
+        imgH: Number($('#ciH').value) || 9,
+      };
+      state.items.push(item);
+      const m = buildAssetMesh(item); scene.add(m); itemMeshes.set(item.uid, m);
+      selectItem(item.uid); updateSummaryUI();
+      $('#customModal').classList.remove('open');
+      toast('Photo backdrop added in 3D!');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  $('#cgFile').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    toast('Loading 3D model...');
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+      const loader = new mod.GLTFLoader();
+      const url = URL.createObjectURL(file);
+      loader.load(url, gltf => {
+        const obj = gltf.scene;
+        const box3 = new THREE.Box3().setFromObject(obj);
+        const size = new THREE.Vector3(); box3.getSize(size);
+        const maxD = Math.max(size.x, size.y, size.z) || 1;
+        const s = 5 / maxD;
+        obj.scale.setScalar(s);
+        box3.setFromObject(obj);
+        obj.position.y -= box3.min.y;
+        snapshot();
+        const item = {
+          uid: 'i-' + (uidCounter++),
+          id: 'custom-glb',
+          label: $('#cgName').value.trim() || file.name,
+          x: 0, z: 0, rot: 0, scale: 1, flipX: false, locked: false,
+          primaryColor: '', accentColor: '', textureId: 'default',
+          glbObject: obj,
+        };
+        state.items.push(item);
+        const m = buildAssetMesh(item); scene.add(m); itemMeshes.set(item.uid, m);
+        selectItem(item.uid); updateSummaryUI();
+        $('#customModal').classList.remove('open');
+        toast(`Imported "${item.label}"!`);
+        URL.revokeObjectURL(url);
+      }, undefined, () => toast('Could not parse .GLB/.GLTF file'));
+    } catch (_) {
+      toast('GLTF importer unavailable offline');
+    }
+  };
 
   /* ---------------- Toolbar Controls ---------------- */
   $('#assetSearch').oninput = e => { state.searchQuery = e.target.value; renderAssetLibrary(); };

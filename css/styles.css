@@ -553,6 +553,84 @@ h1, h2, h3, h4, .serif {
   .spotlight-pills { justify-content: center; }
 }
 
+/* Wedding Traditions & Theme Inspiration Gallery */
+.trad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.trad-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.trad-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+.trad-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-sand); }
+.trad-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
+.trad-card:hover .trad-media img { transform: scale(1.06); }
+.trad-body { padding: 15px 16px 17px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.trad-body h3 { font-size: 17px; line-height: 1.2; }
+.trad-body p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+.theme-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.theme-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.theme-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+.theme-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.theme-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-sand); }
+.theme-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
+.theme-card:hover .theme-media img { transform: scale(1.05); }
+.theme-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.theme-badge.actual { background: rgba(31, 29, 25, 0.82); color: #FAF7F2; }
+.theme-badge.concept { background: rgba(255, 253, 249, 0.92); color: var(--gold-dark); border: 1px solid var(--border-strong); }
+.theme-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.theme-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.theme-body h3 { font-size: 17px; line-height: 1.25; }
+.theme-body .btn { margin-top: auto; width: 100%; }
+
+@media (max-width: 980px) {
+  .trad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theme-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .trad-grid, .theme-gallery-grid { grid-template-columns: 1fr; }
+}
+
 /* ==========================================================================
    SERVICES SECTION
    ========================================================================== */

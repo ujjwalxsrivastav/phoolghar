@@ -56,7 +56,7 @@
       { id: 'svc-eng', name: 'Engagement Decoration', desc: 'Statement floral rings & couple stage.', price: '₹30,000', img: 'img/heart-floral.webp', featured: false },
       { id: 'svc-sangeet', name: 'Sangeet Decoration', desc: 'Lights, dance floor & grand stage production.', price: '₹60,000', img: 'img/garba-canopy.webp', featured: false },
       { id: 'svc-corp', name: 'Corporate Events', desc: 'Professional stage, branding & venue setup.', price: '₹9,999', img: 'img/stage-concert.webp', featured: false },
-      { id: 'svc-ganesh', name: 'Ganesh Pandal Decoration', desc: 'Grand festive pandals & floral artistry.', price: '₹85,000', img: 'img/ganesh-pandal.webp', featured: false },
+      { id: 'svc-ganesh', name: 'Ganesh & Durga Pandal', desc: 'Grand festive Ganesh & Durga pandals with floral artistry.', price: '₹1,50,000', img: 'img/ganesh-pandal.webp', featured: false },
       { id: 'svc-dest', name: 'Destination Weddings', desc: 'End-to-end luxury production across India.', price: '₹9,99,999', img: 'img/elephant-entrance.webp', featured: false },
     ],
     packages: {

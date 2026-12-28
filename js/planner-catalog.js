@@ -107,11 +107,16 @@
 
     { id: 'gate', cat: 'entrances', name: 'Grand Entry Gate', seats: 0, w: 7, d: 1.8, h: 5.6, desc: 'Architectural welcome arch with florals', icon: 'gate' },
     { id: 'floral-arch', cat: 'entrances', name: 'Floral Aisle Arch', seats: 0, w: 4.5, d: 1.2, h: 4.2, desc: 'Delicate curved floral arch for entries', icon: 'arch' },
+    { id: 'elephant-entry', cat: 'entrances', name: 'Floral Elephant Entry', seats: 0, w: 5.5, d: 2.2, h: 3.4, desc: 'Signature twin floral elephant welcome pair', icon: 'elephant' },
     { id: 'aisle-carpet', cat: 'entrances', name: 'Walkway Runner', seats: 0, w: 3, d: 10, h: 0.15, desc: 'Plush entrance runner with floral lamps', icon: 'carpet' },
+    { id: 'mirror-aisle', cat: 'entrances', name: 'Mirror Aisle Floor', seats: 0, w: 3.2, d: 10, h: 0.12, desc: 'Reflective luxury glass wedding walkway', icon: 'carpet' },
 
     { id: 'led-wall', cat: 'backdrops', name: 'LED Video Wall', seats: 0, w: 7.5, d: 1.2, h: 4.2, desc: 'High-brightness backdrop screen with frame', icon: 'led' },
     { id: 'photo', cat: 'backdrops', name: 'Floral Photo Booth', seats: 0, w: 4.5, d: 1.2, h: 3.4, desc: 'Lush floral selfie wall with spotlight', icon: 'backdrop' },
     { id: 'arch-backdrop', cat: 'backdrops', name: 'Layered Arch Backdrop', seats: 0, w: 5.2, d: 1.2, h: 3.8, desc: 'Modern editorial arch photo wall', icon: 'backdrop' },
+    { id: 'floral-curtain', cat: 'backdrops', name: 'Hanging Floral Curtain', seats: 0, w: 6, d: 0.8, h: 4.2, desc: 'Cascading jasmine & rose backdrop drape', icon: 'canopy' },
+    { id: 'welcome-easel', cat: 'backdrops', name: 'Welcome Easel Sign', seats: 0, w: 1.6, d: 1.2, h: 2.4, desc: 'Gold easel frame for welcome signage', icon: 'backdrop' },
+    { id: 'neon-frame', cat: 'backdrops', name: 'Neon Ring Backdrop', seats: 0, w: 4.2, d: 1, h: 3.8, desc: 'Glowing circular ring with floral base', icon: 'arch' },
 
     { id: 'dance', cat: 'entertainment', name: 'LED Dance Floor', seats: 0, w: 6.5, d: 6.5, h: 0.25, desc: 'Illuminated modular acrylic dance floor', icon: 'dance' },
     { id: 'dj', cat: 'entertainment', name: 'DJ Booth & Sound Rig', seats: 0, w: 5.2, d: 2, h: 3.4, desc: 'Designer console, dual speakers & light bar', icon: 'dj' },
@@ -125,6 +130,8 @@
     { id: 'chandelier', cat: 'decor', name: 'Crystal Chandelier', seats: 0, w: 2.4, d: 2.4, h: 5.8, desc: 'Suspended gold frame crystal chandelier', icon: 'chandelier' },
     { id: 'flowers', cat: 'decor', name: 'Floral Urn Pedestal', seats: 0, w: 1.6, d: 1.6, h: 2.6, desc: 'Classical urn with lush rose mound', icon: 'plant' },
     { id: 'plants', cat: 'decor', name: 'Palm Planter Cluster', seats: 0, w: 2.2, d: 2.2, h: 3.2, desc: 'Natural tropical palms in luxury planters', icon: 'plant' },
+    { id: 'lantern-cluster', cat: 'decor', name: 'Brass Lantern Cluster', seats: 0, w: 2, d: 2, h: 2.2, desc: 'Glowing cluster of floor brass lanterns', icon: 'light' },
+    { id: 'fountain', cat: 'decor', name: 'Centerpiece Fountain', seats: 0, w: 3.2, d: 3.2, h: 2.4, desc: 'Tiered luxury courtyard water fountain', icon: 'chandelier' },
 
     { id: 'tent-utility', cat: 'utilities', name: 'Bridal / Green Room', seats: 0, w: 4.5, d: 4.5, h: 3.2, desc: 'Draped enclosed prep & utility tent', icon: 'utility' },
     { id: 'washroom-screen', cat: 'utilities', name: 'Privacy Utility Screen', seats: 0, w: 5, d: 0.6, h: 3, desc: 'Floral-dressed screen for backstage areas', icon: 'utility' },
@@ -270,6 +277,7 @@
       canopy: `<path d="M7 14q17 10 34 0" fill="none" stroke="${stroke}" stroke-width="1.8"/><path d="M7 22q17 10 34 0" fill="none" stroke="${stroke}" stroke-width="1.5" opacity=".7"/><circle cx="14" cy="18" r="1.8" fill="#D4AF5A"/><circle cx="24" cy="21" r="1.8" fill="#D4AF5A"/><circle cx="34" cy="18" r="1.8" fill="#D4AF5A"/>`,
       chandelier: `<path d="M24 7v7" stroke="${stroke}" stroke-width="1.8"/><path d="M12 24h24M16 14h16" stroke="${stroke}" stroke-width="1.6"/><path d="M16 14l-4 10h24l-4-10" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/><path d="M15 24l9 10 9-10" fill="#fff" stroke="${stroke}" stroke-width="1.3"/>`,
       plant: `<rect x="17" y="27" width="14" height="10" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="24" cy="18" r="7" fill="#dce6d8" stroke="${stroke}" stroke-width="1.6"/><circle cx="18" cy="20" r="4.5" fill="#e9f0e6" stroke="${stroke}" stroke-width="1.3"/><circle cx="30" cy="20" r="4.5" fill="#e9f0e6" stroke="${stroke}" stroke-width="1.3"/>`,
+      elephant: `<path d="M10 34V22c0-5 4-8 8-8s7 3 7 8v12h-4v-7h-7v7h-4z" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/><path d="M25 22c3 0 6 2 6 6v4" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="19" r="1.5" fill="${stroke}"/>`,
       utility: `<rect x="9" y="14" width="30" height="22" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><path d="M9 21h30M19 21v15" stroke="${stroke}" stroke-width="1.4"/>`,
     };
     return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${map[icon] || map.stage}</svg>`;
